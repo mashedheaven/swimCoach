@@ -130,14 +130,6 @@ Open: [http://localhost:5173/](http://localhost:5173/)
 
 ---
 
-## 💬 Feedback / Issues / Suggestions
-
-| Name | Student ID | Email |
-|------|------------|-------|
-| Ekta Paresh Upadhyay | A0315368Y | [e1509807@u.nus.edu](mailto:e1509807@u.nus.edu) |
-| Ramu Gogulanaath | A0315385B | [gogulanaath@u.nus.edu](mailto:gogulanaath@u.nus.edu) |
-| Perumal Lingon | A0092649X | [e1512334@u.nus.edu](mailto:e1512334@u.nus.edu) |
-| Muhammad Khairulanwar Bin Raduan | A0315581E | [e1512329@u.nus.edu](mailto:e1512329@u.nus.edu) |
 
 ---
 
