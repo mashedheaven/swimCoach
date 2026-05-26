@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5000"; // your Flask backend
+const BASE_URL = "http://localhost:5001"; // your Flask backend
 
 interface VideoResponse {
   filename: string;

@@ -4,7 +4,7 @@ interface AuthFormProps {
   onAuthSuccess: (name: string, email: string) => void;
 }
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "http://localhost:5001/api";
 
 const AuthForm: React.FC<AuthFormProps> = ({ onAuthSuccess }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -86,125 +86,138 @@ const AuthForm: React.FC<AuthFormProps> = ({ onAuthSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
-      <div className="bg-white shadow-xl rounded-2xl w-full max-w-md p-10">
-        <h1 className="text-3xl font-bold text-center mb-6 text-blue-700">
-          {isReset ? "Reset Password" : isLogin ? "Login to SwimSensei" : "Sign Up for SwimSensei"}
-        </h1>
+    <div className="flex-grow flex items-center justify-center -mt-10">
+      <div className="glass-panel w-full max-w-md p-10 rounded-2xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-pool-400 rounded-full opacity-20 blur-2xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 bg-accent-yellow rounded-full opacity-20 blur-2xl pointer-events-none"></div>
+        
+        <div className="relative z-10">
+          <h1 className="text-3xl font-bold text-center mb-8 text-pool-800">
+            {isReset ? "Reset Password" : isLogin ? "Login to SwimSensei" : "Join SwimSensei"}
+          </h1>
 
-        {message && <div className="bg-green-100 text-green-700 p-2 rounded mb-4 text-center">{message}</div>}
-        {error && <div className="bg-red-100 text-red-700 p-2 rounded mb-4 text-center">{error}</div>}
+          {message && <div className="bg-green-100/80 border border-green-200 text-green-700 p-3 rounded-lg mb-6 text-center text-sm font-medium">{message}</div>}
+          {error && <div className="bg-red-100/80 border border-red-200 text-red-700 p-3 rounded-lg mb-6 text-center text-sm font-medium">{error}</div>}
 
-        {!isReset ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSubmit(isLogin ? "login" : "signup");
-            }}
-            className="space-y-4"
-          >
-            {!isLogin && (
+          {!isReset ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSubmit(isLogin ? "login" : "signup");
+              }}
+              className="space-y-5"
+            >
+              {!isLogin && (
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:border-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
+                    required
+                  />
+                </div>
+              )}
+              <div>
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:border-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
+                  required
+                />
+              </div>
+              <div>
+                <input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:border-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
+                  required
+                />
+              </div>
+
+              {isLogin && (
+                <div className="text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleSubmit("forgot")}
+                    className="text-sm font-medium text-pool-600 hover:text-pool-800 transition-colors"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full bg-pool-600 text-white py-3 rounded-xl hover:bg-pool-700 shadow-md hover:shadow-lg transition-all duration-300 font-bold text-lg transform hover:-translate-y-0.5"
+              >
+                {isLogin ? "Login" : "Sign Up"}
+              </button>
+            </form>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSubmit("reset");
+              }}
+              className="space-y-5"
+            >
               <input
-                type="text"
-                placeholder="Full Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email Address"
+                className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
                 required
               />
-            )}
-            <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              required
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              required
-            />
+              <input
+                type="password"
+                placeholder="New Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
+                required
+              />
+              <input
+                type="password"
+                placeholder="Confirm Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full px-4 py-3 bg-white/60 border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:outline-none transition-all placeholder-pool-400/70 text-pool-900"
+                required
+              />
+              <button
+                type="submit"
+                className="w-full bg-accent-yellow text-pool-900 py-3 rounded-xl hover:bg-accent-yellow-hover shadow-md hover:shadow-lg transition-all duration-300 font-bold text-lg transform hover:-translate-y-0.5"
+              >
+                Reset Password
+              </button>
+            </form>
+          )}
 
-            {isLogin && (
-              <div className="text-right text-sm">
+          {!isReset && (
+            <div className="mt-8 pt-6 border-t border-pool-200/50 text-center">
+              <p className="text-pool-700 font-medium text-sm">
+                {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
                 <button
-                  type="button"
-                  onClick={() => handleSubmit("forgot")}
-                  className="text-blue-600 hover:underline"
+                  onClick={() => {
+                    setIsLogin(!isLogin);
+                    setError("");
+                    setMessage("");
+                  }}
+                  className="text-pool-600 font-bold hover:text-pool-800 hover:underline transition-colors ml-1"
                 >
-                  Forgot password?
+                  {isLogin ? "Sign Up" : "Login"}
                 </button>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300 font-semibold"
-            >
-              {isLogin ? "Login" : "Sign Up"}
-            </button>
-          </form>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSubmit("reset");
-            }}
-            className="space-y-4"
-          >
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email Address"
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              required
-            />
-            <input
-              type="password"
-              placeholder="New Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              required
-            />
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              required
-            />
-            <button
-              type="submit"
-              className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition duration-300 font-semibold"
-            >
-              Reset Password
-            </button>
-          </form>
-        )}
-
-        {!isReset && (
-          <p className="mt-6 text-center text-gray-500 text-sm">
-            {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-            <button
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setError("");
-                setMessage("");
-              }}
-              className="text-blue-600 font-semibold hover:underline"
-            >
-              {isLogin ? "Sign Up" : "Login"}
-            </button>
-          </p>
-        )}
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

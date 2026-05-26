@@ -1,26 +1,30 @@
 # backend/wait_for_db.py
 import time
-import psycopg2
 import os
+from pathlib import Path
 
-DB_HOST = os.environ.get("DB_HOST", "localhost")
-DB_PORT = os.environ.get("DB_PORT", "5432")
-DB_USER = os.environ.get("DB_USER", "postgres")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "admin")
-DB_NAME = os.environ.get("DB_NAME", "swimsensei")
+# For SQLite, check if the database file directory is accessible
+DB_DIR = os.environ.get("DB_DIR", os.path.join(os.path.dirname(__file__), "db"))
 
-while True:
+max_retries = 5
+retry_count = 0
+
+while retry_count < max_retries:
     try:
-        conn = psycopg2.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            user=DB_USER,
-            password=DB_PASSWORD,
-            dbname=DB_NAME
-        )
-        conn.close()
-        print("Database is ready!")
+        # Ensure the database directory exists
+        Path(DB_DIR).mkdir(parents=True, exist_ok=True)
+        # Check if we can write to the directory
+        test_file = os.path.join(DB_DIR, ".db_write_test")
+        with open(test_file, 'w') as f:
+            f.write("test")
+        os.remove(test_file)
+        print("Database directory is ready!")
         break
-    except psycopg2.OperationalError:
-        print("Waiting for database...")
-        time.sleep(2)
+    except (OSError, IOError) as e:
+        retry_count += 1
+        print(f"Waiting for database directory... (attempt {retry_count}/{max_retries})")
+        time.sleep(1)
+
+if retry_count >= max_retries:
+    print("Warning: Could not verify database directory access, but continuing...")
+

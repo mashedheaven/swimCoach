@@ -39,44 +39,43 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
       }}
     >
       {/* Optional overlay */}
-      {/* <div className="absolute inset-0 bg-black bg-opacity-10"></div> */}
+      <div className="absolute inset-0 bg-pool-900/40 mix-blend-multiply pointer-events-none"></div>
 
       {/* Content */}
       <div className="relative z-10 flex flex-col flex-grow">
         {/* Header */}
-        <header className="bg-blue-700 bg-opacity-80 text-white shadow-md">
+        <header className="glass-panel-dark text-white sticky top-0 z-50 transition-all duration-300">
           <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3 sm:py-4">
             {/* Logo + Title */}
-            <Link to="/dashboard" className="flex items-center space-x-2">
+            <Link to="/dashboard" className="flex items-center space-x-3 group">
               <img
                 src={logo}
                 alt="SwimSensei Logo"
-                className="h-14 w-auto sm:h-16 md:h-20 object-contain drop-shadow-md"
+                className="h-12 w-auto sm:h-16 md:h-16 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
               />
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">
+              <h1 className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-pool-200 drop-shadow">
                 SwimSensei
               </h1>
             </Link>
 
             {/* Desktop Navigation */}
-            {/* Only show Dashboard + Logout if NOT on login, signup, or password reset pages */}
             {!["/", "/signup", "/passwordreset"].includes(location.pathname) && (
-              <div className="hidden sm:flex items-center space-x-4">
+              <div className="hidden sm:flex items-center space-x-6">
                 {user && (
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-3">
                     <img
                       src={user.profilePic || alexPic}
                       alt={`${user.name} Profile`}
-                      className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover"
+                      className="h-10 w-10 rounded-full object-cover border-2 border-pool-300 shadow-sm"
                     />
-                    <span className="text-sm sm:text-base text-white"> {user.name}</span>
+                    <span className="text-base font-medium text-pool-50"> {user.name}</span>
                   </div>
                 )}
 
                 {location.pathname !== "/dashboard" && (
                   <Link
                     to="/dashboard"
-                    className="text-sm sm:text-base hover:underline"
+                    className="text-base font-medium text-pool-100 hover:text-white hover:underline transition-colors duration-200"
                   >
                     Dashboard
                   </Link>
@@ -84,7 +83,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
 
                 <button
                   onClick={handleLogout}
-                  className="bg-red-500 hover:bg-red-600 px-3 py-1 sm:px-4 sm:py-2 rounded text-sm sm:text-base transition-colors duration-200"
+                  className="bg-accent-yellow hover:bg-accent-yellow-hover text-pool-900 font-semibold px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
                 >
                   Logout
                 </button>
@@ -96,12 +95,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
             <div className="sm:hidden flex items-center">
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="p-2"
+                className="p-2 text-white hover:bg-pool-800/50 rounded-lg transition-colors"
               >
                 <img
                   src={menuIcon}
                   alt="Menu"
-                  className="h-6 w-6 object-contain"
+                  className="h-8 w-8 object-contain filter invert"
                 />
               </button>
             </div>
@@ -109,15 +108,15 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
 
           {/* Mobile Menu */}
           {menuOpen && (
-            <div className="sm:hidden bg-blue-700 bg-opacity-90 px-4 py-2 flex flex-col space-y-2">
+            <div className="sm:hidden bg-pool-800/95 backdrop-blur-lg border-t border-pool-700/50 px-4 py-4 flex flex-col space-y-4 shadow-2xl absolute w-full">
               {user && (
-                <div className="flex items-center space-x-2 mb-2">
+                <div className="flex items-center space-x-3 pb-3 border-b border-pool-700/50">
                   <img
-                    src={user.profilePic || "/assets/alex_profile_pic.png"}
+                    src={user.profilePic || alexPic}
                     alt={`${user.name} Profile`}
-                    className="h-8 w-8 rounded-full object-cover"
+                    className="h-10 w-10 rounded-full object-cover border-2 border-pool-400"
                   />
-                  <span className="text-white">{user.name}</span>
+                  <span className="text-white font-medium">{user.name}</span>
                 </div>
               )}
 
@@ -125,7 +124,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
                 <Link
                   to="/dashboard"
                   onClick={() => setMenuOpen(false)}
-                  className="hover:underline text-white"
+                  className="text-pool-100 hover:text-white font-medium block py-2 transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -133,7 +132,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
 
               <button
                 onClick={handleLogout}
-                className="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-white transition-colors duration-200"
+                className="bg-accent-yellow hover:bg-accent-yellow-hover text-pool-900 font-bold px-4 py-2.5 rounded-lg w-full text-center shadow transition-colors duration-200"
               >
                 Logout
               </button>
@@ -142,12 +141,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children, setUser, user }) => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-grow flex items-center justify-center p-4">
+        <main className="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
           {children}
         </main>
 
         {/* Footer */}
-        <footer className="bg-gray-100 bg-opacity-80 text-gray-600 p-4 text-center shadow-inner">
+        <footer className="glass-panel text-pool-800 font-medium p-4 text-center text-sm shadow-inner mt-auto border-t border-white/50">
           &copy; {new Date().getFullYear()} SwimSensei. All rights reserved.
         </footer>
       </div>

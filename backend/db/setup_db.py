@@ -1,5 +1,4 @@
 from sqlalchemy import create_engine
-from sqlalchemy_utils import database_exists, create_database
 import os
 import sys
 # Add backend folder to Python path
@@ -9,15 +8,14 @@ from db.database import Base, engine, init_db, SessionLocal, User, Video, Prepro
 from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash
 
-DB_NAME = "swimsensei"
-DB_URL = f"postgresql+psycopg2://postgres:admin@localhost:5432/{DB_NAME}"
+DB_PATH = os.path.join(os.path.dirname(__file__), "swimsensei.db")
 
 # --- Create database if missing ---
-if not database_exists(DB_URL):
-    create_database(DB_URL)
-    print(f"Database {DB_NAME} created.")
+db_exists = os.path.exists(DB_PATH)
+if not db_exists:
+    print(f"Creating new SQLite database at {DB_PATH}")
 else:
-    print(f"Database {DB_NAME} already exists.")
+    print(f"Using existing SQLite database at {DB_PATH}")
 
 # --- Initialize tables ---
 init_db(drop_first=True)

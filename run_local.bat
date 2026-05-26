@@ -77,32 +77,9 @@ if %errorlevel% NEQ 0 (
 echo.
 
 :: -------------------------------
-:: Step 4: Check PostgreSQL
+:: Step 4: Install Python Requirements
 :: -------------------------------
-echo [4/8] Checking PostgreSQL installation...
-where psql >nul 2>&1
-if %errorlevel% NEQ 0 goto install_postgres
-echo ✅ PostgreSQL already installed.
-goto pg_done
-
-:install_postgres
-echo ⚠ PostgreSQL not found. Installing PostgreSQL 17 silently...
-if not exist postgres17_installer.exe (
-    echo Downloading PostgreSQL 17 installer...
-    powershell -Command "Invoke-WebRequest -Uri 'https://get.enterprisedb.com/postgresql/postgresql-17.0-1-windows-x64.exe' -OutFile 'postgres17_installer.exe'"
-)
-echo Installing...
-start /wait "" postgres17_installer.exe --unattendedmodeui none --superpassword admin --servicename postgresql --serverport 5432 --datadir "C:\Program Files\PostgreSQL\17\data" --no-stack-builder
-echo ✅ PostgreSQL 17 installed!
-
-:pg_done
-echo ✅ PostgreSQL check complete. >> "%LOG_FILE%"
-echo.
-
-:: -------------------------------
-:: Step 5: Install Python Requirements
-:: -------------------------------
-echo [5/8] Installing required Python packages...
+echo [4/7] Installing required Python packages...
 cd /d "%~dp0backend"
 python -m ensurepip --upgrade
 python -m pip install --upgrade pip setuptools wheel
@@ -112,9 +89,9 @@ echo ✅ Python packages installed. >> "%LOG_FILE%"
 echo.
 
 :: -------------------------------
-:: Step 6: Initialize Database + Mock Data
+:: Step 5: Initialize SQLite Database + Mock Data
 :: -------------------------------
-echo [6/8] Initializing database and inserting mock data...
+echo [5/7] Initializing SQLite database and inserting mock data...
 cd /d "%~dp0backend\db"
 python setup_db.py
 cd /d "%~dp0"
@@ -122,24 +99,23 @@ echo ✅ Database setup complete. >> "%LOG_FILE%"
 echo.
 
 :: -------------------------------
-:: Step 7: Start Backend
+:: Step 6: Start Backend
 :: -------------------------------
-echo [7/8] Starting backend server...
+echo [6/7] Starting backend server...
 start "" /B cmd /c "cd /d %cd%\backend && python main.py"
 
-echo Waiting for backend to start on port 5000...
-:check_backend
-timeout /t 2 >nul
-powershell -Command "$tcp=Test-NetConnection -ComputerName localhost -Port 5000; if ($tcp.TcpTestSucceeded) {exit 0} else {exit 1}"
-if %errorlevel% NEQ 0 goto check_backend
+echo Waiting for backend to start on port 5001...
+:wait_loop
+powershell -Command "$tcp=Test-NetConnection -ComputerName localhost -Port 5001; if ($tcp.TcpTestSucceeded) {exit 0} else {exit 1}" >nul 2>&1
+if %errorlevel% NEQ 0 goto wait_loop
 echo ✅ Backend is up!
 echo ✅ Backend started. >> %LOG_FILE%
 echo.
 
 :: -------------------------------
-:: Step 8: Start Frontend
+:: Step 7: Start Frontend
 :: -------------------------------
-echo [8/8] Starting frontend (web-client)...
+echo [7/7] Starting frontend (web-client)...
 start cmd /k "cd /d %cd%\web-client && npm install && npm run dev"
 
 timeout /t 5 >nul

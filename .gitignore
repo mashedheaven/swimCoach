@@ -1,0 +1,133 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+
+# Conda environment files
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+*.logs
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# Web build outputs
+web-client/dist/
+web-client/dist-ssr/
+web-client/*.local
+
+# Data and models
+data/videos/
+models/pretrained-models/**/*.h5
+models/pretrained-models/**/*.pb
+models/pretrained-models/**/*.onnx
+pretrained-models/
+*.h5
+*.pb
+*.onnx
+*.pkl
+*.pickle
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+.pgdata/
+postgres_data/
+
+# Media files (large)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+
+# IDE Python
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pylintrc
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+
+# MacOS
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+temp/
+tmp/
+
+# Production env files
+.env.production
+.env.production.local
+
+# IDE settings (local overrides)
+.vscode/settings.json
+.vscode/launch.json
+*.jpg

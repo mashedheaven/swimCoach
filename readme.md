@@ -49,7 +49,7 @@ Before running the app, ensure the following are installed:
 |-----------|----------------------|
 | Python    | 3.11                 |
 | Node.js + npm | ≥ 23.6.0           |
-| PostgreSQL | 17 (Host: localhost, Port: 5432, User: postgres, Password: admin) |
+| SQLite    | Comes with Python (no separate installation needed) |
 | Git       | Installed and accessible from terminal/command prompt |
 
 > ⚠️ **Windows Users:** Run `run_local.bat` as Administrator.

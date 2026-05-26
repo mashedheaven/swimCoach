@@ -7,7 +7,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
-const BASE_URL = "http://localhost:5000"; // your Flask backend
+const BASE_URL = "http://localhost:5001"; // your Flask backend
 export function uploadVideo(file) {
     return __awaiter(this, void 0, void 0, function* () {
         const formData = new FormData();

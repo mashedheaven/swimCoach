@@ -52,21 +52,9 @@ fi
 echo
 
 # -------------------------------
-# Step 4: Check PostgreSQL
+# Step 4: Install Python Requirements
 # -------------------------------
-echo "[4/8] Checking PostgreSQL installation..." | tee -a "$LOG_FILE"
-if command -v psql >/dev/null 2>&1; then
-    echo "✅ PostgreSQL already installed." | tee -a "$LOG_FILE"
-else
-    echo "⚠️ PostgreSQL not found. Please install PostgreSQL manually." | tee -a "$LOG_FILE"
-    exit 1
-fi
-echo
-
-# -------------------------------
-# Step 5: Install Python Requirements
-# -------------------------------
-echo "[5/8] Installing required Python packages..." | tee -a "$LOG_FILE"
+echo "[4/7] Installing required Python packages..." | tee -a "$LOG_FILE"
 cd backend || exit
 python3 -m ensurepip --upgrade
 python3 -m pip install --upgrade pip setuptools wheel
@@ -76,9 +64,9 @@ echo "✅ Python packages installed." >> "$LOG_FILE"
 echo
 
 # -------------------------------
-# Step 6: Initialize Database + Mock Data
+# Step 5: Initialize Database + Mock Data
 # -------------------------------
-echo "[6/8] Initializing database and inserting mock data..." | tee -a "$LOG_FILE"
+echo "[5/7] Initializing SQLite database and inserting mock data..." | tee -a "$LOG_FILE"
 cd backend/db || exit
 python3 setup_db.py
 cd ../.. || exit
@@ -86,17 +74,17 @@ echo "✅ Database setup complete." >> "$LOG_FILE"
 echo
 
 # -------------------------------
-# Step 7: Start Backend
+# Step 6: Start Backend
 # -------------------------------
-echo "[7/8] Starting backend server..." | tee -a "$LOG_FILE"
+echo "[6/7] Starting backend server..." | tee -a "$LOG_FILE"
 cd backend || exit
 python3 main.py &
 BACKEND_PID=$!
 cd .. || exit
 
-# Wait for backend to be up on port 5000
-echo "Waiting for backend to start on port 5000..."
-while ! nc -z localhost 5000; do
+# Wait for backend to be up on port 5001
+echo "Waiting for backend to start on port 5001..."
+while ! nc -z localhost 5001; do
     sleep 2
 done
 echo "✅ Backend is up!" | tee -a "$LOG_FILE"
@@ -104,9 +92,9 @@ echo "✅ Backend started." >> "$LOG_FILE"
 echo
 
 # -------------------------------
-# Step 8: Start Frontend
+# Step 7: Start Frontend
 # -------------------------------
-echo "[8/8] Starting frontend (web-client)..." | tee -a "$LOG_FILE"
+echo "[7/7] Starting frontend (web-client)..." | tee -a "$LOG_FILE"
 cd web-client || exit
 npm install
 npm run dev &
