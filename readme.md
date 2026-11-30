@@ -1,140 +1,89 @@
 # 🏊‍♂️ SwimSensei
 
-**SwimSensei** is an AI-powered **Swim Coach App** that helps swimmers learn and refine their techniques — from beginners to competitive learners.
+**SwimSensei** is an AI-powered swim coach. Upload a short video of yourself swimming and it will:
+
+- recognise the stroke (freestyle, breaststroke, butterfly) with a **VideoMAE video transformer** pre-trained on Kinetics-400 that watches the motion from any camera angle (v3, 87% on never-seen videos), alongside a CLIP frame classifier (v2) and the report's **5-model pose ensemble** (GB, SVM, RF, 1-D CNN, TCN; v1)
+- learn from you: confirm or correct the stroke and the clip is re-analysed; your label becomes training data
+- measure your **joint angles** (elbow, shoulder, hip, knee, head, trunk tilt) with MediaPipe Pose and compare them with **expert reference ranges**
+- compute **stroke rate** and **rhythm consistency** from the wrist trajectory
+- flag frames whose posture is unlike the experts' with an **unsupervised Isolation Forest**
+- give a 0–100 **score**, a skill level, **prioritised coaching cues**, **annotated frames** and **targeted drills**
+- track your **progress** over time (per user, with login)
+
+MTech-AIS Pattern Recognition Systems practice module, Group 2 (Jan 2025 cohort), NUS-ISS.
+For how each part works and why, see **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md)**.
 
 ---
 
-## 🎯 Project Overview
+## Repository layout
 
-SwimSensei empowers swimmers to **analyze their performance** using AI-driven **video analysis**, providing:
+| Path | What it is |
+|---|---|
+| `backend/` | Flask API (`main.py`, `api/endpoints.py`), SQLite DB (`db/`), analysis services (`services/swimcoach.py`, `services/classifier.py`) |
+| `web-client/` | React + Vite + TypeScript + Tailwind front end |
+| `sensing/` | MediaPipe pose extractor and the biomechanics module (angles, rhythm, expert comparison, coaching rules) |
+| `models/` | Trained models (`GB/SVM/RF_model.pkl`, `CNN/TCN_model.h5`, `scaler.pkl`, `label_encoder.pkl`), temporal aggregator, profile builder, evaluation script |
+| `data/datasets/` | Training data: keypoint CSVs, temporal-feature CSV, frames, sample videos |
+| `training models/` | Original offline pipeline (download → frames → QC → pose → temporal aggregation → train all models) |
+| `supporting-files/` | Drill videos, test videos, Postman collection, preprocessing scripts |
 
-- Personalized feedback on you swimming stroke
-- Training recommendations and exercise drills
-- Measurable performance metrics such as score, speed, efficiency, consistency
-- Progress Tracking using Time series chart and Average, Best Performances over time
-- Access to past videos and feedback
-
-This project is part of the **MTech-AIS Pattern Recognition Systems module (Group 2, Jan 2025 Cohort, NUS-ISS)**.
-
-### 🧠 AI Aspects Demonstrated
-
-- **Supervised / Unsupervised Learning**  
-- **Machine Learning / Deep Learning Techniques**  
-- **Hybrid / Ensemble Approaches**  
-- **Intelligent Sensing / Sense Making Techniques**  
+> The classifier heads `models/stroke_video_v3.json` and `models/stroke_clip_v2.json` are committed; the VideoMAE (~350 MB) and CLIP (~600 MB) weights download from Hugging Face on the first analysis.
+> Stroke accuracy on never-seen videos (leave-one-video-out): **87%** (27/31, all 12 test clips) for v3, 59% for v2, 18% for the original v1. The report's 98% is window-level on a random split, which leaks frames of the same video into the test set.
+> Model files (`*.pkl`, `*.h5`) and videos are git-ignored. Put the trained models in `models/` (the backend also accepts `models/pretrained-models/` or `SWIMSENSEI_MODEL_DIR`).
 
 ---
 
-## 👤 User Story
+## Quick start (macOS / Linux)
 
-**Alex**, a swimmer, wants to improve their freestyle stroke.  
-By uploading a short video to **SwimSensei**, Alex receives:
-
-- Stroke correctness and body posture analysis
-- Joint angles and motion insights
-- Performance metrics: efficiency, speed, consistency
-- Personalized drills to improve technique
-
----
-## 📋 Upload Instructions
-
-The Video upload might take some time depending on the size of the video, you can check the backend terminal to see the frames being processed.
----
-
-## 📋 Prerequisites
-
-Before running the app, ensure the following are installed:
-
-| Component | Version / Requirement |
-|-----------|----------------------|
-| Python    | 3.11                 |
-| Node.js + npm | ≥ 23.6.0           |
-| SQLite    | Comes with Python (no separate installation needed) |
-| Git       | Installed and accessible from terminal/command prompt |
-
-> ⚠️ **Windows Users:** Run `run_local.bat` as Administrator.
-> ⚠️ **Mac/Linux Users:** Run `run_local.sh` as Administrator.
-
----
-
-## ⚡ One-Click Run Instructions (Windows)
-
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/Ekta-iss/swimCoach.git
-   cd swimCoach
-   ```
-
-2. **Add Pretrained Models**
-   Copy 5 models and scaler.pkl, label_encoder.pkl from: 
-   `FinalDeliverables-MVP-PRS-NUS-ISS-MTech-Part-Time-Jan25-Group-2 > supporting-files > models`
-   Paste into:
-   ```
-   swimCoach/models/pretrained-models/
-   ```
-
-3. **Add Drill Videos**
-   Copy 4 drill videos from:   
-   `FinalDeliverables-MVP-PRS-NUS-ISS-MTech-Part-Time-Jan25-Group-2 > supporting-files > drills`
-   Paste into:
-   ```
-   swimCoach/web-client/public/drills/
-   ```
-
-4. **Add Test Videos to you local folder**
-   From:  
-   `FinalDeliverables-MVP-PRS-NUS-ISS-MTech-Part-Time-Jan25-Group-2 > supporting-files > test-videos`
-
-5. **Run the App**
-   - Windows: Right-click `run_local.bat` → Run as Administrator  
-   - Mac/Linux: Run `run_local.sh` with proper permissions  
-
-6. **Access the App**
-   Open [http://localhost:5173/](http://localhost:5173/) in your browser.
-
-7. **Login Credentials**
-   ```
-   Username: test@example.com
-   Password: Test1234
-   ```
-
----
-
-## 🧩 Manual Run Instructions
-
-### 1️⃣ Backend Setup
+Prerequisites: **Python 3.11** (TensorFlow 2.15 and MediaPipe need it) and **Node.js ≥ 20**.
 
 ```bash
-cd backend
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python setup_db.py
-python main.py
+./run_local.sh
 ```
 
-> 🔹 Make sure **all Python packages are installed** (Flask, SQLAlchemy, pandas, numpy, OpenCV).
+The script creates `backend/venv`, installs the requirements, initialises the database, builds the expert reference profiles, starts the API on **:5001** and the web app on **:5173**.
 
-### 2️⃣ Frontend Setup
+Demo login: `test@example.com` / `Test1234`, or create your own account.
+
+## Manual run
 
 ```bash
-cd ../web-client
+# backend
+python3.11 -m venv backend/venv
+backend/venv/bin/pip install -r backend/requirements.txt
+backend/venv/bin/pip uninstall -y jax jaxlib          # mediapipe's jax breaks TF 2.15 imports
+backend/venv/bin/python backend/db/setup_db.py        # creates the demo user
+backend/venv/bin/python models/build_reference_profiles.py
+cd backend && venv/bin/python main.py                 # http://localhost:5001
+```
+
+```bash
+# frontend (second terminal)
+cd web-client
 npm install
-npm run dev
+npm run dev                                           # http://localhost:5173 (proxies /api → :5001)
 ```
 
-> 🔹 Ensure the **backend is running on port 5000** before starting frontend.
+## Recording tips
 
-### 3️⃣ Access the App
+Side-on view (pool deck or underwater), whole body in frame, steady camera, good light, one swimmer, 10–60 s of continuous swimming. Only the first 60 s are analysed. Analysis takes roughly 1 s per second of video on a laptop CPU.
 
-Open: [http://localhost:5173/](http://localhost:5173/)
+## Useful scripts
+
+```bash
+backend/venv/bin/python models/build_reference_profiles.py   # rebuild expert ranges + anomaly models
+backend/venv/bin/python models/train_stroke_video.py --cv    # retrain v3 stroke classifier (+ user-confirmed uploads), with held-out estimate
+backend/venv/bin/python models/train_stroke_clip.py --cv     # retrain v2 (CLIP frames)
+backend/venv/bin/pip install yt-dlp && backend/venv/bin/yt-dlp -o "data/datasets/youtube/yt_%(id)s.mp4" <url>   # add videos (rename with the stroke in the file name)
+backend/venv/bin/python models/evaluate_on_test_videos.py    # v1 pose ensemble: video-level accuracy on the test clips
+```
+
+## API
+
+`POST /api/signup` · `POST /api/login` · `GET /api/me` · `POST /api/analyze` (async) → `GET /api/jobs/<id>` · `POST /api/analysis/<id>/stroke` (confirm/correct, re-analyses) · `POST /api/upload` (sync) · `GET /api/videos` · `GET /api/analysis/<id>` · `DELETE /api/videos/<id>` · `GET /api/get_drills` · `POST /api/complete_drill` · `GET /api/models` · `GET /api/health`
+
+All endpoints except signup/login/health/models need `Authorization: Bearer <token>` (returned by login).
 
 ---
 
-
----
-
-Copyright © 2025  
-MTech-AIS Part-time (Jan 2025) – Group 2, NUS-ISS
-
----
-
+Copyright © 2025 MTech-AIS Part-time (Jan 2025) – Group 2, NUS-ISS

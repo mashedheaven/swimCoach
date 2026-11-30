@@ -131,3 +131,12 @@ tmp/
 .vscode/settings.json
 .vscode/launch.json
 *.jpg
+
+# SwimSensei runtime artefacts
+backend/.secret_key
+backend/uploads/
+backend/venv/
+static/
+data/processed/
+.claude/settings.local.json
+*.tsbuildinfo

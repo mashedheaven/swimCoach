@@ -1,85 +1,46 @@
-import { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import type { ReactNode } from "react";
+import { AuthProvider, useAuth } from "./auth";
 import AuthForm from "./components/AuthForm";
 import AppLayout from "./components/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import Upload from "./pages/Upload";
+import Analysis from "./pages/Analysis";
 import Progress from "./pages/Progress";
 import Drills from "./pages/Drills";
-import React, { ReactNode } from "react";
+import HowItWorks from "./pages/HowItWorks";
 
-function ProtectedRoute({
-  user,
-  children,
-}: {
-  user: any;
-  children: ReactNode;   // ✅ instead of JSX.Element
-}) {
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
+function Protected({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (!user) return <Navigate to="/" replace state={{ from: location.pathname }} />;
   return <>{children}</>;
 }
 
-function App() {
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
-
+function AppRoutes() {
+  const { user } = useAuth();
   return (
-    <Router>
-      <AppLayout user={user} setUser={setUser}>
-        <Routes>
-          {/* Public route */}
-          <Route
-            path="/"
-            element={
-              !user ? (
-                <AuthForm onAuthSuccess={(name, email) => setUser({ name, email })} />
-              ) : (
-                <Navigate to="/dashboard" replace />
-              )
-            }
-          />
-
-          {/* Protected routes */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute user={user}>
-                <Dashboard user={user!} />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/upload"
-            element={
-              <ProtectedRoute user={user}>
-                <Upload />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/progress"
-            element={
-              <ProtectedRoute user={user}>
-                <Progress />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/drills"
-            element={
-              <ProtectedRoute user={user}>
-                <Drills />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* Catch-all */}
-          <Route path="*" element={<p>Page not found</p>} />
-        </Routes>
-      </AppLayout>
-    </Router>
+    <AppLayout>
+      <Routes>
+        <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <AuthForm />} />
+        <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+        <Route path="/upload" element={<Protected><Upload /></Protected>} />
+        <Route path="/analysis/:videoId" element={<Protected><Analysis /></Protected>} />
+        <Route path="/progress" element={<Protected><Progress /></Protected>} />
+        <Route path="/drills" element={<Protected><Drills /></Protected>} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AppLayout>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AuthProvider>
+      <Router>
+        <AppRoutes />
+      </Router>
+    </AuthProvider>
+  );
+}

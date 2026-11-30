@@ -77,6 +77,19 @@ class PoseExtractor:
             print(f"❌ Error processing {image_path}: {e}")
             return None
     
+    def extract_from_array(self, image_bgr: np.ndarray) -> Optional[np.ndarray]:
+        """Extract keypoints from an in-memory BGR frame (no disk round-trip)."""
+        if image_bgr is None:
+            return None
+        try:
+            results = self.pose.process(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
+        except Exception as e:
+            print(f"❌ Pose error: {e}")
+            return None
+        if not results.pose_landmarks:
+            return None
+        return np.array([[lm.x, lm.y, lm.z, lm.visibility] for lm in results.pose_landmarks.landmark])
+
     def extract_from_frames(
         self, 
         frame_paths: List[str],

@@ -1,0 +1,30 @@
+Dataset URL's
+
+https://universe.roboflow.com/personal-j4onm/swim-stroke-pose/browse?queryText=&pageSize=50&startingIndex=0&browseQuery=true ​
+https://zenodo.org/record/8402009/files/Freestyle_part1.zip ​
+https://zenodo.org/records/8402031/files/Freestyle_part2.zip ​
+https://zenodo.org/record/8401680/files/backstroke_part2.zip ​
+https://g-fiche.github.io/research-pages/swimxyz/?utm_source=chatgpt.com ​
+https://zenodo.org/record/8402009/files/Freestyle_part1.zip ​
+https://zenodo.org/records/8402031/files/Freestyle_part2.zip ​
+https://zenodo.org/record/8401680/files/backstroke_part2.zip ​
+https://www.youtube.com/watch?v=fDfz4g7QvgA ​
+https://www.youtube.com/@FaresKsebati ​
+https://www.youtube.com/@USMastersSwimming 
+https://www.youtube.com/watch?v=UffZn_-lU54​
+https://www.youtube.com/watch?v=x-CB6aD4S2s​
+https://www.youtube.com/watch?v=h8cnXKILpCM​
+https://www.youtube.com/watch?v=YdJl19MKugk​
+https://www.youtube.com/watch?v=p54US-IGqNo&t=23s​
+https://www.youtube.com/watch?v=lFU0aZEElqc&t=8s​
+https://www.youtube.com/watch?v=syPEtHsI0J4​
+https://www.youtube.com/watch?v=EElzlIMjk_c​
+https://www.youtube.com/watch?v=-ispTftYJZ4​
+https://www.youtube.com/watch?v=lFU0aZEElqc&t=93s​
+https://www.youtube.com/watch?v=VfJ105NN68U&t=130s​
+https://www.youtube.com/watch?v=AQy_c30lNjI​
+https://www.youtube.com/watch?v=gnu4AnI2nqg&t=13s​
+https://www.youtube.com/watch?v=LijdyVaaDnY&t=72s​
+https://www.youtube.com/watch?v=qMSP3cZzy-8​
+https://www.youtube.com/watch?v=OHjzgwUtfvU​
+https://www.prexels.com

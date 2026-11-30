@@ -1,139 +1,93 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import VideoList from "../components/VideoList";
+import { api } from "../api";
+import type { HistoryRow } from "../api";
+import { useAuth } from "../auth";
+import { Card, EmptyState, ErrorBox, PageHeader, Spinner, Stat, StrokeChip, fmtDate, scoreColour } from "../components/ui";
 
-// Define Video type
-export interface Video {
-  id: number;
-  filename: string;
-  stroke_type: string;
-  upload_time: string;
-}
+const ACTIONS = [
+  { to: "/upload", title: "Analyze a swim", body: "Upload a clip for stroke recognition, posture feedback and a score.", cls: "from-pool-500 to-pool-700 text-white",
+    icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" },
+  { to: "/progress", title: "Track progress", body: "See how your score, technique and rhythm change over time.", cls: "from-pool-400 to-pool-600 text-white",
+    icon: "M3 17l6-6 4 4 8-8M14 7h7v7" },
+  { to: "/drills", title: "Corrective drills", body: "Drills prioritised by what your last analysis found.", cls: "from-accent-yellow to-yellow-500 text-pool-900",
+    icon: "M13 10V3L4 14h7v7l9-11h-7z" },
+];
 
-interface DashboardProps {
-  user: { name: string; email: string };
-}
+export default function Dashboard() {
+  const { user } = useAuth();
+  const [videos, setVideos] = useState<HistoryRow[] | null>(null);
+  const [error, setError] = useState("");
 
-const Dashboard: React.FC<DashboardProps> = ({ user }) => {
-  const [videos, setVideos] = useState<Video[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { api.videos().then(setVideos).catch((e) => setError(e.message)); }, []);
 
-  useEffect(() => {
-    const fetchVideos = async () => {
-      try {
-        const res = await fetch("http://127.0.0.1:5001/api/get_videos");
-        if (!res.ok) throw new Error("Failed to fetch videos");
-        const data = await res.json();
-
-        const mapped = (data.videos || []).map((v: any) => ({
-          id: v.video_id,
-          filename: v.filename,
-          stroke: v.stroke,
-          uploadedAt: v.upload_time,
-          feedback: v.score ? {
-            score: v.score,
-            strokeEfficiency: v.metrics?.strokeEfficiency ?? 0,
-            consistency: v.metrics?.consistency ?? 0,
-            speed: v.metrics?.speed ?? 0,
-            suggestions: v.suggestions ?? [],
-          } : undefined,
-        }));
-
-        setVideos(mapped);
-      } catch (err: any) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchVideos();
-  }, []);
+  const scored = (videos || []).filter((v) => v.score != null);
+  const avg = scored.length ? scored.reduce((s, v) => s + (v.score || 0), 0) / scored.length : null;
+  const best = scored.length ? Math.max(...scored.map((v) => v.score || 0)) : null;
+  const last = scored[scored.length - 1];
+  const prev = scored[scored.length - 2];
+  const recent = [...(videos || [])].reverse().slice(0, 6);
 
   return (
-    <div className="max-w-5xl w-full glass-panel p-8 sm:p-10 rounded-2xl">
-      <div className="mb-10 text-center sm:text-left">
-        <h2 className="text-3xl sm:text-4xl font-bold text-pool-800 mb-2">
-          Welcome back, <span className="text-pool-600">{user.name}</span>!
-        </h2>
-        <p className="text-pool-700/80 font-medium">Ready to dive into your training data?</p>
+    <div className="space-y-6">
+      <PageHeader title={`Welcome back, ${user?.name.split(" ")[0]}!`} subtitle="Ready to dive into your training data?" />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {ACTIONS.map((a) => (
+          <Link key={a.to} to={a.to} className={`group rounded-2xl p-5 bg-gradient-to-br shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all ${a.cls}`}>
+            <div className="w-11 h-11 rounded-full bg-white/25 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={a.icon} /></svg>
+            </div>
+            <h3 className="text-xl font-bold">{a.title}</h3>
+            <p className="text-sm opacity-90 mt-1">{a.body}</p>
+          </Link>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <Link
-          to="/upload"
-          className="group relative overflow-hidden bg-gradient-to-br from-pool-500 to-pool-600 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block text-white"
-        >
-          <div className="relative z-10">
-            <div className="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-            </div>
-            <h3 className="text-xl font-bold mb-2">Upload Swim Data</h3>
-            <p className="text-pool-100 text-sm">Upload your swimming session videos for AI analysis.</p>
-          </div>
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl group-hover:opacity-20 transition-opacity"></div>
-        </Link>
+      {error && <ErrorBox message={error} />}
+      {!videos && !error && <Card><Spinner label="Loading your sessions…" /></Card>}
 
-        <Link
-          to="/progress"
-          className="group relative overflow-hidden bg-gradient-to-br from-pool-400 to-pool-500 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block text-white"
-        >
-          <div className="relative z-10">
-            <div className="bg-white/20 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-            </div>
-            <h3 className="text-xl font-bold mb-2">Track Progress</h3>
-            <p className="text-pool-50 text-sm">View performance metrics and get coaching tips over time.</p>
+      {videos && (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <Stat label="Sessions analysed" value={scored.length} />
+            <Stat label="Average score" value={avg == null ? "–" : Math.round(avg)} sub="out of 100" />
+            <Stat label="Best score" value={best == null ? "–" : Math.round(best)} />
+            <Stat label="Latest" value={last ? Math.round(last.score || 0) : "–"}
+              sub={last && prev ? `${(last.score || 0) >= (prev.score || 0) ? "▲" : "▼"} ${Math.abs(Math.round((last.score || 0) - (prev.score || 0)))} vs previous` : last ? last.stroke : undefined} />
           </div>
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl group-hover:opacity-20 transition-opacity"></div>
-        </Link>
 
-        <Link
-          to="/drills"
-          className="group relative overflow-hidden bg-gradient-to-br from-accent-yellow to-yellow-500 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block text-pool-900"
-        >
-          <div className="relative z-10">
-            <div className="bg-white/30 w-12 h-12 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-pool-900">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            </div>
-            <h3 className="text-xl font-bold mb-2">Corrective Drills</h3>
-            <p className="text-pool-800 text-sm">Get personalized drills to improve your strokes based on feedback.</p>
-          </div>
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-20 rounded-full blur-xl group-hover:opacity-30 transition-opacity"></div>
-        </Link>
-      </div>
-
-      <div className="mt-8 border-t border-pool-200 pt-8">
-        <h3 className="text-2xl font-bold text-pool-800 mb-6 flex items-center">
-          <svg className="w-6 h-6 mr-2 text-pool-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-          Your Uploaded Videos
-        </h3>
-
-        {loading && (
-          <div className="flex justify-center items-center py-10">
-            <div className="w-8 h-8 border-4 border-pool-300 border-t-pool-600 rounded-full animate-spin"></div>
-            <span className="ml-3 text-pool-600 font-medium animate-pulse">Loading videos...</span>
-          </div>
-        )}
-        
-        {error && (
-          <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-md">
-            <p className="text-red-700 font-medium">Error loading videos: {error}</p>
-          </div>
-        )}
-        
-        {!loading && !error && videos.length === 0 && (
-          <div className="text-center py-10 bg-pool-50 rounded-xl border border-pool-100 border-dashed">
-            <p className="text-pool-600 font-medium mb-4">You haven't uploaded any videos yet.</p>
-            <Link to="/upload" className="text-pool-500 hover:text-pool-700 underline underline-offset-2">Upload your first video</Link>
-          </div>
-        )}
-
-        {!loading && !error && videos.length > 0 && <VideoList videos={videos} />}
-      </div>
+          <Card title="Recent analyses" action={videos.length > 0 && <Link to="/progress" className="text-sm font-semibold text-pool-600 hover:text-pool-800">View all →</Link>}>
+            {recent.length === 0 ? (
+              <EmptyState title="No swims analysed yet" body="Upload a 10–60 second side-view clip of yourself swimming to get your first feedback report."
+                cta={{ to: "/upload", label: "Analyze your first swim" }} />
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {recent.map((v) => (
+                  <Link key={v.video_id} to={`/analysis/${v.video_id}`}
+                    className="group rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:border-pool-300 transition-all bg-white">
+                    <div className="aspect-video bg-pool-900 relative overflow-hidden">
+                      {v.thumbnail && <img src={v.thumbnail} alt="" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition" />}
+                      {v.score != null && (
+                        <span className="absolute top-2 right-2 bg-white/95 rounded-full px-2.5 py-1 text-sm font-bold tabular-nums flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full" style={{ background: scoreColour(v.score) }} />{Math.round(v.score)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-pool-900 truncate">{v.filename}</span>
+                        <StrokeChip stroke={v.stroke} />
+                      </div>
+                      <div className="text-xs text-slate-500 mt-1">{fmtDate(v.upload_time, true)} · {v.skill_level}</div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </Card>
+        </>
+      )}
     </div>
   );
-};
-
-export default Dashboard;
+}

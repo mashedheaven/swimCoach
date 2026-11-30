@@ -1,28 +1,56 @@
-from flask import Flask
-from api.endpoints import api_bp
-from flask_cors import CORS
 import os
-from db.database import init_db
+import secrets
+import sys
+from pathlib import Path
 
-app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), '..', 'static'))
-app.config["UPLOAD_FOLDER"] = "uploads"
-app.config["VIDEO_FOLDER"] = "videos"
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-os.makedirs(app.config["VIDEO_FOLDER"], exist_ok=True)
-CORS(app, origins="http://localhost:5173", supports_credentials=True)
-# Allow both localhost and 127.0.0.1
-# Initialize DB tables
-init_db()
+BACKEND_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_DIR.parent
+for p in (str(BACKEND_DIR), str(PROJECT_ROOT)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-# Register endpoints Blueprint
-app.register_blueprint(api_bp)
+from flask import Flask  # noqa: E402
+from flask_cors import CORS  # noqa: E402
 
-# Then add any test or additional routes
-@app.route("/test")
-def test():
-    return "Hello SwimSensei123!"
+from api.endpoints import api_bp  # noqa: E402
+from config import STATIC_DIR  # noqa: E402
+from db.database import init_db  # noqa: E402
+
+
+def _secret_key() -> str:
+    """Signing key for auth tokens: env var, else a key persisted next to the DB."""
+    if os.environ.get("SWIMSENSEI_SECRET"):
+        return os.environ["SWIMSENSEI_SECRET"]
+    key_file = BACKEND_DIR / ".secret_key"
+    if not key_file.exists():
+        key_file.write_text(secrets.token_hex(32))
+    return key_file.read_text().strip()
+
+
+def create_app() -> Flask:
+    app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="/static")
+    app.config["SECRET_KEY"] = _secret_key()
+    app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024  # 300 MB uploads (matches the UI)
+    CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"], supports_credentials=True)
+    init_db()
+    app.register_blueprint(api_bp)
+
+    @app.route("/test")
+    def test():
+        return "Hello SwimSensei!"
+
+    return app
+
+
+app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=False, use_reloader=False, host="0.0.0.0", port=5001)
+    # Warm up models in the background so the first analysis is fast
+    if os.environ.get("SWIMSENSEI_PRELOAD", "1") == "1":
+        import threading
 
-
+        def _warm():
+            from services.swimcoach import get_coach
+            get_coach()
+        threading.Thread(target=_warm, daemon=True).start()
+    app.run(debug=False, use_reloader=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5001)), threaded=True)

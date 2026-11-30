@@ -1,0 +1,257 @@
+<title>SwimSensei Under the Hood</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column like a lane; a horizontal pipeline "lane" diagram up top, stage sections below, timing-sheet tables. */
+:root {
+  --bg: #f3f7fa;
+  --surface: #ffffff;
+  --ink: #0f2533;
+  --ink-2: #456070;
+  --line: #d5e2ea;
+  --pool: #0a6aa1;
+  --pool-soft: #e2f0f8;
+  --rope: #d6453d;
+  --lane: #f2c230;
+  --good: #0ca30c;
+  --warn: #b77c00;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1820; --surface: #11232e; --ink: #e6f0f5; --ink-2: #9db4c1; --line: #23404f;
+    --pool: #4cb0e8; --pool-soft: #15344a; --rope: #ef6a62; --lane: #f2c230; --good: #3fc43f; --warn: #e3a826;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1820; --surface: #11232e; --ink: #e6f0f5; --ink-2: #9db4c1; --line: #23404f;
+  --pool: #4cb0e8; --pool-soft: #15344a; --rope: #ef6a62; --lane: #f2c230; --good: #3fc43f; --warn: #e3a826;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+.read { max-width: 68ch; }
+header.hero { padding-block: 48px 28px; border-bottom: 4px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--rope) 0 22px, var(--surface) 22px 30px, var(--pool) 30px 52px, var(--surface) 52px 60px) 4; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--pool); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(42px, 7vw, 72px); letter-spacing: .01em; }
+h2 { font-size: 34px; margin-top: 56px; display: flex; align-items: baseline; gap: 14px; }
+h2 .lane-no { font-size: 15px; font-family: var(--font-mono); color: var(--ink); background: var(--lane); padding: 2px 8px; border-radius: 3px; transform: translateY(-4px); }
+h3 { font-size: 22px; margin-top: 24px; }
+p { margin: 12px 0; }
+.lede { font-size: 20px; color: var(--ink-2); max-width: 60ch; }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+code { background: var(--pool-soft); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--pool); }
+
+/* pipeline diagram */
+.diagram { margin-top: 28px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 12px; }
+.diagram svg { display: block; min-width: 860px; width: 100%; height: auto; }
+.diagram text { font-family: var(--font-body); }
+
+.callout { border-left: 4px solid var(--rope); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+.callout.note { border-left-color: var(--pool); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.panel h3 { margin-top: 0; }
+.panel p { margin: 6px 0 0; font-size: 15.5px; color: var(--ink-2); }
+
+.table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--pool); vertical-align: middle; margin-right: 6px; }
+
+.formula { font-family: var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 15px; line-height: 1.9; }
+.formula b { color: var(--pool); }
+ul.clean { padding-left: 20px; } ul.clean li { margin: 6px 0; }
+.tag { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--pool-soft); color: var(--pool); white-space: nowrap; }
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+@media (max-width: 520px) { body { font-size: 16px; } h2 { font-size: 28px; } }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">SwimSensei · Pattern Recognition Systems · Group 2</div>
+  <h1>SwimSensei under the hood</h1>
+  <p class="lede">What happens between “upload” and “here is your coaching plan”: seven stages, a vision classifier backed by the report's five models, one expert reference and an anomaly detector, plus why each one is there.</p>
+</header>
+
+<div class="diagram" role="img" aria-label="Pipeline: video, quality gate, pose estimation, then two branches. Branch one: temporal features to a five-model ensemble. Branch two: biomechanics and anomaly detection. Both feed the feedback engine.">
+<svg viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker>
+  </defs>
+  <g font-size="13" fill="var(--ink)">
+    <!-- column 1 -->
+    <rect x="8" y="95" width="104" height="60" rx="8" fill="var(--pool-soft)" stroke="var(--pool)"/>
+    <text x="60" y="120" text-anchor="middle" font-weight="700">Phone video</text>
+    <text x="60" y="139" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">≤ 60 s analysed</text>
+    <!-- 1 quality -->
+    <rect x="140" y="95" width="120" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="200" y="117" text-anchor="middle" font-weight="700">① Quality gate</text>
+    <text x="200" y="135" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">10 fps · blur · CLAHE</text>
+    <!-- 2 pose -->
+    <rect x="288" y="95" width="120" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="348" y="117" text-anchor="middle" font-weight="700">② MediaPipe</text>
+    <text x="348" y="135" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">33 landmarks/frame</text>
+    <!-- branch top -->
+    <rect x="450" y="22" width="150" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="525" y="44" text-anchor="middle" font-weight="700">③ Temporal features</text>
+    <text x="525" y="62" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">1.5 s windows → 660</text>
+    <rect x="630" y="22" width="150" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="705" y="44" text-anchor="middle" font-weight="700">④ Stroke</text>
+    <text x="705" y="62" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">VideoMAE v3 · CLIP v2 · v1</text>
+    <!-- branch bottom -->
+    <rect x="450" y="168" width="150" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="525" y="190" text-anchor="middle" font-weight="700">⑤ Biomechanics</text>
+    <text x="525" y="208" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">angles · rhythm vs experts</text>
+    <rect x="630" y="168" width="150" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="705" y="190" text-anchor="middle" font-weight="700">⑥ Isolation Forest</text>
+    <text x="705" y="208" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">unusual-posture frames</text>
+    <!-- feedback -->
+    <rect x="812" y="85" width="140" height="80" rx="8" fill="var(--lane)" stroke="var(--lane)"/>
+    <text x="882" y="112" text-anchor="middle" font-weight="700" fill="#0f2533">⑦ Feedback</text>
+    <text x="882" y="131" text-anchor="middle" font-size="11.5" fill="#0f2533">score · cues · frames</text>
+    <text x="882" y="148" text-anchor="middle" font-size="11.5" fill="#0f2533">drills · progress</text>
+  </g>
+  <g stroke="var(--ink-2)" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+    <path d="M112 125 H136"/>
+    <path d="M260 125 H284"/>
+    <path d="M408 125 C430 125 425 52 446 52"/>
+    <path d="M408 125 C430 125 425 198 446 198"/>
+    <path d="M600 52 H626"/>
+    <path d="M600 198 H626"/>
+    <path d="M780 52 C800 52 790 110 808 110"/>
+    <path d="M780 198 C800 198 790 140 808 140"/>
+    <path d="M705 82 V164" stroke-dasharray="4 4"/>
+  </g>
+  <text x="712" y="128" font-size="11" fill="var(--ink-2)">stroke picks the</text>
+  <text x="712" y="142" font-size="11" fill="var(--ink-2)">expert reference</text>
+</svg>
+</div>
+
+<section class="read">
+  <h2>The core idea</h2>
+  <p>Technique is about how a body moves, not what the pool looks like. So the first thing SwimSensei does is throw the pixels away and keep a <b>skeleton</b>. Water, glare, lane ropes and background all disappear. Everything after that works on a few hundred interpretable numbers.</p>
+  <p>That choice explains most of the report's results. On a small dataset (about 20 instructional videos), classical models on hand-engineered pose features beat deep networks: Gradient Boosting reached 98% versus 88% for the CNN. It also makes the coaching explainable, because every cue traces back to a measured joint angle.</p>
+</section>
+
+<h2><span class="lane-no">1</span>Frame sampling &amp; quality gate</h2>
+<div class="read">
+  <p>The video is sampled at <b>10 frames per second</b>, the rate the training frames were extracted at. The window statistics later on (spread, min, max) depend on the frame rate, so inference has to match training. The original backend used 5 fps.</p>
+  <p>Each frame is scored for <b>sharpness</b> (variance of the Laplacian), <b>brightness</b> and <b>contrast</b>. Murky, low-contrast frames are enhanced with <b>CLAHE</b>, which equalises the histogram tile by tile with a clip limit so highlights don't blow out. It's the standard trick for underwater footage. If too few frames contain a swimmer, the app stops and tells you how to re-film rather than inventing a result.</p>
+</div>
+
+<h2><span class="lane-no">2</span>Pose estimation</h2>
+<div class="read">
+  <p><b>MediaPipe BlazePose</b> (heavy model) finds 33 landmarks per frame, each with x, y, depth and a visibility score. It was chosen over OpenPose and YOLOv7-Pose because it runs in real time on a laptop CPU and gives the most detailed single-person skeleton. Frames with no detected swimmer (splash, full submersion) are skipped, exactly as in training.</p>
+</div>
+
+<h2><span class="lane-no">3</span>Temporal features</h2>
+<div class="read">
+  <p>One frame can't tell freestyle from butterfly, because at some moments they look identical. So poses are grouped into <b>1.5-second sliding windows</b> (15 frames, 67% overlap), roughly one stroke cycle. For every landmark coordinate the window is summarised by mean, standard deviation, min, max and inter-quartile range:</p>
+  <div class="formula">33 landmarks × 4 values (x, y, z, visibility) × 5 statistics = <b>660 features per window</b></div>
+  <p>These summaries capture rhythm and amplitude. In butterfly, for example, both wrists rise and fall together; in freestyle they alternate. They also tolerate the occasional missed frame.</p>
+</div>
+
+<h2><span class="lane-no">4</span>Stroke classification</h2>
+<div class="read">
+  <h3>v3 · VideoMAE motion classifier (decides the stroke)</h3>
+  <p>A stroke is a <b>motion pattern</b>: arms alternating or together, recovering over or under the water. One frame often can't show that, and 20 labelled videos can't teach a model every camera angle. So v3 borrows a model that has already watched thousands of swimmers. <b>VideoMAE</b> is a video transformer trained on <b>Kinetics-400</b>, ~300,000 YouTube action clips whose classes include breaststroke, butterfly and backstroke from every angle. It watches one 2-second clip per second of your video. Two small classifiers trained on our <b>32 labelled videos</b> read its stroke scores and its motion embedding, and their answers are averaged. This is transfer learning: the big model is frozen, only the small heads are trained.</p>
+  <div class="formula">A video it has never seen (each held out in turn): <b>27 / 31 = 87%</b>, all 12 test clips right<br>CLIP frames (v2): 19 / 32 = 59% · report's pose models (v1): 2 / 11 = 18%</div>
+  <p>The four misses are two one-arm freestyle drills and two talk-heavy tutorials. The 11 extra videos came from the team's own source list. Every report still asks <b>“Is this right?”</b>. A correction re-runs the coaching against the right expert reference and is saved as a labelled example; <code>models/train_stroke_video.py</code> folds every confirmed upload into the next retrain.</p>
+  <h3>v2 · CLIP frame classifier (shown for comparison)</h3>
+  <p>The report's pose models were trained on side-on tutorials, but real clips are filmed head-on, from above or underwater, where the pose model often loses the swimmer. So the stroke is now recognised from the <b>whole image</b>. Every half second a frame goes through <b>CLIP ViT-B/16</b>, the vision-language model the team already used for auto-labelling. Zero-shot prompts skip frames that show an empty pool, someone standing or a title card. A small classifier trained on labelled videos and 95 photos scores each remaining frame, and the clip's answer is the average.</p>
+  <p>It worked from any angle but saw no motion: right on 45% of never-seen videos with 20 training videos, 59% with 32.</p>
+  <h3>v1 · the report's five pose models (shown for comparison)</h3>
+</div>
+<div class="read"><p>Whenever the body is tracked well enough, every window is also standardised with the training scaler and classified by all five models. Their probabilities are combined by a <b>weighted soft vote</b>, then averaged over every window in the clip.</p></div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Model</th><th>How it decides</th><th>Why it's here</th><th class="num">Report acc.</th><th class="num">Vote weight</th></tr></thead>
+  <tbody>
+    <tr><td><b>Gradient Boosting</b></td><td>300 shallow trees built in sequence, each correcting the previous trees' mistakes.</td><td>Best on engineered tabular features; its feature importances power the explanation panel.</td><td class="num">98.0%</td><td class="num"><span class="bar" style="width:65px"></span>0.65</td></tr>
+    <tr><td><b>SVM (RBF)</b></td><td>Maps windows into a high-dimensional space and draws the widest-margin boundary between strokes.</td><td>Strong with many features and few samples; a very different bias from trees.</td><td class="num">97.7%</td><td class="num"><span class="bar" style="width:64px"></span>0.64</td></tr>
+    <tr><td><b>1-D CNN</b></td><td>Learned filters slide over the feature vector; residual blocks ease training.</td><td>A deep-learning view that learns feature combinations by itself.</td><td class="num">87.8%</td><td class="num"><span class="bar" style="width:54px"></span>0.54</td></tr>
+    <tr><td><b>Random Forest</b></td><td>200 deep trees on random subsets of data and features, majority vote.</td><td>Robust baseline whose mistakes differ from Gradient Boosting's.</td><td class="num">85.1%</td><td class="num"><span class="bar" style="width:52px"></span>0.52</td></tr>
+    <tr><td><b>Temporal ConvNet</b></td><td>Dilated causal convolutions (dilation 1, 2, 4) for long-range patterns.</td><td>Kept for completeness; its training collapsed, so it barely votes.</td><td class="num">42.9%</td><td class="num"><span class="bar" style="width:10px"></span>0.10</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="read">
+  <p><b>Weight = accuracy − ⅓</b>, a model's skill above random guessing among three strokes. Averaging over all windows is the report's “majority vote over frames”, which stops one confusing moment from flipping the answer. The analysis page shows each model's vote and the per-window decision strip.</p>
+  <div class="callout">
+    <b>Read this before quoting 98%.</b> The report's accuracies come from a random split of <i>windows</i>, so overlapping windows from the same video sit in both training and test. On whole videos the models never saw, the v1 ensemble named the right stroke for only <b>2 of 11 test clips (18%)</b>, calling most of them breaststroke. Its explanation panel shows why: the most important landmarks are eyes and heels, so it learnt camera framing rather than technique. That's why the video model (v3) now decides the stroke, and why <b>87% on unseen videos</b> is the number to quote. The 98% is real but measures windows of videos the model had already seen.
+  </div>
+</div>
+
+<h2><span class="lane-no">5</span>Biomechanics &amp; the expert reference</h2>
+<div class="read">
+  <p>This is the coaching engine, and it's fully transparent. On the side of the body facing the camera (whichever of the seven key landmarks is most visible), it measures:</p>
+</div>
+<div class="grid2">
+  <div class="panel"><h3>Elbow angle</h3><p>Shoulder–elbow–wrist. A straight or dropped elbow in the pull loses propulsion.</p></div>
+  <div class="panel"><h3>Arm reach</h3><p>Hip–shoulder–elbow. How far the arm extends before the catch.</p></div>
+  <div class="panel"><h3>Hip line</h3><p>Shoulder–hip–knee. Piking or over-arching adds drag.</p></div>
+  <div class="panel"><h3>Knee bend</h3><p>Hip–knee–ankle. A “bicycle” kick bends the knee too much.</p></div>
+  <div class="panel"><h3>Head alignment</h3><p>Ear–shoulder–hip. A lifted head sinks the hips.</p></div>
+  <div class="panel"><h3>Body tilt</h3><p>Shoulder–hip line against the horizontal. How flat you float.</p></div>
+</div>
+<div class="read">
+  <p>The same angles were computed on <b>6,314 expert frames</b> from the training videos and summarised per stroke as percentiles. A joint sweeps through a range during a stroke, so SwimSensei compares <b>distributions</b>, not single values:</p>
+  <div class="formula">deviation = mean |you<sub>q</sub> − expert<sub>q</sub>| for q ∈ {p10, p25, p50, p75, p90}, in units of ½ expert IQR (≥ 12°)<br>angle score = 100 · e<sup>−0.6 · deviation</sup> &nbsp;·&nbsp; on target &lt; 0.35 ≤ watch &lt; 1 ≤ fix first</div>
+  <p>The sign of the difference gives the direction (“too straight”, “too bent”). The ratio of ranges of motion catches movements that are too small or too big. Each finding maps to a plain-language cue and to drill tags.</p>
+  <h3>Rhythm</h3>
+  <p>The wrist's path relative to the shoulder is projected onto its main direction of motion. Its <b>autocorrelation</b> peaks once per stroke cycle. The lag gives the <b>stroke rate</b> (cycles per minute) and the peak height gives <b>rhythm consistency</b>. If the arm isn't tracked continuously for about two cycles, rhythm is reported as not measurable instead of guessed.</p>
+</div>
+
+<h2><span class="lane-no">6</span>Unsupervised anomaly detection</h2>
+<div class="read">
+  <p>There are no labelled examples of “bad technique”, so this step learns only what <i>good</i> looks like. One <b>Isolation Forest</b> per stroke is trained on the experts' six-angle vectors. It builds random trees that split on random features and thresholds. A posture unlike the training data gets isolated after very few splits. Those frames become orange dots on the timeline and outlined frames in the gallery, and their share lowers the score slightly.</p>
+</div>
+
+<h2><span class="lane-no">7</span>Score, cues and drills</h2>
+<div class="formula">overall = <b>0.55</b>·technique + <b>0.20</b>·rhythm consistency + <b>0.15</b>·model confidence + <b>0.10</b>·anomaly-free frames<br>(an unmeasurable part is dropped and the weights renormalised) · Expert ≥ 80 · Intermediate ≥ 60 · Beginner below</div>
+<div class="read">
+  <p>Biomechanics carries most of the weight because it's what the swimmer can change. The largest deviations become the numbered coaching plan. Each of the 13 catalogue drills is tagged with the issues it fixes and the strokes it suits; drills are ranked by overlap with your cues, weighted by severity. Up to eight frames are drawn with a skeleton coloured by status (green on target, amber watch, red fix first) and labelled with angles.</p>
+</div>
+
+<h2>What changed from the original MVP</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Before</th><th>Now</th></tr></thead>
+  <tbody>
+    <tr><td>Models loaded from an empty folder, so the backend crashed on start</td><td>Model folder auto-detected; all five models load</td></tr>
+    <tr><td>CNN fed unscaled features; RF and TCN unused; hard vote on one averaged vector</td><td>Identical scaled input to all five; weighted soft vote per window, averaged over the clip</td></tr>
+    <tr><td>Stroke right on 2 of 11 test clips</td><td>VideoMAE motion classifier: 87% on never-seen videos (all 12 test clips), user corrections retrain it</td></tr>
+    <tr><td>Score from detection rate; speed hard-coded to 1.2 m/s</td><td>Joint-angle comparison with experts, autocorrelation rhythm, anomaly rate</td></tr>
+    <tr><td>Suggestions picked by score bucket; first 10 raw frames shown</td><td>Prioritised angle-specific cues; skeleton overlays with notes; frame-by-frame chart</td></tr>
+    <tr><td>Every upload saved as user 1; no auth on data</td><td>Token auth, per-user history, delete-my-data, consent on upload</td></tr>
+    <tr><td>4 drills unrelated to the feedback; completion not saved</td><td>13 tagged drills recommended from your cues; completion persisted</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Limits to keep in mind</h2>
+<ul class="clean read">
+  <li>32 videos and three strokes; backstroke isn't covered yet. On a never-seen video the stroke is right about 87% of the time, so the app still asks you to confirm it.</li>
+  <li>The explanation panel shows heavy reliance on face and foot landmarks, a sign the 660-feature models partly learnt camera framing. Next steps: normalise poses for position and scale, validate by video (GroupKFold), and collect more swimmers and angles.</li>
+  <li>2-D angles from one camera; the far side of the body is mostly hidden.</li>
+  <li>Speed needs a known distance in the frame, so the app reports stroke rate instead.</li>
+  <li>A supplement to a qualified coach, never a replacement.</li>
+</ul>
+
+<footer>Code references: <code>backend/services/swimcoach.py</code> (pipeline), <code>backend/services/classifier.py</code> (ensemble), <code>sensing/biomechanics.py</code> (angles, rhythm, rules), <code>models/build_reference_profiles.py</code> (expert ranges and Isolation Forests). Full write-up in <code>docs/HOW_IT_WORKS.md</code>.</footer>
+</div>

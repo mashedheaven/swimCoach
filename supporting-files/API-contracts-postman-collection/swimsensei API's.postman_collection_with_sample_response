@@ -1,0 +1,1145 @@
+{
+	"info": {
+		"_postman_id": "0ec72d58-85a1-4fd8-9308-336a61e1944c",
+		"name": "swimsensei API's",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47615355",
+		"_collection_link": "https://ektaiss817-3380246.postman.co/workspace/ekta-iss's-Workspace~444a7dee-87d5-4085-8a68-c93ced81838a/collection/47615355-0ec72d58-85a1-4fd8-9308-336a61e1944c?action=share&source=collection_link&creator=47615355"
+	},
+	"item": [
+		{
+			"name": "upload",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/upload",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"upload"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "upload",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/upload",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"upload"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:16:46 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1532"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"filename\": \"sample_freestyle.mp4\",\n    \"results\": {\n        \"feedback\": {\n            \"message\": \"Good posture\",\n            \"score\": 0.8,\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ]\n        },\n        \"metrics\": {\n            \"consistency\": 90,\n            \"speed\": 1.35,\n            \"strokeEfficiency\": 70\n        },\n        \"skillLevel\": \"Intermediate\",\n        \"stroke\": \"freestyle\",\n        \"visualFeedback\": [\n            \"http://127.0.0.1:5000/static/frames/frame_1759670184232_0.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670185647_30.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670187004_60.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670188504_90.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670190831_120.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670192206_150.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670193724_180.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670195531_210.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670197007_240.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670198372_270.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670199760_300.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670201155_330.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670202516_360.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670204241_390.jpg\",\n            \"http://127.0.0.1:5000/static/frames/frame_1759670205617_420.jpg\"\n        ]\n    },\n    \"status\": \"success\"\n}"
+				}
+			]
+		},
+		{
+			"name": "preprocess",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+						},
+						{
+							"key": "stroke",
+							"value": "butterfly",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/preprocess",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"preprocess"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "preprocess",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+								},
+								{
+									"key": "stroke",
+									"value": "butterfly",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/preprocess",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"preprocess"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 12:22:46 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "143"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"filename\": \"sample_freestyle.mp4\",\n    \"frame_info\": {\n        \"height\": 480,\n        \"width\": 640\n    },\n    \"num_frames\": 23,\n    \"status\": \"success\"\n}"
+				}
+			]
+		},
+		{
+			"name": "sensing",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/sensing",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"sensing"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "sensing",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/sensing",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"sensing"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:18:02 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "388"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"filename\": \"sample_freestyle.mp4\",\n    \"keypoints_sample\": [\n        [\n            [\n                10,\n                20\n            ],\n            [\n                15,\n                25\n            ]\n        ],\n        [\n            [\n                10,\n                20\n            ],\n            [\n                15,\n                25\n            ]\n        ],\n        [\n            [\n                10,\n                20\n            ],\n            [\n                15,\n                25\n            ]\n        ]\n    ],\n    \"num_frames\": 23,\n    \"status\": \"success\"\n}"
+				}
+			]
+		},
+		{
+			"name": "predict",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+						},
+						{
+							"key": "stroke",
+							"value": "backstroke",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/predict",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"predict"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "predict",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+								},
+								{
+									"key": "stroke",
+									"value": "backstroke",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:5000/api/predict",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"predict"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:18:44 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1245"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"filename\": \"sample_freestyle.mp4\",\n    \"model_results\": {\n        \"feedback\": {\n            \"message\": \"Good posture\",\n            \"score\": 0.8,\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ]\n        },\n        \"metrics\": {\n            \"consistency\": 90,\n            \"speed\": 1.35,\n            \"strokeEfficiency\": 70\n        },\n        \"skillLevel\": \"Intermediate\",\n        \"stroke\": \"backstroke\",\n        \"visualFeedback\": [\n            \"static/frames/frame_1759670302601_0.jpg\",\n            \"static/frames/frame_1759670304069_30.jpg\",\n            \"static/frames/frame_1759670305510_60.jpg\",\n            \"static/frames/frame_1759670306994_90.jpg\",\n            \"static/frames/frame_1759670308447_120.jpg\",\n            \"static/frames/frame_1759670309899_150.jpg\",\n            \"static/frames/frame_1759670311322_180.jpg\",\n            \"static/frames/frame_1759670312681_210.jpg\",\n            \"static/frames/frame_1759670314049_240.jpg\",\n            \"static/frames/frame_1759670315640_270.jpg\",\n            \"static/frames/frame_1759670317049_300.jpg\",\n            \"static/frames/frame_1759670318443_330.jpg\",\n            \"static/frames/frame_1759670320097_360.jpg\",\n            \"static/frames/frame_1759670321489_390.jpg\",\n            \"static/frames/frame_1759670322900_420.jpg\"\n        ]\n    },\n    \"predicted_stroke\": \"backstroke\",\n    \"status\": \"success\"\n}"
+				}
+			]
+		},
+		{
+			"name": "feedback",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+						},
+						{
+							"key": "stroke",
+							"value": "butterfly",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/feedback",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"feedback"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "feedback",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Ekta/M-Tech/sem2-PRS/MVP/codebase-swimCoach/swim-sensei/data/raw/sample_freestyle.mp4"
+								},
+								{
+									"key": "stroke",
+									"value": "butterfly",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:5000/api/feedback",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"feedback"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:19:27 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "252"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"feedback\": {\n        \"message\": \"Good posture\",\n        \"score\": 0.8,\n        \"suggestions\": [\n            \"Keep elbows higher\",\n            \"Improve kick timing\"\n        ]\n    },\n    \"filename\": \"sample_freestyle.mp4\",\n    \"predicted_stroke\": \"butterfly\",\n    \"status\": \"success\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Signup",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test\",\r\n  \"email\": \"Test@test.com\",\r\n  \"password\": \"123456\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/signup",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"signup"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Signup",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Test\",\r\n  \"email\": \"Test@test.com\",\r\n  \"password\": \"123456\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"signup"
+							]
+						}
+					},
+					"status": "CREATED",
+					"code": 201,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:20:07 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "45"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"User created successfully\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"alex@test.com\",\r\n  \"password\": \"Alex@123\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Login",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"alex@test.com\",\r\n  \"password\": \"Alex@123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:20:36 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "82"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"email\": \"alex@test.com\",\n    \"message\": \"Login successful\",\n    \"name\": \"Alex\"\n}"
+				}
+			]
+		},
+		{
+			"name": "forgot-password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"alex@test.com\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/forgot-password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"forgot-password"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "forgot-password",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"alex@test.com\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/forgot-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"forgot-password"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:20:51 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "114"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"link\": \"http://localhost:3000/reset-password?email=alex@test.com\",\n    \"message\": \"Password reset link sent\"\n}"
+				}
+			]
+		},
+		{
+			"name": "reset-password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"Test@test.com\",\r\n  \"password\": \"newpassword123\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/reset-password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"reset-password"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "reset-password",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"Test@test.com\",\r\n  \"password\": \"newpassword123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/reset-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reset-password"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:21:07 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "45"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Password reset successful\"\n}"
+				}
+			]
+		},
+		{
+			"name": "videos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/get_videos",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"get_videos"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "videos",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:5000/api/get_videos",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"get_videos"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:21:19 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "8536"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"success\",\n    \"videos\": [\n        {\n            \"filename\": \"alice_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0.9,\n                \"speed\": 1.25,\n                \"strokeEfficiency\": 0.82\n            },\n            \"score\": 8.5,\n            \"stroke\": \"Freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T14:40:57.161190\",\n            \"video_id\": 1\n        },\n        {\n            \"filename\": \"alice_backstroke.mp4\",\n            \"metrics\": {\n                \"consistency\": 0.85,\n                \"speed\": 1.1,\n                \"strokeEfficiency\": 0.75\n            },\n            \"score\": 7.8,\n            \"stroke\": \"Backstroke\",\n            \"suggestions\": [\n                \"Kick stronger\"\n            ],\n            \"upload_time\": \"2025-09-19T14:40:57.161190\",\n            \"video_id\": 2\n        },\n        {\n            \"filename\": \"bob_butterfly.mp4\",\n            \"metrics\": {\n                \"consistency\": 0.92,\n                \"speed\": 1.3,\n                \"strokeEfficiency\": 0.88\n            },\n            \"score\": 9,\n            \"stroke\": \"Butterfly\",\n            \"suggestions\": [\n                \"Improve timing\"\n            ],\n            \"upload_time\": \"2025-09-19T14:40:57.161190\",\n            \"video_id\": 3\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T14:43:11.020296\",\n            \"video_id\": 4\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T14:45:51.079138\",\n            \"video_id\": 5\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T15:09:35.815417\",\n            \"video_id\": 6\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T15:11:20.394332\",\n            \"video_id\": 7\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T15:19:42.659400\",\n            \"video_id\": 8\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T15:25:42.353223\",\n            \"video_id\": 9\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-19T15:28:20.822982\",\n            \"video_id\": 10\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-20T02:11:22.192311\",\n            \"video_id\": 11\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-20T06:24:42.248529\",\n            \"video_id\": 12\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-28T09:08:51.322740\",\n            \"video_id\": 13\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-28T09:15:57.884407\",\n            \"video_id\": 14\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-28T11:03:51.621603\",\n            \"video_id\": 15\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-30T07:01:25.459224\",\n            \"video_id\": 16\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-30T07:27:19.816472\",\n            \"video_id\": 17\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-09-30T07:32:12.736115\",\n            \"video_id\": 18\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-10-04T04:12:27.371593\",\n            \"video_id\": 19\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": null,\n                \"speed\": null,\n                \"strokeEfficiency\": null\n            },\n            \"score\": null,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [],\n            \"upload_time\": \"2025-10-05T12:22:46.633435\",\n            \"video_id\": 20\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"freestyle\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-10-05T13:16:46.709137\",\n            \"video_id\": 21\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": null,\n                \"speed\": null,\n                \"strokeEfficiency\": null\n            },\n            \"score\": null,\n            \"stroke\": \"backstroke\",\n            \"suggestions\": [],\n            \"upload_time\": \"2025-10-05T13:18:44.027937\",\n            \"video_id\": 22\n        },\n        {\n            \"filename\": \"sample_freestyle.mp4\",\n            \"metrics\": {\n                \"consistency\": 0,\n                \"speed\": 0,\n                \"strokeEfficiency\": 0\n            },\n            \"score\": 0.8,\n            \"stroke\": \"butterfly\",\n            \"suggestions\": [\n                \"Keep elbows higher\",\n                \"Improve kick timing\"\n            ],\n            \"upload_time\": \"2025-10-05T13:19:27.421688\",\n            \"video_id\": 23\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "get_drills",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/get_drills",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"get_drills"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "get_drills",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:5000/api/get_drills",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"get_drills"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Server",
+							"value": "Werkzeug/3.1.3 Python/3.11.4"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 05 Oct 2025 13:21:28 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1326"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:5173"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"drills\": [\n        {\n            \"description\": \"Keep your elbow high throughout the stroke.\",\n            \"id\": 1,\n            \"name\": \"High-Elbow Drill\",\n            \"priority\": 1,\n            \"reps\": \"5 x 25m\",\n            \"videoUrl\": \"http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4\"\n        },\n        {\n            \"description\": \"Focus on arm synchronization to improve stroke consistency.\",\n            \"id\": 2,\n            \"name\": \"Catch-Up Drill\",\n            \"priority\": 2,\n            \"reps\": \"4 x 50m\",\n            \"videoUrl\": \"http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4\"\n        },\n        {\n            \"description\": \"Align yourself horizontally stable in water.\",\n            \"id\": 3,\n            \"name\": \"Allignment Drill\",\n            \"priority\": 3,\n            \"reps\": \"5 x 25m\",\n            \"videoUrl\": \"http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4\"\n        },\n        {\n            \"description\": \"Keep you head position balanced in water so that you can breathe\",\n            \"id\": 4,\n            \"name\": \"Head-Position Drill\",\n            \"priority\": 4,\n            \"reps\": \"5 x 25m\",\n            \"videoUrl\": \"http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4\"\n        },\n        {\n            \"description\": \"Keep your legs active in order to prevent from drowning\",\n            \"id\": 5,\n            \"name\": \"Leg-Kicks Drill\",\n            \"priority\": 5,\n            \"reps\": \"5 x 25m\",\n            \"videoUrl\": \"http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4\"\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "get_a_drill",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/videos/drills/high_elbow.mp4",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"videos",
+						"drills",
+						"high_elbow.mp4"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

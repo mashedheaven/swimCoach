@@ -1,153 +1,114 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { api } from "../api";
+import type { Drill } from "../api";
+import { Card, EmptyState, ErrorBox, PageHeader, Spinner, fmtDate } from "../components/ui";
 
-// Drill type
-export interface Drill {
-  id: number;
-  name: string;
-  description: string;
-  reps: string;
-  videoUrl?: string; // optional demo video
-  priority: number;
-}
-
-const Drills: React.FC = () => {
-  const [drills, setDrills] = useState<Drill[]>([]);
-  const [completedDrills, setCompletedDrills] = useState<number[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchDrills = async () => {
-      try {
-        const res = await fetch("http://127.0.0.1:5001/api/get_drills");
-        if (!res.ok) throw new Error("Failed to fetch drills");
-
-        const data = await res.json();
-        const sortedDrills = (data.drills || []).sort((a: Drill, b: Drill) => a.priority - b.priority);
-        setDrills(sortedDrills);
-      } catch (err: any) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchDrills();
-  }, []);
-
-
-  const handleCompleteDrill = async (drillId: number) => {
-    try {
-      const res = await fetch("http://127.0.0.1:5001/api/complete_drill", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_id: 1, // replace with actual user id
-          drill_id: drillId,
-          video_id: 5 // optional
-        }),
-      });
-
-      const data = await res.json();
-      if (data.status === "success") {
-        setCompletedDrills((prev) => [...prev, drillId]);
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  if (loading)
-    return <p className="text-center mt-10 text-gray-500 animate-pulse">Loading drills...</p>;
-  if (error)
-    return <p className="text-center mt-10 text-red-500 font-semibold">Error: {error}</p>;
-
+function DrillCard({ d, rank, onToggle }: { d: Drill; rank?: number; onToggle: (d: Drill) => void }) {
+  const [playing, setPlaying] = useState(false);
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-10">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h2 className="text-3xl md:text-5xl font-bold text-pool-800 mb-4 tracking-tight">
-          Your Corrective Drills
-        </h2>
-        <p className="text-pool-600 font-medium text-lg">Personalized exercises based on your AI feedback to perfect your technique.</p>
-      </div>
-
-      {drills.length === 0 ? (
-        <div className="glass-panel p-12 rounded-3xl text-center border-dashed border-2 border-pool-300">
-          <svg className="w-16 h-16 text-pool-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-          <h3 className="text-xl font-bold text-pool-800 mb-2">No Drills Assigned</h3>
-          <p className="text-pool-600">Upload a video to get personalized drills based on your performance.</p>
+    <div className={`bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border ${rank && rank <= 2 && !d.completed ? "border-accent-yellow ring-4 ring-accent-yellow/20" : "border-white/60"}`}>
+      {d.videoUrl ? (
+        <div className="relative aspect-video bg-pool-900">
+          {playing ? (
+            <video src={d.videoUrl} controls autoPlay className="w-full h-full object-cover" />
+          ) : (
+            <button onClick={() => setPlaying(true)} className="absolute inset-0 group" aria-label={`Play ${d.name} demo`}>
+              <video src={`${d.videoUrl}#t=1`} preload="metadata" muted className="w-full h-full object-cover opacity-80" />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                  <svg className="w-6 h-6 text-pool-700 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6V4z" /></svg>
+                </span>
+              </span>
+            </button>
+          )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {drills.map((d, index) => {
-            const isCompleted = completedDrills.includes(d.id);
-            const isTopDrill = index < 3; // top 3 recommended drills
-
-            return (
-              <div
-                key={d.id}
-                className={`flex flex-col bg-white rounded-3xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group relative
-        ${isCompleted ? "opacity-75" : ""}
-        ${isTopDrill && !isCompleted ? "border-2 border-accent-yellow ring-4 ring-accent-yellow/10" : "border border-pool-100"}`}
-              >
-                {isTopDrill && !isCompleted && (
-                  <div className="absolute top-0 right-0 bg-accent-yellow text-pool-900 text-xs font-bold px-3 py-1 rounded-bl-xl z-10 shadow-sm flex items-center">
-                    <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
-                    Top Priority
-                  </div>
-                )}
-                
-                {isCompleted && (
-                  <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px] z-20 flex items-center justify-center rounded-3xl pointer-events-none">
-                    <div className="bg-green-500 text-white p-3 rounded-full shadow-lg transform rotate-12 scale-110">
-                      <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                    </div>
-                  </div>
-                )}
-
-                {d.videoUrl ? (
-                  <div className="relative pt-[56.25%] bg-pool-900 overflow-hidden">
-                    <video src={d.videoUrl} className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-transparent transition-colors">
-                      <div className="w-12 h-12 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer">
-                        <svg className="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" /></svg>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="h-40 bg-pool-100 flex items-center justify-center text-pool-400">
-                    <svg className="w-12 h-12 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                  </div>
-                )}
-
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold text-pool-900 mb-2">{d.name}</h3>
-                  <p className="text-pool-600 mb-6 flex-grow leading-relaxed line-clamp-3">{d.description}</p>
-                  
-                  <div className="bg-pool-50 p-3 rounded-xl mb-6 border border-pool-100">
-                    <p className="text-xs text-pool-500 uppercase tracking-wider font-bold mb-1">Target</p>
-                    <p className="text-pool-800 font-semibold">{d.reps}</p>
-                  </div>
-
-                  <button
-                    onClick={() => handleCompleteDrill(d.id)}
-                    disabled={isCompleted}
-                    className={`w-full py-3 rounded-xl font-bold transition-all duration-300 ${
-                      isCompleted 
-                        ? "bg-green-100 text-green-700 cursor-not-allowed" 
-                        : "bg-pool-600 text-white hover:bg-pool-700 hover:shadow-md transform hover:-translate-y-0.5"
-                    }`}
-                  >
-                    {isCompleted ? "Completed" : "Mark as Completed"}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <div className="aspect-video bg-gradient-to-br from-pool-100 to-pool-200 flex items-center justify-center text-pool-500 text-sm font-medium">No demo video yet</div>
       )}
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-lg font-bold text-pool-900">{d.name}</h3>
+          {rank && <span className="text-xs font-bold bg-accent-yellow text-pool-900 rounded-full px-2 py-0.5 whitespace-nowrap">#{rank}</span>}
+        </div>
+        {d.reason && <p className="text-xs font-semibold text-pool-600 mt-1">{d.reason}</p>}
+        <p className="text-sm text-slate-700 mt-2 flex-1">{d.description}</p>
+        <div className="flex flex-wrap gap-2 mt-3 text-xs">
+          <span className="bg-pool-50 text-pool-800 font-semibold rounded-lg px-2 py-1">{d.reps}</span>
+          <span className="bg-slate-100 text-slate-700 rounded-lg px-2 py-1 capitalize">{d.strokes === "all" ? "All strokes" : d.strokes.replace(/,/g, ", ")}</span>
+        </div>
+        <p className="text-xs text-slate-500 mt-2"><b>Focus:</b> {d.focus}</p>
+        <button onClick={() => onToggle(d)}
+          className={`mt-4 w-full py-2.5 rounded-xl font-semibold text-sm ${d.completed ? "bg-green-100 text-green-800 hover:bg-green-200" : "bg-pool-600 text-white hover:bg-pool-700"}`}>
+          {d.completed ? "✓ Completed (undo)" : "Mark as completed"}
+        </button>
+      </div>
     </div>
   );
-};
+}
 
-export default Drills;
+export default function Drills() {
+  const [data, setData] = useState<Awaited<ReturnType<typeof api.drills>> | null>(null);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("all");
+
+  useEffect(() => { api.drills().then(setData).catch((e) => setError(e.message)); }, []);
+
+  const toggle = async (d: Drill) => {
+    const completed = !d.completed;
+    await api.completeDrill(d.id, completed, data?.source?.video_id);
+    setData((prev) => prev && {
+      ...prev,
+      recommended: prev.recommended.map((x) => (x.id === d.id ? { ...x, completed } : x)),
+      drills: prev.drills.map((x) => (x.id === d.id ? { ...x, completed } : x)),
+    });
+  };
+
+  if (error) return <ErrorBox message={error} />;
+  if (!data) return <Card><Spinner label="Loading drills…" /></Card>;
+
+  const recIds = new Set(data.recommended.map((d) => d.id));
+  const library = data.drills.filter((d) => !recIds.has(d.id) && (filter === "all" || d.strokes === "all" || d.strokes.includes(filter)));
+  const done = data.recommended.filter((d) => d.completed).length;
+
+  return (
+    <div className="space-y-8">
+      <PageHeader title="Corrective drills" subtitle="Personalised exercises based on your AI feedback" />
+
+      <section>
+        <div className="flex flex-wrap items-end justify-between gap-2 mb-4">
+          <div>
+            <h2 className="text-xl font-bold text-white drop-shadow">Recommended for you</h2>
+            {data.source && (
+              <p className="text-pool-100 text-sm">
+                From your <Link className="underline" to={`/analysis/${data.source.video_id}`}>{data.source.stroke} analysis</Link> on {fmtDate(data.source.upload_time)} · {done}/{data.recommended.length} completed
+              </p>
+            )}
+          </div>
+        </div>
+        {data.recommended.length === 0 ? (
+          <Card><EmptyState title="No recommendations yet" body="Analyze a swim and we'll prioritise drills for the issues we find." cta={{ to: "/upload", label: "Analyze a swim" }} /></Card>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {data.recommended.map((d, i) => <DrillCard key={d.id} d={d} rank={i + 1} onToggle={toggle} />)}
+          </div>
+        )}
+      </section>
+
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 className="text-xl font-bold text-white drop-shadow">Drill library</h2>
+          <div className="flex gap-1 bg-white/90 rounded-xl p-1">
+            {["all", "freestyle", "breaststroke", "butterfly"].map((s) => (
+              <button key={s} onClick={() => setFilter(s)}
+                className={`px-3 py-1.5 rounded-lg text-sm font-semibold capitalize ${filter === s ? "bg-pool-600 text-white" : "text-pool-800 hover:bg-pool-50"}`}>{s}</button>
+            ))}
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {library.map((d) => <DrillCard key={d.id} d={d} onToggle={toggle} />)}
+        </div>
+      </section>
+    </div>
+  );
+}

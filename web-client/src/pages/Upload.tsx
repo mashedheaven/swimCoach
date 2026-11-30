@@ -1,166 +1,192 @@
-// src/pages/Upload.tsx
-import React, { useState } from "react";
-import FeedbackCard from "../components/FeedbackCard";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { DragEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { api, ApiError } from "../api";
+import { Card, ErrorBox, PageHeader } from "../components/ui";
 
-interface UploadResponse {
-  status: string;
-  filename: string;
-  results: {
-    stroke: string;
-    feedback: {
-      message: string;
-      score: number;
-      suggestions: string[];
-    };
-    metrics: {
-      strokeEfficiency: number;
-      speed: number;
-      consistency: number;
-    };
-    skillLevel: string;           // ← NEW
-    visualFeedback: string[];     // ← NEW (URLs of frame images)
-  };
-}
+const MAX_MB = 300;
+const STAGES = [
+  "Extracting frames",
+  "Detecting body landmarks",
+  "Building temporal features",
+  "Running stroke classifiers",
+  "Measuring biomechanics",
+  "Rendering visual feedback",
+];
+const STROKES = [
+  { value: "", label: "Auto-detect" },
+  { value: "freestyle", label: "Freestyle" },
+  { value: "breaststroke", label: "Breaststroke" },
+  { value: "butterfly", label: "Butterfly" },
+];
 
+export default function Upload() {
+  const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [stroke, setStroke] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [job, setJob] = useState<{ stage: string; progress: number } | null>(null);
+  const [error, setError] = useState<{ message: string; tips?: string[] } | null>(null);
 
-const MAX_FILE_SIZE_MB = 300;
+  const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
-const Upload: React.FC = () => {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [feedbackData, setFeedbackData] = useState<UploadResponse | null>(null);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      if (file.size / (1024 * 1024) > MAX_FILE_SIZE_MB) {
-        alert(`File too large. Max allowed size is ${MAX_FILE_SIZE_MB}MB`);
-        return;
-      }
-      setSelectedFile(file);
+  const pick = (f?: File | null) => {
+    setError(null);
+    if (!f) return;
+    if (!f.type.startsWith("video/") && !/\.(mp4|mov|m4v|avi|mkv|webm)$/i.test(f.name)) {
+      setError({ message: "Please choose a video file (MP4 or MOV)." });
+      return;
     }
+    if (f.size > MAX_MB * 1024 * 1024) {
+      setError({ message: `File too large. The maximum is ${MAX_MB} MB.` });
+      return;
+    }
+    setFile(f);
   };
 
-  const handleUpload = async () => {
-    if (!selectedFile) return;
+  const onDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    pick(e.dataTransfer.files?.[0]);
+  };
 
-    setUploading(true);
-    const formData = new FormData();
-    formData.append("file", selectedFile);
-    formData.append("stroke", "freestyle");
-
+  const start = async () => {
+    if (!file) return;
+    setError(null);
+    setJob({ stage: "Uploading", progress: 0 });
     try {
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data: UploadResponse = await response.json();
-      if (data.status === "success") {
-        setFeedbackData(data);
-        setSelectedFile(null);
-      } else {
-        alert("Upload failed: " + JSON.stringify(data));
+      const { job_id } = await api.startAnalysis(file, stroke);
+      // poll the job
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 1000));
+        const j = await api.job(job_id);
+        if (j.status === "done" && j.result) {
+          navigate(`/analysis/${j.result.video_id}`, { state: { fresh: true } });
+          return;
+        }
+        if (j.status === "error") {
+          setError({ message: j.error || "Analysis failed", tips: j.tips });
+          setJob(null);
+          return;
+        }
+        setJob({ stage: j.stage, progress: j.stage_progress });
       }
-    } catch (err) {
-      console.error(err);
-      alert("Upload error, check console.");
-    } finally {
-      setUploading(false);
+    } catch (e) {
+      const err = e as ApiError;
+      setError({ message: err.message, tips: err.tips });
+      setJob(null);
     }
   };
 
-  const handleReset = () => {
-    setFeedbackData(null);
-    setSelectedFile(null);
-  };
-
-  if (feedbackData) {
-    return (
-      <FeedbackCard
-        filename={feedbackData.filename}
-        stroke={feedbackData.results.stroke}
-        feedback={feedbackData.results.feedback}
-        metrics={feedbackData.results.metrics}
-        skillLevel={feedbackData.results.skillLevel}           // ← NEW
-        visualFeedback={feedbackData.results.visualFeedback}   // ← NEW
-        onUploadAnother={handleReset}
-      />
-    );
-  }
-
+  const stageIdx = job ? STAGES.indexOf(job.stage) : -1;
+  const overall = job ? Math.round(((Math.max(stageIdx, 0) + (stageIdx >= 0 ? job.progress : 0)) / STAGES.length) * 100) : 0;
 
   return (
-    <div className="w-full max-w-2xl mx-auto py-8">
-      <div className="glass-panel rounded-2xl shadow-xl p-8 sm:p-10 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-pool-400 rounded-full opacity-20 blur-2xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 bg-accent-yellow rounded-full opacity-20 blur-2xl pointer-events-none"></div>
-
-        <div className="relative z-10">
-          <h1 className="text-3xl font-bold text-center text-pool-800 mb-2">
-            Analyze Your Stroke
-          </h1>
-          <p className="text-center text-pool-600 mb-8 font-medium">Upload a video of your swimming session to get AI-powered feedback.</p>
-
-          <div className="mb-8">
-            <div className="border-2 border-dashed border-pool-300 bg-white/50 rounded-2xl p-8 text-center hover:bg-pool-50/50 transition-colors">
-              <input
-                type="file"
-                accept="video/*"
-                onChange={handleFileChange}
-                className="hidden"
-                id="video-upload"
-              />
-              <label htmlFor="video-upload" className="cursor-pointer flex flex-col items-center">
-                <div className="w-16 h-16 bg-pool-100 text-pool-600 rounded-full flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+    <div>
+      <PageHeader title="Analyze your stroke" subtitle="Upload a swimming clip to get AI-powered feedback." />
+      <div className="grid lg:grid-cols-3 gap-6">
+        <Card className="lg:col-span-2">
+          {!job ? (
+            <>
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={onDrop}
+                onClick={() => inputRef.current?.click()}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && inputRef.current?.click()}
+                role="button"
+                tabIndex={0}
+                className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors ${dragging ? "border-pool-500 bg-pool-50" : "border-pool-300 hover:bg-pool-50/60"}`}
+              >
+                <input ref={inputRef} type="file" accept="video/*" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+                <div className="w-14 h-14 bg-pool-100 text-pool-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
                 </div>
-                <span className="text-pool-700 font-semibold mb-1">Click to browse or drag and drop</span>
-                <span className="text-pool-500 text-sm">MP4, MOV up to {MAX_FILE_SIZE_MB}MB</span>
-              </label>
-            </div>
-            
-            {selectedFile && (
-              <div className="mt-4 flex items-center justify-between bg-pool-50 border border-pool-200 rounded-xl p-4">
-                <div className="flex items-center overflow-hidden">
-                  <svg className="w-6 h-6 text-pool-500 flex-shrink-0 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                  <span className="text-pool-700 font-medium truncate">{selectedFile.name}</span>
-                </div>
-                <span className="text-pool-500 text-sm ml-4 flex-shrink-0">{(selectedFile.size / (1024 * 1024)).toFixed(1)} MB</span>
+                <p className="font-semibold text-pool-800">{file ? "Choose a different video" : "Click to browse or drag a video here"}</p>
+                <p className="text-sm text-slate-500 mt-1">MP4 or MOV up to {MAX_MB} MB · the first 60 s are analysed</p>
               </div>
-            )}
-          </div>
 
-          {selectedFile && (
-            <div className="mb-8 rounded-xl overflow-hidden shadow-lg border border-pool-100 bg-black/5">
-              <video
-                src={URL.createObjectURL(selectedFile)}
-                controls
-                className="w-full h-auto max-h-[400px] object-contain"
-              />
+              {file && preview && (
+                <div className="mt-5 grid sm:grid-cols-2 gap-4 items-start">
+                  <video src={preview} controls muted className="w-full rounded-xl bg-black max-h-64" />
+                  <div className="space-y-4">
+                    <div className="text-sm">
+                      <div className="font-semibold text-pool-900 truncate">{file.name}</div>
+                      <div className="text-slate-500">{(file.size / 1024 / 1024).toFixed(1)} MB</div>
+                    </div>
+                    <label className="block">
+                      <span className="text-sm font-semibold text-slate-700">Which stroke is this?</span>
+                      <select value={stroke} onChange={(e) => setStroke(e.target.value)}
+                        className="mt-1 w-full border border-pool-200 rounded-xl px-3 py-2.5 bg-white focus:ring-2 focus:ring-pool-400 focus:outline-none">
+                        {STROKES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                      </select>
+                      <span className="text-xs text-slate-500">Optional. If you choose a stroke, coaching uses it even when the model disagrees.</span>
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              <label className="flex items-start gap-3 mt-6 text-sm text-slate-700">
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 w-4 h-4 accent-pool-600" />
+                <span>I consent to SwimSensei processing this video to analyse my technique. I can delete the video and its results at any time from my history.</span>
+              </label>
+
+              {error && <div className="mt-4"><ErrorBox message={error.message} tips={error.tips} /></div>}
+
+              <button onClick={start} disabled={!file || !consent}
+                className="mt-5 w-full py-3.5 rounded-xl font-bold text-lg bg-pool-600 text-white shadow-md hover:bg-pool-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none">
+                Start analysis
+              </button>
+            </>
+          ) : (
+            <div className="py-6" aria-live="polite">
+              <h2 className="text-xl font-bold text-pool-900 text-center">Analysing your swim…</h2>
+              <p className="text-center text-slate-500 text-sm mt-1">This usually takes 10–60 seconds.</p>
+              <div className="h-3 bg-slate-100 rounded-full mt-6 overflow-hidden">
+                <div className="h-full bg-pool-500 rounded-full transition-all duration-700" style={{ width: `${Math.max(overall, 3)}%` }} />
+              </div>
+              <ol className="mt-6 space-y-2.5">
+                {STAGES.map((s, i) => {
+                  const state = i < stageIdx ? "done" : i === stageIdx ? "active" : "todo";
+                  return (
+                    <li key={s} className="flex items-center gap-3 text-sm">
+                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${state === "done" ? "bg-green-600 text-white" : state === "active" ? "bg-pool-600 text-white" : "bg-slate-200 text-slate-500"}`}>
+                        {state === "done" ? "✓" : i + 1}
+                      </span>
+                      <span className={state === "todo" ? "text-slate-400" : "text-pool-900 font-medium"}>{s}</span>
+                      {state === "active" && <span className="w-4 h-4 border-2 border-pool-200 border-t-pool-600 rounded-full animate-spin" />}
+                    </li>
+                  );
+                })}
+              </ol>
+              {stageIdx < 0 && <p className="text-center text-sm text-slate-500 mt-4">{job.stage}…</p>}
             </div>
           )}
+        </Card>
 
-          <button
-            onClick={handleUpload}
-            disabled={!selectedFile || uploading}
-            className={`w-full py-4 px-6 rounded-xl font-bold text-lg transition-all duration-300 flex justify-center items-center 
-              ${selectedFile && !uploading
-                ? "bg-pool-600 text-white shadow-md hover:bg-pool-700 hover:shadow-lg transform hover:-translate-y-0.5"
-                : "bg-pool-100 text-pool-400 cursor-not-allowed border border-pool-200"
-              }`}
-          >
-            {uploading ? (
-              <>
-                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                Uploading & Analyzing...
-              </>
-            ) : "Start Analysis"}
-          </button>
-        </div>
+        <Card title="Tips for an accurate analysis">
+          <ul className="space-y-3 text-sm text-slate-700">
+            {[
+              ["Film from the side", "A side-on view (pool deck or underwater) lets the AI see elbows, hips and knees."],
+              ["Whole body in frame", "Keep head to feet visible; follow the swimmer if needed."],
+              ["Steady & well lit", "Avoid shaky footage, glare and very murky water."],
+              ["Several stroke cycles", "10–60 seconds of continuous swimming works best."],
+              ["One swimmer", "The pose model tracks a single person."],
+            ].map(([t, b]) => (
+              <li key={t} className="flex gap-3">
+                <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-pool-100 text-pool-700 text-xs font-bold flex items-center justify-center">✓</span>
+                <span><span className="font-semibold text-pool-900">{t}.</span> {b}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-slate-500 mt-5 border-t pt-4">
+            Supported strokes: freestyle, breaststroke and butterfly. Backstroke isn't in the training data yet.
+          </p>
+        </Card>
       </div>
     </div>
   );
-};
-
-export default Upload;
+}
