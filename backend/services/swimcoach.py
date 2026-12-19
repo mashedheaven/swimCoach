@@ -42,6 +42,7 @@ from config import (  # noqa: E402
 )
 from models.temporal_aggregator import TemporalAggregator  # noqa: E402
 from sensing import biomechanics as bio  # noqa: E402
+from sensing import wrist_motion as wrist  # noqa: E402
 from sensing.pose_extractor import PoseExtractor  # noqa: E402
 from services.classifier import StrokeClassifier  # noqa: E402
 from services.sensing.clahe import apply_clahe  # noqa: E402
@@ -334,7 +335,9 @@ class SwimCoachIntegration:
     # Main entry point
     # ------------------------------------------------------------------
     def analyze(self, video_path: str, stroke_hint: Optional[str] = None, drills: Optional[List[Dict]] = None,
-                progress: ProgressFn = _noop) -> Dict:
+                progress: ProgressFn = _noop, watch: Optional[Dict] = None) -> Dict:
+        """watch: what a SwimSensei watch felt while this video was filmed (services/watch_motion.evidence),
+        or None. It is combined with the video's stroke classifier and supplies the stroke rate and rhythm."""
         t0 = time.time()
         analysis_id = uuid.uuid4().hex[:12]
         stroke_hint = (stroke_hint or "").lower().strip() or None
@@ -399,8 +402,16 @@ class SwimCoachIntegration:
             "clip": clip_res,
             "v1": v1,
         }
+        # 4b ── a watch worn while filming felt every stroke: combine its opinion with the camera's
+        if watch and watch.get("probabilities"):
+            fused = wrist.fuse_with_video(clf["probabilities"], watch)
+            if fused:
+                source = f"{source}+watch"
+                clf.update(stroke=fused["stroke"], confidence=fused["confidence"],
+                           probabilities=fused["probabilities"], source=source, fused=fused)
+        clf["watch"] = watch
         model_stroke = clf["stroke"]
-        low_conf = clf["confidence"] < (LOW_CONFIDENCE_VIDEO if source == "video" else LOW_CONFIDENCE)
+        low_conf = clf["confidence"] < (LOW_CONFIDENCE_VIDEO if source.startswith("video") else LOW_CONFIDENCE)
         if stroke_hint and stroke_hint != model_stroke:
             stroke, stroke_source = stroke_hint, "user"
         else:
@@ -413,6 +424,12 @@ class SwimCoachIntegration:
         findings = bio.compare_to_reference(feats, ref) if pose_ok else []
         cues = bio.build_feedback(findings)
         rhythm = bio.rhythm_analysis(bio.wrist_signal(keypoints, aspect), ANALYSIS_FPS)
+        rhythm_source = "video" if np.isfinite(rhythm["stroke_rate"]) else None
+        if watch and watch.get("stroke_rate") and watch.get("aligned"):
+            # The watch feels every arm cycle; the camera loses the wrist in splashes and under water.
+            rhythm = {"stroke_rate": float(watch["stroke_rate"]), "consistency": float(watch.get("consistency") or 0.0),
+                      "period_s": 60.0 / float(watch["stroke_rate"])}
+            rhythm_source = "watch"
 
         # 6 ── anomalies
         anomalies = self.anomaly_scores(stroke, feats)
@@ -423,8 +440,11 @@ class SwimCoachIntegration:
         technique = float(np.mean([f["score"] for f in findings])) if findings else None
         eff_feats = [f["score"] for f in findings if f["feature"] in ("shoulder_angle", "trunk_tilt", "hip_angle")]
         efficiency = float(np.mean(eff_feats)) if eff_feats else technique
-        ref_cons = max(ref.get("_rhythm", {}).get("consistency_median", 0.3), 0.25)
-        rhythm_ok = bool(np.isfinite(rhythm["stroke_rate"]))
+        if rhythm_source == "watch":   # gyroscope rhythm has its own scale, calibrated on the wrist dataset
+            ref_cons = float(watch.get("consistency_reference") or 0.6)
+        else:
+            ref_cons = max(ref.get("_rhythm", {}).get("consistency_median", 0.3), 0.25)
+        rhythm_ok = rhythm_source is not None
         consistency = float(np.clip(rhythm["consistency"] / ref_cons, 0, 1) * 100) if rhythm_ok else None
         model_conf = clf["probabilities"].get(stroke, clf["confidence"])
         # weighted combination of biomechanical precision, rhythm, model confidence and anomaly-free ratio;
@@ -498,7 +518,8 @@ class SwimCoachIntegration:
             "model_stroke": model_stroke,
             "stroke_hint": stroke_hint,
             "feedback": {
-                "message": f"Detected stroke: {model_stroke} ({clf['confidence']:.0%} confidence)",
+                "message": f"Detected stroke: {model_stroke} ({clf['confidence']:.0%} confidence"
+                           + (", video and watch combined)" if clf.get("fused") else ")"),
                 "score": None if overall is None else round(overall / 100, 3),
                 "suggestions": suggestions,
                 "cues": cues,
@@ -517,8 +538,10 @@ class SwimCoachIntegration:
                 "strokeRate": None if not np.isfinite(rate) else round(rate, 1),
                 "referenceStrokeRate": None if not ref_rate else round(ref_rate, 1),
                 "cyclePeriod": None if not np.isfinite(rhythm["period_s"]) else round(rhythm["period_s"], 2),
+                "strokeRateSource": rhythm_source,   # "watch" | "video" | None
                 "anomalyRate": round(anomaly_rate, 3),
             },
+            "watch": None if not watch else {**watch, "fused": clf.get("fused")},
             "skillLevel": skill,
             "classification": clf,
             "biomechanics": findings,

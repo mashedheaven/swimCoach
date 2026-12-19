@@ -140,3 +140,13 @@ static/
 data/processed/
 .claude/settings.local.json
 *.tsbuildinfo
+
+# mobile build output
+mobile/ios/build/
+mobile/android/.gradle/
+mobile/android/**/build/
+mobile/android/local.properties
+mobile/android/.kotlin/
+
+# Public smartwatch swimming dataset (Brunner et al. 2019, no licence stated): local training data only
+data/datasets/swim_imu_brunner2019/

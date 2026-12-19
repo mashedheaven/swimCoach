@@ -1,0 +1,193 @@
+{
+ "version": "wrist-v1",
+ "classes": [
+  "rest",
+  "freestyle",
+  "breaststroke",
+  "backstroke",
+  "butterfly"
+ ],
+ "rate_hz": 30.0,
+ "window": 180,
+ "step": 30,
+ "features": 112,
+ "training_windows": 61753,
+ "augmentation": [
+  "as_worn",
+  "crown_flipped",
+  "other_wrist",
+  "other_wrist_crown_flipped"
+ ],
+ "data": "Brunner et al. 2019 smartwatch swimming dataset (40 swimmers, 206 recordings)",
+ "cv": {
+  "evaluation": "5-fold cross-validation grouped by swimmer (40 swimmers, 206 recordings)",
+  "window_seconds": 6.0,
+  "window_accuracy": {
+   "as_worn": 0.9404,
+   "crown_flipped": 0.9404,
+   "other_wrist": 0.9408,
+   "other_wrist_crown_flipped": 0.9394
+  },
+  "confusion": {
+   "classes": [
+    "rest",
+    "freestyle",
+    "breaststroke",
+    "backstroke",
+    "butterfly"
+   ],
+   "rows_true_cols_pred": [
+    [
+     17749,
+     435,
+     381,
+     453,
+     63
+    ],
+    [
+     189,
+     22055,
+     3,
+     0,
+     163
+    ],
+    [
+     1159,
+     2,
+     3454,
+     6,
+     0
+    ],
+    [
+     359,
+     15,
+     0,
+     7104,
+     0
+    ],
+    [
+     12,
+     156,
+     0,
+     0,
+     3175
+    ]
+   ]
+  },
+  "recall": {
+   "rest": 0.9302,
+   "freestyle": 0.9842,
+   "breaststroke": 0.7475,
+   "backstroke": 0.95,
+   "butterfly": 0.9497
+  },
+  "style_accuracy_swimming_windows": 0.989,
+  "window_accuracy_smoothed": 0.9421,
+  "recording_main_style_accuracy": 0.9447,
+  "recordings_scored": 199,
+  "recording_misses": [
+   {
+    "true": "butterfly",
+    "pred": "backstroke"
+   },
+   {
+    "true": "backstroke",
+    "pred": "freestyle"
+   },
+   {
+    "true": "freestyle",
+    "pred": "breaststroke"
+   },
+   {
+    "true": "breaststroke",
+    "pred": "backstroke"
+   },
+   {
+    "true": "butterfly",
+    "pred": "freestyle"
+   },
+   {
+    "true": "butterfly",
+    "pred": "freestyle"
+   },
+   {
+    "true": "freestyle",
+    "pred": "backstroke"
+   },
+   {
+    "true": "butterfly",
+    "pred": "breaststroke"
+   },
+   {
+    "true": "backstroke",
+    "pred": "freestyle"
+   },
+   {
+    "true": "backstroke",
+    "pred": "freestyle"
+   },
+   {
+    "true": "breaststroke",
+    "pred": null
+   }
+  ],
+  "stroke_rate_by_style": {
+   "freestyle": {
+    "n_segments": 546,
+    "median": 28.6,
+    "p10": 24.7,
+    "p90": 32.1
+   },
+   "breaststroke": {
+    "n_segments": 126,
+    "median": 26.1,
+    "p10": 22.4,
+    "p90": 35.6
+   },
+   "backstroke": {
+    "n_segments": 206,
+    "median": 24.6,
+    "p10": 22.5,
+    "p90": 28.6
+   },
+   "butterfly": {
+    "n_segments": 125,
+    "median": 35.7,
+    "p10": 27.6,
+    "p90": 45.0
+   }
+  }
+ },
+ "rhythm_reference": {
+  "consistency_median": 0.775,
+  "consistency_p10": 0.635,
+  "consistency_p90": 0.832,
+  "stroke_rate_by_style": {
+   "freestyle": {
+    "n": 611,
+    "median": 29.0,
+    "p10": 25.0,
+    "p90": 32.1
+   },
+   "breaststroke": {
+    "n": 104,
+    "median": 26.6,
+    "p10": 22.66,
+    "p90": 41.32
+   },
+   "backstroke": {
+    "n": 195,
+    "median": 24.7,
+    "p10": 22.8,
+    "p90": 28.6
+   },
+   "butterfly": {
+    "n": 96,
+    "median": 35.0,
+    "p10": 27.55,
+    "p90": 42.9
+   }
+  },
+  "note": "arm cycles per minute and autocorrelation regularity on labelled swimming stretches of \u226515 s"
+ }
+}

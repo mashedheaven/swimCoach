@@ -9,6 +9,8 @@
 - flag frames whose posture is unlike the experts' with an **unsupervised Isolation Forest**
 - give a 0–100 **score**, a skill level, **prioritised coaching cues**, **annotated frames** and **targeted drills**
 - track your **progress** over time (per user, with login)
+- run on **iPhone, Android, Apple Watch and Wear OS**: native phone apps for recording and reviewing swims, and watch apps that record pool swims (laps, strokes, heart rate, stroke style) and show today's focus on your wrist. See **[mobile/README.md](mobile/README.md)**
+- read the **stroke from the watch's own motion** (accelerometer + gyroscope): a second-by-second stroke timeline and stroke rate for every watch swim, combined with the video's stroke classifier when a video was filmed during the swim (94% per second on unseen swimmers)
 
 MTech-AIS Pattern Recognition Systems practice module, Group 2 (Jan 2025 cohort), NUS-ISS.
 For how each part works and why, see **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md)**.
@@ -21,7 +23,9 @@ For how each part works and why, see **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.
 |---|---|
 | `backend/` | Flask API (`main.py`, `api/endpoints.py`), SQLite DB (`db/`), analysis services (`services/swimcoach.py`, `services/classifier.py`) |
 | `web-client/` | React + Vite + TypeScript + Tailwind front end |
-| `sensing/` | MediaPipe pose extractor and the biomechanics module (angles, rhythm, expert comparison, coaching rules) |
+| `mobile/ios/` | SwiftUI iPhone app + Apple Watch app (HealthKit pool swims), XcodeGen project |
+| `mobile/android/` | Kotlin/Compose Android app + Wear OS app (Health Services pool swims), Gradle project |
+| `sensing/` | MediaPipe pose extractor, the biomechanics module (angles, rhythm, expert comparison, coaching rules), the video stroke classifiers and the wrist-motion stroke model (`wrist_motion.py`) |
 | `models/` | Trained models (`GB/SVM/RF_model.pkl`, `CNN/TCN_model.h5`, `scaler.pkl`, `label_encoder.pkl`), temporal aggregator, profile builder, evaluation script |
 | `data/datasets/` | Training data: keypoint CSVs, temporal-feature CSV, frames, sample videos |
 | `training models/` | Original offline pipeline (download → frames → QC → pose → temporal aggregation → train all models) |
@@ -76,9 +80,13 @@ backend/venv/bin/python models/train_stroke_video.py --cv    # retrain v3 stroke
 backend/venv/bin/python models/train_stroke_clip.py --cv     # retrain v2 (CLIP frames)
 backend/venv/bin/pip install yt-dlp && backend/venv/bin/yt-dlp -o "data/datasets/youtube/yt_%(id)s.mp4" <url>   # add videos (rename with the stroke in the file name)
 backend/venv/bin/python models/evaluate_on_test_videos.py    # v1 pose ensemble: video-level accuracy on the test clips
+backend/venv/bin/python -I models/train_stroke_wrist.py      # wrist-motion stroke model, 5-fold CV by swimmer (needs the dataset, see docs/HOW_IT_WORKS.md)
+backend/venv/bin/python -I models/demo_watch_replay.py setup # replay dataset swims + videos through the API, as a watch would (cleanup: … cleanup)
 ```
 
 ## API
+
+Phones and watches: `POST /api/device/code` → `POST /api/device/link` (signed in) → `POST /api/device/token` (watch pairing) · `GET/DELETE /api/devices` · `DELETE /api/device` (a watch unlinks itself) · `POST/GET /api/swim_sessions` (optional wrist `motion` → stroke timeline + stroke rate) · `DELETE /api/swim_sessions/<id>` · `GET /api/watch/summary`. `POST /api/analyze` accepts an optional `recorded_at` so a video can be combined with the watch swim it was filmed during.
 
 `POST /api/signup` · `POST /api/login` · `GET /api/me` · `POST /api/analyze` (async) → `GET /api/jobs/<id>` · `POST /api/analysis/<id>/stroke` (confirm/correct, re-analyses) · `POST /api/upload` (sync) · `GET /api/videos` · `GET /api/analysis/<id>` · `DELETE /api/videos/<id>` · `GET /api/get_drills` · `POST /api/complete_drill` · `GET /api/models` · `GET /api/health`
 

@@ -125,7 +125,10 @@ export default function Analysis() {
   const influence = v1 ? (v1.explanation.clip_joint_influence.length ? v1.explanation.clip_joint_influence : v1.explanation.global_joint_importance) : [];
   const maxInf = Math.max(...influence.map((j) => j.influence ?? j.importance ?? 0), 0.0001);
   const hasTechnique = a.scores.overall != null;
-  const sourceText = c.source === "video" ? "the VideoMAE motion classifier" : c.source === "clip" ? "the CLIP vision classifier" : "the 5-model pose ensemble";
+  const baseSource = c.source.replace("+watch", "");   // "+watch": combined with a watch worn while filming
+  const sourceText = (baseSource === "video" ? "the VideoMAE motion classifier" : baseSource === "clip" ? "the CLIP vision classifier" : "the 5-model pose ensemble")
+    + (c.fused ? " and your watch" : "");
+  const watch = a.watch?.probabilities ? a.watch : null;
 
   return (
     <div className="space-y-6">
@@ -237,13 +240,44 @@ export default function Analysis() {
             <Meter label="Posture anomaly-free" value={a.scores.anomaly_free} hint="Share of frames the anomaly model considers expert-like" />
           </div>
           <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t text-sm">
-            <div><div className="text-slate-500 text-xs">Stroke rate</div><div className="font-bold text-pool-900 text-lg">{a.metrics.strokeRate ? `${a.metrics.strokeRate}/min` : "n/a"}</div>
+            <div><div className="text-slate-500 text-xs">Stroke rate{a.metrics.strokeRateSource === "watch" && " · by your watch"}</div>
+              <div className="font-bold text-pool-900 text-lg">{a.metrics.strokeRate ? `${Math.round(a.metrics.strokeRate)}/min` : "n/a"}</div>
               {a.metrics.referenceStrokeRate && <div className="text-xs text-slate-500">experts ≈ {Math.round(a.metrics.referenceStrokeRate)}/min</div>}</div>
             <div><div className="text-slate-500 text-xs">Swimmer tracked</div><div className="font-bold text-pool-900 text-lg">{Math.round(a.pose.detection_rate * 100)}%</div>
               <div className="text-xs text-slate-500">{a.pose.detected}/{a.pose.frames} frames</div></div>
           </div>
         </Card>
       </div>
+
+      {/* ---------- Watch worn while filming ---------- */}
+      {watch && (
+        <Card title="Your watch during this clip"
+          subtitle={`${watch.source === "wear_os" ? "Wear OS" : "Apple Watch"} accelerometer + gyroscope, classified every second by the wrist-motion model`}>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="text-sm text-slate-700">
+                Wrist motion says <b className="capitalize">{watch.style}</b>
+                {watch.swimming_fraction < 0.95 && <> (swimming {Math.round(watch.swimming_fraction * 100)}% of the clip)</>}
+              </p>
+              <div className="mt-3"><ProbBar probs={watch.probabilities!} /></div>
+              {!watch.aligned && <p className="text-xs text-slate-500 mt-2">This video's time didn't line up with the swim, so this is the whole swim's average.</p>}
+            </div>
+            <div className="text-sm text-slate-700 space-y-2">
+              {watch.fused && (
+                <p>Video and watch combined: <b className="capitalize">{watch.fused.stroke}</b> {Math.round(watch.fused.confidence * 100)}%.
+                  <span className="text-slate-500"> The camera and the wrist sense the swimmer independently, so their probabilities are multiplied.</span></p>
+              )}
+              {watch.fused?.note && <p className="text-slate-500">{watch.fused.note}</p>}
+              {watch.stroke_rate && <p>Stroke rate <b>{Math.round(watch.stroke_rate)}/min</b>, measured at the wrist.</p>}
+              {watch.suggests && a.confirmed_stroke == null && !relabel && (
+                <button onClick={() => chooseStroke(watch.suggests!)} className="px-3 py-1.5 rounded-lg font-semibold bg-pool-600 text-white hover:bg-pool-700">
+                  Re-analyse as {watch.suggests}
+                </button>
+              )}
+            </div>
+          </div>
+        </Card>
+      )}
 
       {/* ---------- Biomechanics ---------- */}
       {a.biomechanics.length > 0 && (
@@ -350,7 +384,7 @@ export default function Analysis() {
           </div>
         )}
         {clip && (
-          <Card title="Frame classifier (v2 · CLIP vision)" subtitle={c.source === "clip" ? "Decides the stroke. Works from any camera angle." : "Single frames, no motion. Shown for comparison; v3 decides the stroke."}>
+          <Card title="Frame classifier (v2 · CLIP vision)" subtitle={baseSource === "clip" ? "Decides the stroke. Works from any camera angle." : "Single frames, no motion. Shown for comparison; v3 decides the stroke."}>
             <div className="grid grid-cols-3 gap-3 text-sm">
               <div><div className="text-xs text-slate-500">Prediction</div><div className="font-bold capitalize text-pool-900">{clip.stroke}</div></div>
               <div><div className="text-xs text-slate-500">Confidence</div><div className="font-bold text-pool-900">{Math.round(clip.confidence * 100)}%</div></div>
@@ -370,7 +404,7 @@ export default function Analysis() {
         )}
 
         {v1 ? (
-          <Card title="Report models (v1 · pose features)" subtitle={`${v1.num_windows} windows of 1.5 s. Weighted soft vote; weight = test accuracy above chance${c.source !== "pose_ensemble" ? `. Shown for comparison; ${c.source === "video" ? "v3" : "v2"} decides the stroke.` : ""}`}>
+          <Card title="Report models (v1 · pose features)" subtitle={`${v1.num_windows} windows of 1.5 s. Weighted soft vote; weight = test accuracy above chance${baseSource !== "pose_ensemble" ? `. Shown for comparison; ${baseSource === "video" ? "v3" : "v2"} decides the stroke.` : ""}`}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="text-left text-slate-500 border-b"><th className="py-2">Model</th><th>Prediction</th><th className="text-right">Conf.</th><th className="text-right">Weight</th></tr></thead>

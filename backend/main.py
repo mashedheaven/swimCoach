@@ -12,6 +12,7 @@ for p in (str(BACKEND_DIR), str(PROJECT_ROOT)):
 from flask import Flask  # noqa: E402
 from flask_cors import CORS  # noqa: E402
 
+from api.devices import devices_bp  # noqa: E402
 from api.endpoints import api_bp  # noqa: E402
 from config import STATIC_DIR  # noqa: E402
 from db.database import init_db  # noqa: E402
@@ -34,6 +35,7 @@ def create_app() -> Flask:
     CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"], supports_credentials=True)
     init_db()
     app.register_blueprint(api_bp)
+    app.register_blueprint(devices_bp)
 
     @app.route("/test")
     def test():

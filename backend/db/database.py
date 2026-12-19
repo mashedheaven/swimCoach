@@ -43,6 +43,10 @@ class Video(Base):
     stored_filename = Column(String)   # unique name on disk
     stroke_type = Column(String)
     confirmed_stroke = Column(String)  # stroke confirmed/corrected by the user (training label for v2)
+    recorded_at = Column(TIMESTAMP, nullable=True)  # UTC start of the recording (from the app or the file's metadata)
+    duration_s = Column(Float, nullable=True)
+    recorded_at_source = Column(String, nullable=True)  # app | file_metadata
+    swim_session_id = Column(Integer, ForeignKey("swim_sessions.id"), nullable=True)  # watch swim it was filmed during
     upload_time = Column(TIMESTAMP, default=datetime.utcnow)
     user = relationship("User", back_populates="videos")
     feedbacks = relationship("Feedback", back_populates="video", cascade="all, delete-orphan")
@@ -80,6 +84,47 @@ class Drill(Base):
     strokes = Column(String)  # comma separated strokes or "all"
     focus = Column(String)    # short coaching focus line
     user_progress = relationship("UserDrillProgress", back_populates="drill")
+
+
+class DeviceLink(Base):
+    """A phone or watch app linked to an account with a short pairing code (TV-style device flow)."""
+    __tablename__ = "device_links"
+    id = Column(Integer, primary_key=True, index=True)
+    device_id = Column(String, unique=True, index=True)   # random id the device keeps
+    poll_secret = Column(String)                          # only the device knows it; needed to collect the token
+    code = Column(String, index=True)                     # 6-character code shown on the watch
+    platform = Column(String)                             # apple_watch | wear_os | ios | android
+    device_name = Column(String)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    created_at = Column(TIMESTAMP, default=datetime.utcnow)
+    linked_at = Column(TIMESTAMP, nullable=True)
+    last_seen = Column(TIMESTAMP, nullable=True)
+    revoked = Column(Boolean, default=False)
+
+
+class SwimSession(Base):
+    """A pool swim recorded on a watch (HealthKit on Apple Watch, Health Services on Wear OS)."""
+    __tablename__ = "swim_sessions"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), index=True)
+    client_id = Column(String, index=True)        # id generated on the watch, makes uploads idempotent
+    source = Column(String)                       # apple_watch | wear_os
+    started_at = Column(TIMESTAMP)
+    duration_s = Column(Float)
+    distance_m = Column(Float)
+    pool_length_m = Column(Float)
+    laps = Column(Integer)
+    strokes = Column(Integer)
+    avg_hr = Column(Float)
+    max_hr = Column(Float)
+    calories = Column(Float)
+    stroke_style = Column(String)                 # dominant style if the watch reports one (Apple Watch does)
+    laps_json = Column(Text)                      # [{"t": s, "duration": s, "strokes": n, "style": str}]
+    created_at = Column(TIMESTAMP, default=datetime.utcnow)
+    # wrist motion (accelerometer + gyroscope) recorded by the watch app, see sensing/wrist_motion.py
+    motion_file = Column(String, nullable=True)   # <MOTION_DIR>/<user>/<id>.npz, relative to MOTION_DIR
+    motion_json = Column(Text, nullable=True)     # style timeline, time per style, stroke rate
+    motion_style = Column(String, nullable=True)  # main style the wrist motion shows
 
 
 class UserDrillProgress(Base):

@@ -162,6 +162,34 @@ This is the coaching core and it is fully interpretable.
 
 ---
 
+## 2b. Phones and watches (`mobile/`)
+The AI stays on the server; four native apps are thin clients of the same API.
+- **iPhone (SwiftUI) and Android (Jetpack Compose)**: record or pick a video, watch the analysis stages, read the score, cues, annotated frames and drills, confirm or correct the stroke, browse history.
+- **Apple Watch (HealthKit) and Wear OS (Health Services)**: record a pool swim with the watch's own swim algorithms (laps, strokes, distance, heart rate; Apple Watch also labels each lap's stroke style) and show the latest analysis's score, top cue and drill on the wrist.
+- **Why both video and watch?** They answer different questions. The video tells you *how* you swim (body position, joint angles, stroke type); the watch tells you *how much and how hard* (distance, pace, strokes per length, heart rate) on every swim, with no camera. Strokes per length is a classic efficiency measure coaches use, so the two views reinforce each other.
+- **Pairing without a password on the watch**: a TV-style device flow. The watch shows a 6-character code, you enter it in the phone app, and the watch collects a long-lived device token. You can revoke it at any time from the phone, or by unlinking on the watch itself (`backend/api/devices.py`).
+- **Offline**: swims are queued on the watch and uploaded later; a client-generated id makes uploads idempotent.
+
+### Stroke from wrist motion, and combining it with the video (`sensing/wrist_motion.py`, `backend/services/watch_motion.py`)
+- **What the watch records.** Apple's and Google's swim algorithms use the motion sensors internally but share only counts. Apple Watch adds a per-lap style; Wear OS gives no style at all. So both apps also record the raw accelerometer and gyroscope, 30 times a second, and upload them with the swim.
+- **The model.** A 6-second window every second → 112 features → gradient-boosted trees → rest / freestyle / breaststroke / backstroke / butterfly.
+  - **Features:** per-axis statistics, the dominant stroke frequency, how regularly the wrist rotates (gyroscope autocorrelation), and the wrist's average tilt against gravity.
+  - **Why this signal works:** each stroke moves the wrist differently. Freestyle and backstroke roll the arm round in opposite directions, with the body face-down versus face-up; butterfly swings both arms forward together; breaststroke makes small sweeps with a glide.
+  - **Training data:** the public smartwatch dataset of Brunner et al. (ETH Zurich, ISWC 2019; 40 swimmers, 206 recordings). Every window was also mirrored and rotated to cover either wrist and crown orientation.
+- **Honest accuracy**, from 5-fold cross-validation grouped by swimmer, so every number is from swimmers the model never saw:
+  - 94.0% of seconds right (5 classes, the same for all four wrist/crown orientations);
+  - 98.9% right *between strokes* once the second is known to be swimming;
+  - 94.5% of recordings get the right main stroke.
+  - The main error is breaststroke glides taken for rest (breaststroke recall is 75%); strokes are rarely confused with each other.
+- **Stroke rate.** The watch arm goes round once per stroke cycle in every stroke, so the gyroscope's dominant period gives arm cycles per minute. That is directly comparable with the video's stroke rate.
+  - Dataset medians: freestyle 29, breaststroke 27, backstroke 25, butterfly 35 per minute.
+  - Regularity is scored against the dataset's top-decile swimmer, the stand-in for the experts the video side uses.
+- **Combining with a video.** The server matches a video to the watch swim that was running when it was filmed: the app's `recorded_at`, else the file's creation time, within ±60 s.
+  - **Stroke:** the camera and the wrist sense the swimmer independently, so their stroke probabilities are multiplied (naive Bayes with equal priors). The watch's vote is weighted by how much of the clip it felt as swimming.
+  - **Rhythm:** the stroke rate and rhythm come from the watch, which fixes the video's frequent "rhythm not measurable".
+  - **Watch synced later:** the analysis page shows the watch's view and offers a re-analysis if they disagree.
+  - **Backstroke:** the video model knows only three strokes, so a watch-detected backstroke is reported, not forced into them.
+
 ## 3. Data used
 
 | Data | Used for |
@@ -171,6 +199,7 @@ This is the coaching core and it is fully interpretable.
 | `data/datasets/youtube/`: 11 instructional videos from `urls.txt` (4 breaststroke, 3 butterfly, 4 freestyle) | Training and held-out evaluation of v2/v3 stroke classifiers |
 | `supporting-files/test-videos/`: 12 clips | Held-out evaluation (`models/evaluate_on_test_videos.py`) |
 | `supporting-files/drills/`: 4 demo videos | Drill library demos |
+| `data/datasets/swim_imu_brunner2019/` (downloaded, git-ignored, no licence stated): Brunner et al. 2019, 40 swimmers' Android-watch accelerometer + gyroscope at 30 Hz, labelled per sample | Training and swimmer-grouped evaluation of the wrist-motion stroke model (`models/train_stroke_wrist.py`) |
 
 ---
 
@@ -188,6 +217,7 @@ This is the coaching core and it is fully interpretable.
 3. Expert ranges come from instructional clips (some slow-motion, edited), so stroke-rate references are approximate.
 4. Monocular 2-D angles: depth is estimated and the far side is hidden. **Speed** can't be measured without a known distance in the frame, so the app reports stroke rate instead of the old hard-coded "1.2 m/s".
 5. Feedback supplements, never replaces, a qualified coach.
+6. **Wrist motion** (94% per second, 98.9% between strokes, on unseen swimmers) comes from one dataset recorded on one Android watch model. Apple Watch data is converted to the same units and axes, but no Apple Watch swims were part of training or testing. Matching a video to a swim relies on clocks and file metadata being right to within a minute.
 
 Held-out evaluation result (`models/evaluate_on_test_videos.py`, 11 clips with a detectable swimmer): see the table printed by the script. At the time of writing the ensemble got **2 of 11 videos right (18%)**. Per model: SVM 4/11, CNN 2/11, RF 2/11, TCN 2/11, GB 1/11. Most clips were called breaststroke, so the models have learnt the training videos rather than general stroke patterns.
 

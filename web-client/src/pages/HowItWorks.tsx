@@ -20,6 +20,8 @@ const STEPS = [
     body: "Overall score = 55% technique match + 20% rhythm consistency + 15% stroke confidence + 10% anomaly-free frames. The largest deviations become prioritised coaching cues, and each cue's tags pick corrective drills. Without a tracked body there's no technique score; you still get the stroke." },
   { n: 8, title: "You correct, it learns", tag: "Human in the loop",
     body: "If the stroke is wrong, tap 'Wrong stroke?'. The clip is re-analysed against the right expert reference, and your answer is stored as a labelled example. Running models/train_stroke_clip.py retrains the classifier with every confirmed upload, so accuracy grows with real users' footage." },
+  { n: 9, title: "Your watch joins in (optional)", tag: "Wrist motion · gradient boosting",
+    body: "The SwimSensei watch apps record the wrist's accelerometer and gyroscope during a pool swim. Every second, a model trained on 40 swimmers' smartwatch data names the stroke (94% of seconds right on swimmers it never saw), building a stroke timeline and the stroke rate. If you film a video during that swim, the camera's and the wrist's stroke probabilities are multiplied, and the rhythm comes from the watch, which feels every arm cycle." },
 ];
 
 export default function HowItWorks() {
@@ -30,7 +32,7 @@ export default function HowItWorks() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="How SwimSensei works" subtitle="From a phone video to coaching feedback in eight steps" />
+      <PageHeader title="How SwimSensei works" subtitle="From a phone video to coaching feedback in eight steps, plus a ninth if you swim with your watch" />
 
       <Card>
         <ol className="relative border-l-2 border-pool-200 ml-3 space-y-6">
@@ -107,6 +109,7 @@ export default function HowItWorks() {
       <Card title="Limitations & responsible use">
         <ul className="text-sm text-slate-700 space-y-2 list-disc list-inside">
           <li>Trained on 32 videos of three strokes; backstroke isn't supported yet. On a never-seen video the stroke is right about 87% of the time (leave-one-video-out), so the app still asks you to confirm. Every correction becomes training data.</li>
+          <li>The watch's stroke model learnt from one public dataset recorded on one Android watch; Apple Watch motion is converted to match but wasn't in training. Linking a video to a watch swim relies on the clocks agreeing to within a minute.</li>
           <li>Angles are measured in 2-D from one camera; depth and the far side of the body are estimated.</li>
           <li>Speed can't be measured without a known distance in the frame, so we report stroke rate instead.</li>
           <li>Feedback supplements, never replaces, a qualified coach. It is not medical or injury advice.</li>

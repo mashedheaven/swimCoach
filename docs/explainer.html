@@ -1,5 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
 <title>SwimSensei Under the Hood</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An illustrated technical explainer of how the SwimSensei swim-coaching app works. A pipeline diagram runs from a phone video and a watch's wrist motion to coaching feedback, followed by one section per stage with formulas, model comparison tables, held-out accuracy figures, interview talking points and limitations. Reads like an architecture write-up or a field guide to the system.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column like a lane; a horizontal pipeline "lane" diagram up top, stage sections below, timing-sheet tables. */
@@ -54,9 +58,10 @@ code { background: var(--pool-soft); padding: 1px 5px; border-radius: 4px; }
 a { color: var(--pool); }
 
 /* pipeline diagram */
-.diagram { margin-top: 28px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 12px; }
+.diagram { margin: 28px 0 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 12px; }
 .diagram svg { display: block; min-width: 860px; width: 100%; height: auto; }
 .diagram text { font-family: var(--font-body); }
+.diagram figcaption { font-size: 14px; color: var(--ink-2); margin: 10px 6px 0; max-width: 80ch; }
 
 .callout { border-left: 4px solid var(--rope); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 20px 0; }
 .callout.note { border-left-color: var(--pool); }
@@ -85,11 +90,11 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
 <header class="hero">
   <div class="eyebrow">SwimSensei · Pattern Recognition Systems · Group 2</div>
   <h1>SwimSensei under the hood</h1>
-  <p class="lede">What happens between “upload” and “here is your coaching plan”: seven stages, a vision classifier backed by the report's five models, one expert reference and an anomaly detector, plus why each one is there.</p>
+  <p class="lede">What happens between “upload” and “here is your coaching plan”: seven stages, a vision classifier backed by the report's five models, one expert reference and an anomaly detector, plus a watch that feels every stroke, and why each one is there.</p>
 </header>
 
-<div class="diagram" role="img" aria-label="Pipeline: video, quality gate, pose estimation, then two branches. Branch one: temporal features to a five-model ensemble. Branch two: biomechanics and anomaly detection. Both feed the feedback engine.">
-<svg viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram">
+<svg viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: video, quality gate, pose estimation, then two branches. Branch one: temporal features to the stroke classifiers. Branch two: biomechanics and anomaly detection. Both feed the feedback engine. A second input lane: the watch's accelerometer and gyroscope go to the wrist-motion model, whose stroke probabilities are multiplied with the video's and which supplies the rhythm.">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker>
   </defs>
@@ -125,6 +130,13 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     <text x="882" y="112" text-anchor="middle" font-weight="700" fill="#0f2533">⑦ Feedback</text>
     <text x="882" y="131" text-anchor="middle" font-size="11.5" fill="#0f2533">score · cues · frames</text>
     <text x="882" y="148" text-anchor="middle" font-size="11.5" fill="#0f2533">drills · progress</text>
+    <!-- second sensor: the watch -->
+    <rect x="8" y="262" width="252" height="60" rx="8" fill="var(--pool-soft)" stroke="var(--pool)"/>
+    <text x="134" y="287" text-anchor="middle" font-weight="700">Apple Watch · Wear OS</text>
+    <text x="134" y="306" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">accelerometer + gyroscope</text>
+    <rect x="450" y="262" width="330" height="60" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="615" y="287" text-anchor="middle" font-weight="700">⑧ Wrist-motion model</text>
+    <text x="615" y="306" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">stroke every second · stroke rate</text>
   </g>
   <g stroke="var(--ink-2)" stroke-width="1.6" fill="none" marker-end="url(#ah)">
     <path d="M112 125 H136"/>
@@ -136,11 +148,17 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     <path d="M780 52 C800 52 790 110 808 110"/>
     <path d="M780 198 C800 198 790 140 808 140"/>
     <path d="M705 82 V164" stroke-dasharray="4 4"/>
+    <path d="M260 292 H446"/>
+    <path d="M780 292 H882 V169"/>
   </g>
   <text x="712" y="128" font-size="11" fill="var(--ink-2)">stroke picks the</text>
   <text x="712" y="142" font-size="11" fill="var(--ink-2)">expert reference</text>
+  <text x="353" y="284" text-anchor="middle" font-size="11" fill="var(--ink-2)">30 samples a second</text>
+  <text x="876" y="242" text-anchor="end" font-size="11" fill="var(--ink-2)">× video's stroke</text>
+  <text x="876" y="256" text-anchor="end" font-size="11" fill="var(--ink-2)">+ rhythm</text>
 </svg>
-</div>
+<figcaption>The video goes through stages ①–⑦. If a watch was recording when the video was filmed (matched by time), its wrist motion is a second, independent opinion: its stroke probabilities are multiplied with the video classifier's, and it supplies the stroke rate and rhythm.</figcaption>
+</figure>
 
 <section class="read">
   <h2>The core idea</h2>
@@ -228,6 +246,33 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
   <p>Biomechanics carries most of the weight because it's what the swimmer can change. The largest deviations become the numbered coaching plan. Each of the 13 catalogue drills is tagged with the issues it fixes and the strokes it suits; drills are ranked by overlap with your cues, weighted by severity. Up to eight frames are drawn with a skeleton coloured by status (green on target, amber watch, red fix first) and labelled with angles.</p>
 </div>
 
+<h2><span class="lane-no">8</span>The watch: stroke from wrist motion</h2>
+<div class="read">
+  <p>The video shows <i>how</i> someone swims; a watch on the wrist <b>feels every stroke</b>, on every swim, with no camera. Apple Watch and Wear OS run their own swim tracking but share only counts: Apple labels each lap's stroke, and Wear OS names no stroke at all. So both SwimSensei watch apps also record the raw <b>accelerometer and gyroscope, 30 times a second</b>, and upload them with the swim.</p>
+  <p>Each stroke moves the wrist in its own way. Freestyle and backstroke roll the arm round in opposite directions, with the body face-down or face-up; butterfly swings both arms forward together; breaststroke makes small sweeps and glides. Every second, the last six seconds of motion become numbers that capture this, and a classifier names the stroke:</p>
+  <div class="formula">6 s window, every second → <b>112 features</b> (per-axis statistics · dominant frequency · how regularly the wrist rotates · wrist tilt against gravity) → <b>gradient-boosted trees</b> → rest · freestyle · breaststroke · backstroke · butterfly</div>
+  <p>The labels are smoothed into a <b>stroke timeline</b>, and the gyroscope's autocorrelation gives the <b>stroke rate</b>. The watch arm goes round once per cycle in every stroke, so the rate is directly comparable with the video's.</p>
+  <p>The training data is the public smartwatch dataset of Brunner et al. (ETH Zurich, 2019): <b>40 swimmers, 206 recordings</b>, labelled sample by sample. Every training window is also mirrored and rotated, so the model works on either wrist with the crown either way round. Boosted trees on hand-made features suit the data for the same reason as in the report: with 40 swimmers, engineered features generalise better than a deep network, and they run in milliseconds on a CPU.</p>
+  <div class="formula">Swimmers it never saw (5-fold, split by swimmer): <b>94.0%</b> of seconds right · <b>98.9%</b> right between strokes once swimming · <b>94.5%</b> of recordings get the right main stroke<br>All four wrist and crown orientations score the same · weak spot: breaststroke glides taken for rest (75% recall)</div>
+  <h3>Combining it with the video</h3>
+  <p>When a video is uploaded, the server works out when it was filmed (the app sends the recording start, otherwise the file's creation time) and looks for a watch swim running at that moment. The camera and the wrist sense the swimmer independently, so their stroke probabilities are <b>multiplied</b> (naive Bayes). The watch's vote is weighted by how much of the clip it felt as swimming:</p>
+  <div class="formula">P(stroke | video, watch) ∝ P<sub>video</sub>(stroke) · P<sub>watch</sub>(stroke)<sup>w</sup> &nbsp;·&nbsp; w = min(1, share of the clip spent swimming ÷ 0.5)</div>
+  <p>The watch also supplies the <b>stroke rate and rhythm</b>, which the camera often can't measure because the wrist disappears in the splash. If the watch syncs after the video was analysed, the report still shows what it felt and offers a re-analysis if the two disagree. The video model knows three strokes, so a backstroke the watch detects is reported rather than forced into one of them.</p>
+  <div class="callout note"><b>Say it in an interview.</b> “Two independent sensors. The camera sees technique; the wrist feels every stroke. Each gives stroke probabilities, and because they're independent I multiply them. The watch also measures the rhythm the camera often can't. The wrist model is gradient boosting on 112 motion features, trained on 40 swimmers' smartwatch data, and it's right on 94% of seconds for swimmers it never saw.”</div>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Likely question</th><th>Short answer</th></tr></thead>
+  <tbody>
+    <tr><td><b>Why multiply the probabilities?</b></td><td>Two different sensors make independent mistakes, so under naive Bayes their evidence multiplies. A clip filmed while the swimmer rested at the wall barely counts.</td></tr>
+    <tr><td><b>How do the video and the watch line up?</b></td><td>By time: the app's recording start or the file's creation time, within 60 s. A length is swum in one stroke, so a few seconds' error doesn't change the answer.</td></tr>
+    <tr><td><b>Left wrist or right?</b></td><td>Training windows were mirrored and rotated to cover both wrists and both crown orientations; held-out accuracy is the same for all four.</td></tr>
+    <tr><td><b>Why not a deep network?</b></td><td>Forty swimmers is small data. Engineered features with boosted trees generalise better there, explain themselves and run on a CPU in milliseconds.</td></tr>
+    <tr><td><b>Does it work on Apple Watch?</b></td><td>Its motion is converted to the training data's units and axes, but no Apple Watch swims were in training or testing. That's the first thing to validate on real swims.</td></tr>
+  </tbody>
+</table>
+</div>
+
 <h2>What changed from the original MVP</h2>
 <div class="table-wrap">
 <table>
@@ -240,18 +285,20 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     <tr><td>Suggestions picked by score bucket; first 10 raw frames shown</td><td>Prioritised angle-specific cues; skeleton overlays with notes; frame-by-frame chart</td></tr>
     <tr><td>Every upload saved as user 1; no auth on data</td><td>Token auth, per-user history, delete-my-data, consent on upload</td></tr>
     <tr><td>4 drills unrelated to the feedback; completion not saved</td><td>13 tagged drills recommended from your cues; completion persisted</td></tr>
+    <tr><td>Web only, no wearables</td><td>iPhone, Android, Apple Watch and Wear OS apps; wrist motion names the stroke every second (94% on unseen swimmers) and is combined with the video</td></tr>
   </tbody>
 </table>
 </div>
 
 <h2>Limits to keep in mind</h2>
 <ul class="clean read">
-  <li>32 videos and three strokes; backstroke isn't covered yet. On a never-seen video the stroke is right about 87% of the time, so the app still asks you to confirm it.</li>
+  <li>32 videos and three strokes; the video model doesn't cover backstroke yet (the watch does). On a never-seen video the stroke is right about 87% of the time, so the app still asks you to confirm it.</li>
+  <li>The wrist model learnt from one public dataset recorded on one Android watch. Apple Watch motion is converted to match, but no Apple Watch swims were in training. Linking a video to a swim needs the clocks to agree within a minute.</li>
   <li>The explanation panel shows heavy reliance on face and foot landmarks, a sign the 660-feature models partly learnt camera framing. Next steps: normalise poses for position and scale, validate by video (GroupKFold), and collect more swimmers and angles.</li>
   <li>2-D angles from one camera; the far side of the body is mostly hidden.</li>
   <li>Speed needs a known distance in the frame, so the app reports stroke rate instead.</li>
   <li>A supplement to a qualified coach, never a replacement.</li>
 </ul>
 
-<footer>Code references: <code>backend/services/swimcoach.py</code> (pipeline), <code>backend/services/classifier.py</code> (ensemble), <code>sensing/biomechanics.py</code> (angles, rhythm, rules), <code>models/build_reference_profiles.py</code> (expert ranges and Isolation Forests). Full write-up in <code>docs/HOW_IT_WORKS.md</code>.</footer>
+<footer>Code references: <code>backend/services/swimcoach.py</code> (pipeline), <code>backend/services/classifier.py</code> (ensemble), <code>sensing/biomechanics.py</code> (angles, rhythm, rules), <code>models/build_reference_profiles.py</code> (expert ranges and Isolation Forests), <code>sensing/wrist_motion.py</code> (wrist-motion model), <code>backend/services/watch_motion.py</code> (matching a video to a swim, combining them), <code>models/train_stroke_wrist.py</code> (training and swimmer-grouped cross-validation). Full write-up in <code>docs/HOW_IT_WORKS.md</code>.</footer>
 </div>

@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 // Chart palette (validated categorical slots 1–3) and reserved status colours.
-export const SERIES = ["#2a78d6", "#eb6834", "#1baf7a"];
+// Slot 4 (backstroke, only the watch detects it) is magenta: a purple sat too close to slot 1 for deuteranopes.
+export const SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#b5179e"];
 export const STATUS = { good: "#0ca30c", warning: "#fab219", serious: "#ec835a", critical: "#d03b3b" };
 // Colour follows the stroke (entity), never its rank.
-export const STROKE_COLOUR: Record<string, string> = { breaststroke: SERIES[0], butterfly: SERIES[1], freestyle: SERIES[2] };
+export const STROKE_COLOUR: Record<string, string> = { breaststroke: SERIES[0], butterfly: SERIES[1], freestyle: SERIES[2], backstroke: SERIES[3] };
 
 export function Card({ children, className = "", title, subtitle, action }: {
   children: ReactNode; className?: string; title?: ReactNode; subtitle?: ReactNode; action?: ReactNode;

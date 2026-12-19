@@ -100,6 +100,23 @@ export interface ClipResult {
     leave_one_video_out?: { correct: number; total: number; accuracy: number } | null };
 }
 
+export type ClassifierSource = "video" | "clip" | "pose_ensemble";
+
+export interface FusedStroke { stroke: Stroke; confidence: number; probabilities: Record<string, number>; watch_weight: number; note?: string }
+
+/** What a SwimSensei watch felt while the video was filmed (backend/services/watch_motion.evidence). */
+export interface WatchEvidence {
+  probabilities: Record<string, number> | null;   // freestyle / breaststroke / backstroke / butterfly
+  style: string;
+  confidence?: number;
+  swimming_fraction: number;
+  stroke_rate: number | null;
+  source: "apple_watch" | "wear_os" | string;
+  aligned: boolean;
+  fused?: FusedStroke | null;
+  suggests?: Stroke;               // synced after the analysis and disagrees: offer to re-analyse
+}
+
 export interface VideoResult {
   stroke: Stroke;
   confidence: number;
@@ -180,19 +197,23 @@ export interface Analysis {
   stroke_hint: Stroke | null;
   feedback: { message: string; score: number | null; suggestions: string[]; cues: Cue[] };
   scores: { overall: number | null; technique: number | null; consistency: number | null; efficiency: number | null; confidence: number; anomaly_free: number | null };
-  metrics: { strokeEfficiency: number | null; consistency: number | null; strokeRate: number | null; referenceStrokeRate: number | null; cyclePeriod: number | null; anomalyRate: number };
+  metrics: { strokeEfficiency: number | null; consistency: number | null; strokeRate: number | null; referenceStrokeRate: number | null; cyclePeriod: number | null; anomalyRate: number;
+             strokeRateSource?: "watch" | "video" | null };
   skillLevel: "Beginner" | "Intermediate" | "Expert" | null;
   classification: {
     stroke: Stroke;
     confidence: number;
     probabilities: Record<string, number>;
-    source: "video" | "clip" | "pose_ensemble";
+    /** "+watch": a watch worn while filming was combined with the camera's classifier */
+    source: ClassifierSource | `${ClassifierSource}+watch`;
+    fused?: FusedStroke | null;
     video?: VideoResult | null;
     clip: ClipResult | null;
     v1: PoseEnsemble | null;
   };
   pose_ok: boolean;
   confirmed_stroke?: Stroke | null;
+  watch?: WatchEvidence | null;
   biomechanics: Finding[];
   timeline: TimelinePoint[];
   frames: FrameCard[];

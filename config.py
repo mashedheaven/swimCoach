@@ -47,6 +47,8 @@ STROKE_CLIP_PROBE = PROJECT_ROOT / "models" / "stroke_clip_v2.json"   # v2 strok
 USE_CLIP = os.environ.get("SWIMSENSEI_USE_CLIP", "1") == "1"
 STROKE_VIDEO_HEADS = PROJECT_ROOT / "models" / "stroke_video_v3.json"  # v3 stroke classifier heads (VideoMAE)
 USE_VIDEO = os.environ.get("SWIMSENSEI_USE_VIDEO", "1") == "1"
+STROKE_WRIST_MODEL = PROJECT_ROOT / "models" / "stroke_wrist_v1.joblib"  # stroke style from watch motion
+MOTION_DIR = UPLOAD_DIR / "motion"   # watch accelerometer/gyroscope recordings, one .npz per swim
 
 # Analysis settings (kept identical to the training pipeline)
 ANALYSIS_FPS = 10            # frames sampled per second (training frames were ~10 fps)
