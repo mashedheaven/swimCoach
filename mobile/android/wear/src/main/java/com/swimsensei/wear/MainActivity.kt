@@ -10,6 +10,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -98,7 +106,27 @@ class WearApp : Application() {
     }
 }
 
-private val Cyan = Color(0xFF4FC3F7)
+// SwimSensei on the wrist: true black, cyan for the app, lane yellow for the clock.
+private val Cyan = Color(0xFF5BD3F5)
+private val OnCyan = Color(0xFF002330)
+private val Slate = Color(0xFF1E3A47)
+private val CardBg = Color(0xFF13232B)
+private val Grey = Color(0xFFA3AFB4)
+
+/** Same stroke colours as the phone app, so a stroke looks the same on the wrist and the phone. */
+private fun strokeColor(s: String?) = when (s) {
+    "freestyle" -> Color(0xFF2A78D6)
+    "breaststroke" -> Color(0xFFEB6834)
+    "butterfly" -> Color(0xFF1BAF7A)
+    "backstroke" -> Color(0xFFB5179E)
+    else -> Color(0xFFC3CFD4)   // rest
+}
+
+@Composable
+private fun cyanChip() = ChipDefaults.chipColors(backgroundColor = Cyan, contentColor = OnCyan, secondaryContentColor = OnCyan)
+
+@Composable
+private fun slateChip() = ChipDefaults.chipColors(backgroundColor = Slate, contentColor = Color.White)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -150,14 +178,14 @@ fun PairingScreen(app: WearApp, onPaired: () -> Unit) {
         when {
             code != null -> {
                 Text("Enter this code in the SwimSensei app", textAlign = TextAlign.Center, fontSize = 12.sp)
-                Text(code!!, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Cyan,
+                Text(code!!, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, color = Cyan,
                     modifier = Modifier.padding(vertical = 6.dp))
-                Text("Watch tab → Link a watch", fontSize = 10.sp, color = Color.Gray)
+                Text("Watch tab → Link a watch", fontSize = 10.sp, color = Grey)
             }
             error != null -> {
                 Text(error!!, color = Color(0xFFFF8A80), textAlign = TextAlign.Center, fontSize = 12.sp)
-                Text("Server: ${app.settings.serverUrl}", fontSize = 9.sp, color = Color.Gray, textAlign = TextAlign.Center)
-                Button({ attempt++ }, Modifier.padding(top = 6.dp)) { Text("Retry") }
+                Text("Server: ${app.settings.serverUrl}", fontSize = 9.sp, color = Grey, textAlign = TextAlign.Center)
+                Button({ attempt++ }, Modifier.padding(top = 6.dp), colors = ButtonDefaults.buttonColors(backgroundColor = Slate)) { Text("Retry") }
             }
             else -> CircularProgressIndicator()
         }
@@ -186,39 +214,43 @@ fun HomeScreen(app: WearApp, unpair: () -> Unit) {
     }
 
     ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        item { Text("SwimSensei", fontWeight = FontWeight.Bold, color = Cyan) }
+        item { Text("SwimSensei", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Cyan) }
         if (choosingPool) {
-            item { Text("Pool length", fontSize = 12.sp, color = Color.Gray) }
+            item { Text("Pool length", fontSize = 12.sp, color = Grey) }
             items(listOf(25.0 to "25 m", 50.0 to "50 m", 22.86 to "25 yd", 33.33 to "33⅓ m")) { (len, label) ->
                 Chip(
                     onClick = { choosingPool = false; app.appScope.launch { SwimTracker.start(context.applicationContext, len) } },
-                    label = { Text(label) }, modifier = Modifier.fillMaxWidth(), colors = ChipDefaults.primaryChipColors(),
+                    label = { Text(label, fontWeight = FontWeight.Bold) }, modifier = Modifier.fillMaxWidth(),
+                    colors = if (len == 25.0) cyanChip() else slateChip(),
                 )
             }
-            item { Chip(onClick = { choosingPool = false }, label = { Text("Cancel") }, colors = ChipDefaults.secondaryChipColors()) }
+            item { Chip(onClick = { choosingPool = false }, label = { Text("Cancel") }, colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF2A2F33))) }
         } else {
             item {
-                Chip(onClick = { choosingPool = true }, label = { Text("Pool swim") }, secondaryLabel = { Text("Laps · strokes · HR") },
-                    modifier = Modifier.fillMaxWidth(), colors = ChipDefaults.primaryChipColors())
+                Chip(onClick = { choosingPool = true }, label = { Text("Pool swim", fontWeight = FontWeight.Bold) }, secondaryLabel = { Text("Laps · strokes · HR") },
+                    modifier = Modifier.fillMaxWidth(), colors = cyanChip())
             }
             SwimTracker.state.value.error?.let { e -> item { Text(e, color = Color(0xFFFF8A80), fontSize = 11.sp, textAlign = TextAlign.Center) } }
             summary?.latestAnalysis?.let { a ->
-                item { Text("Last video analysis", fontSize = 11.sp, color = Color.Gray) }
                 item {
-                    Text("${a.score?.toInt() ?: "–"}  ${a.stroke?.replaceFirstChar { it.uppercase() } ?: ""}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Column(Modifier.fillMaxWidth().background(CardBg, RoundedCornerShape(28.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Last video analysis", fontSize = 11.sp, color = Grey)
+                        Text("${a.score?.toInt() ?: "–"}  ${a.stroke?.replaceFirstChar { it.uppercase() } ?: ""}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        a.topCue?.let { Text(it, fontSize = 12.sp) }
+                        a.drill?.let { Text("Drill: ${it.name}${it.reps?.let { r -> " · $r" } ?: ""}", fontSize = 11.sp, color = Cyan, fontWeight = FontWeight.Bold) }
+                    }
                 }
-                a.topCue?.let { item { Text(it, fontSize = 12.sp, textAlign = TextAlign.Center) } }
-                a.drill?.let { item { Text("Drill: ${it.name}${it.reps?.let { r -> " · $r" } ?: ""}", fontSize = 11.sp, color = Cyan, textAlign = TextAlign.Center) } }
             }
             summary?.week?.let { w ->
-                item { Text("This week", fontSize = 11.sp, color = Color.Gray) }
-                item { Text("${Fmt.count(w.sessions, "swim")} · ${Fmt.distance(w.distanceM)} · ${Fmt.duration(w.durationS)}", fontSize = 12.sp) }
+                item { Text("This week · ${Fmt.count(w.sessions, "swim")} · ${Fmt.distance(w.distanceM)} · ${Fmt.duration(w.durationS)}",
+                    fontSize = 11.sp, color = Grey, textAlign = TextAlign.Center) }
             }
             if (pending > 0) item { Text("${Fmt.count(pending, "swim")} waiting to upload", fontSize = 11.sp, color = Color(0xFFFFB74D)) }
             error?.let { item { Text(it, fontSize = 11.sp, color = Color(0xFFFF8A80), textAlign = TextAlign.Center) } }
             // Revoke the link on the server too (so the phone stops listing this watch), then sign out locally.
             item { Chip(onClick = { app.appScope.launch { runCatching { app.api.unlinkThisDevice() }; unpair() } },
-                label = { Text("Unlink watch") }, colors = ChipDefaults.secondaryChipColors()) }
+                label = { Text("Unlink watch", color = Color(0xFFFF5252)) }, colors = ChipDefaults.chipColors(backgroundColor = Color(0x2EFF5252))) }
         }
     }
 }
@@ -240,22 +272,34 @@ fun LiveScreen(app: WearApp, live: LiveSwim, keepScreenOn: (Boolean) -> Unit) {
         val uploaded by app.uploaded.collectAsState()
         val motion = uploaded[r.clientId]?.motion   // stroke read from the wrist motion on the server
         ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-            item { Text("Swim saved", fontWeight = FontWeight.Bold, color = Cyan) }
-            item { Text("${Fmt.distance(r.distanceM)} · ${Fmt.duration(r.durationS)}", fontSize = 16.sp) }
+            item { Text("Swim saved", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Cyan) }
+            item { Text("${Fmt.distance(r.distanceM)} · ${Fmt.duration(r.durationS)}", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace) }
             r.distanceM?.takeIf { it > 0 }?.let { d -> item { Text("Pace ${Fmt.pace(r.durationS / d * 100)}", fontSize = 12.sp) } }
             item { Text("${Fmt.count(r.laps ?: 0, "lap")} · ${Fmt.count(r.strokes ?: 0, "stroke")}", fontSize = 12.sp) }
             r.avgHr?.let { item { Text("Avg HR ${Math.round(it)} bpm", fontSize = 12.sp) } }
+            // Second-by-second strokes from the wrist motion; grey = resting at the wall.
+            motion?.segments?.takeIf { it.isNotEmpty() }?.let { segs ->
+                item {
+                    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(RoundedCornerShape(50)),
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        segs.forEach { g ->
+                            Box(Modifier.weight((g.end - g.start).coerceAtLeast(0.5).toFloat()).fillMaxHeight()
+                                .background(strokeColor(if (g.style == "rest") null else g.style)))
+                        }
+                    }
+                }
+            }
             motion?.style?.let { style ->
                 item {
                     Text("Stroke: ${style.replaceFirstChar { it.uppercase() }}" +
-                        (motion.strokeRate?.let { " · ${Math.round(it)}/min" } ?: ""), fontSize = 12.sp, color = Cyan)
+                        (motion.strokeRate?.let { " · ${Math.round(it)}/min" } ?: ""), fontSize = 12.sp, color = Grey)
                 }
             }
             item {
                 Text(when (pendingAfter) { null -> "Uploading…"; 0 -> "Synced to SwimSensei"; else -> "Will upload when online" },
-                    fontSize = 11.sp, color = Color.Gray)
+                    fontSize = 11.sp, color = Grey)
             }
-            item { Chip(onClick = { SwimTracker.reset() }, label = { Text("Done") }, colors = ChipDefaults.primaryChipColors()) }
+            item { Chip(onClick = { SwimTracker.reset() }, label = { Text("Done", fontWeight = FontWeight.ExtraBold) }, colors = cyanChip()) }
         }
         return
     }
@@ -265,17 +309,20 @@ fun LiveScreen(app: WearApp, live: LiveSwim, keepScreenOn: (Boolean) -> Unit) {
             CircularProgressIndicator()
             return@Column
         }
-        Text(Fmt.duration(live.elapsed().toMillis() / 1000.0).also { now }, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFEB3B))
-        Text(Fmt.distance(live.distanceM), fontSize = 18.sp)
+        Text(Fmt.duration(live.elapsed().toMillis() / 1000.0).also { now }, fontSize = 34.sp, fontWeight = FontWeight.SemiBold,
+            fontFamily = FontFamily.Monospace, color = Color(0xFFFFEB3B))
+        Text(Fmt.distance(live.distanceM), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
         Text("${Fmt.count(live.laps, "lap")} · ${Fmt.count(live.strokes, "stroke")}", fontSize = 12.sp)
-        Text(if (live.heartRate > 0) "${Math.round(live.heartRate)} bpm" else "– bpm", fontSize = 12.sp, color = Color(0xFFFF5252))
+        Text(if (live.heartRate > 0) "♥ ${Math.round(live.heartRate)} bpm" else "♥ – bpm", fontSize = 13.sp, color = Color(0xFFFF5252), fontFamily = FontFamily.Monospace)
         if (live.phase == LiveSwim.Phase.PAUSED) Text("Paused", fontSize = 11.sp, color = Color(0xFFFFB74D))
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
             Button(
                 onClick = { app.appScope.launch { if (live.phase == LiveSwim.Phase.PAUSED) SwimTracker.resume(context) else SwimTracker.pause(context) } },
-                colors = ButtonDefaults.secondaryButtonColors(),
+                colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF2A2F33)),
+                modifier = Modifier.size(ButtonDefaults.DefaultButtonSize).semantics { contentDescription = if (live.phase == LiveSwim.Phase.PAUSED) "Resume" else "Pause" },
             ) { Text(if (live.phase == LiveSwim.Phase.PAUSED) "▶" else "❚❚") }
-            Button(onClick = { app.appScope.launch { SwimTracker.end(context.applicationContext) } }, colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFFD32F2F))) { Text("■") }
+            Button(onClick = { app.appScope.launch { SwimTracker.end(context.applicationContext) } }, colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFFD32F2F)),
+                modifier = Modifier.size(ButtonDefaults.DefaultButtonSize).semantics { contentDescription = "End swim" }) { Text("■") }
         }
     }
 }
