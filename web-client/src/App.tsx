@@ -9,6 +9,7 @@ import Analysis from "./pages/Analysis";
 import Progress from "./pages/Progress";
 import Drills from "./pages/Drills";
 import HowItWorks from "./pages/HowItWorks";
+import WatchSwims from "./pages/WatchSwims";
 
 function Protected({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -28,6 +29,7 @@ function AppRoutes() {
         <Route path="/analysis/:videoId" element={<Protected><Analysis /></Protected>} />
         <Route path="/progress" element={<Protected><Progress /></Protected>} />
         <Route path="/drills" element={<Protected><Drills /></Protected>} />
+        <Route path="/watch" element={<Protected><WatchSwims /></Protected>} />
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

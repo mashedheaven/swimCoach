@@ -1,25 +1,69 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "../api";
-import type { HistoryRow } from "../api";
+import { api, fmt } from "../api";
+import type { HistoryRow, WatchSummary } from "../api";
 import { useAuth } from "../auth";
-import { Card, EmptyState, ErrorBox, PageHeader, Spinner, Stat, StrokeChip, fmtDate, scoreColour } from "../components/ui";
+import { Card, EmptyState, ErrorBox, Icon, PageHeader, Skeleton, Spinner, Stat, StrokeChip, btn, fmtDate, scoreColour } from "../components/ui";
+import type { IconName } from "../components/ui";
 
-const ACTIONS = [
-  { to: "/upload", title: "Analyze a swim", body: "Upload a clip for stroke recognition, posture feedback and a score.", cls: "from-pool-500 to-pool-700 text-white",
-    icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" },
-  { to: "/progress", title: "Track progress", body: "See how your score, technique and rhythm change over time.", cls: "from-pool-400 to-pool-600 text-white",
-    icon: "M3 17l6-6 4 4 8-8M14 7h7v7" },
-  { to: "/drills", title: "Corrective drills", body: "Drills prioritised by what your last analysis found.", cls: "from-accent-yellow to-yellow-500 text-pool-900",
-    icon: "M13 10V3L4 14h7v7l9-11h-7z" },
+const ACTIONS: { to: string; title: string; body: string; cls: string; icon: IconName }[] = [
+  { to: "/upload", title: "Analyze a swim", body: "Upload a clip for stroke recognition, posture feedback and a score.", cls: "bg-pool-600 text-white", icon: "upload" },
+  { to: "/progress", title: "Track progress", body: "See how your score, technique and rhythm change over time.", cls: "bg-deep text-white", icon: "chart" },
+  { to: "/drills", title: "Corrective drills", body: "Drills prioritised by what your last analysis found.", cls: "bg-lane text-ink", icon: "bolt" },
 ];
+
+/** What to work on next (latest analysis's top cue and first drill) and this week's watch swims. */
+function FocusPanel({ summary }: { summary: WatchSummary | null }) {
+  const latest = summary?.latest_analysis;
+  const week = summary?.week;
+  return (
+    <section className="glass-panel rounded-[20px] p-6 flex flex-col gap-4">
+      <div className="lbl">Focus for your next swim</div>
+      {!summary && <><Skeleton className="h-10 rounded-xl" /><Skeleton className="h-10 rounded-xl" /></>}
+      {summary && !latest?.top_cue && !latest?.drill && (
+        <p className="text-[15px] text-muted">Analyse a swim and its biggest fix shows up here.</p>
+      )}
+      {latest?.top_cue && (
+        <div className="flex gap-3">
+          <span className="w-10 h-10 rounded-xl bg-[#FBE9E7] text-[#BB3328] flex items-center justify-center shrink-0"><Icon name="target" /></span>
+          <p className="text-[15px] leading-normal">{latest.top_cue}</p>
+        </div>
+      )}
+      {latest?.drill && (
+        <div className="flex gap-3">
+          <span className="w-10 h-10 rounded-xl bg-[#FFF6D6] text-[#9A5800] flex items-center justify-center shrink-0"><Icon name="bolt" /></span>
+          <div>
+            <div className="font-bold">{latest.drill.name}</div>
+            <div className="text-sm text-muted">{[latest.drill.reps, latest.drill.focus].filter(Boolean).join(" · ")}</div>
+          </div>
+        </div>
+      )}
+      {week && (
+        <div className="border-t border-pool-200 pt-4">
+          <div className="lbl mb-2.5">Watch swims this week</div>
+          <div className="flex gap-[18px]">
+            <div><div className="num text-2xl font-semibold">{week.sessions}</div><div className="text-[13px] text-muted">swims</div></div>
+            <div><div className="num text-2xl font-semibold">{fmt.distance(week.distance_m)}</div><div className="text-[13px] text-muted">distance</div></div>
+            <div><div className="num text-2xl font-semibold">{fmt.hours(week.duration_s)}</div><div className="text-[13px] text-muted">hours</div></div>
+          </div>
+        </div>
+      )}
+      <Link to="/watch" className={btn.ghost}>Open watch swims <Icon name="chev" size={16} /></Link>
+    </section>
+  );
+}
 
 export default function Dashboard() {
   const { user } = useAuth();
   const [videos, setVideos] = useState<HistoryRow[] | null>(null);
   const [error, setError] = useState("");
+  const [summary, setSummary] = useState<WatchSummary | null>(null);
 
-  useEffect(() => { api.videos().then(setVideos).catch((e) => setError(e.message)); }, []);
+  useEffect(() => {
+    api.videos().then(setVideos).catch((e) => setError(e.message));
+    // The side panel is a bonus: if it fails the dashboard still works.
+    api.watchSummary().then(setSummary).catch(() => setSummary({ user: { name: "" }, latest_analysis: null, week: { sessions: 0, distance_m: 0, duration_s: 0 }, last_swim: null }));
+  }, []);
 
   const scored = (videos || []).filter((v) => v.score != null);
   const avg = scored.length ? scored.reduce((s, v) => s + (v.score || 0), 0) / scored.length : null;
@@ -34,12 +78,10 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {ACTIONS.map((a) => (
-          <Link key={a.to} to={a.to} className={`group rounded-2xl p-5 bg-gradient-to-br shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all ${a.cls}`}>
-            <div className="w-11 h-11 rounded-full bg-white/25 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={a.icon} /></svg>
-            </div>
-            <h3 className="text-xl font-bold">{a.title}</h3>
-            <p className="text-sm opacity-90 mt-1">{a.body}</p>
+          <Link key={a.to} to={a.to} className={`group rounded-[22px] p-6 flex flex-col gap-2.5 hover:-translate-y-0.5 transition-transform motion-reduce:transition-none ${a.cls}`}>
+            <span className="w-[46px] h-[46px] rounded-full bg-white/22 flex items-center justify-center"><Icon name={a.icon} size={22} /></span>
+            <h3 className="text-[22px] font-bold">{a.title}</h3>
+            <p className="text-[15px] opacity-90 leading-snug">{a.body}</p>
           </Link>
         ))}
       </div>
@@ -57,35 +99,40 @@ export default function Dashboard() {
               sub={last && prev ? `${(last.score || 0) >= (prev.score || 0) ? "▲" : "▼"} ${Math.abs(Math.round((last.score || 0) - (prev.score || 0)))} vs previous` : last ? last.stroke : undefined} />
           </div>
 
-          <Card title="Recent analyses" action={videos.length > 0 && <Link to="/progress" className="text-sm font-semibold text-pool-600 hover:text-pool-800">View all →</Link>}>
+          <div className="grid lg:grid-cols-3 gap-4 items-start">
+          <Card className="lg:col-span-2" title="Recent analyses" action={videos.length > 0 && <Link to="/progress" className="text-sm font-bold text-pool-600 hover:text-pool-800">View all</Link>}>
             {recent.length === 0 ? (
               <EmptyState title="No swims analysed yet" body="Upload a 10–60 second side-view clip of yourself swimming to get your first feedback report."
                 cta={{ to: "/upload", label: "Analyze your first swim" }} />
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
                 {recent.map((v) => (
                   <Link key={v.video_id} to={`/analysis/${v.video_id}`}
-                    className="group rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:border-pool-300 transition-all bg-white">
-                    <div className="aspect-video bg-pool-900 relative overflow-hidden">
-                      {v.thumbnail && <img src={v.thumbnail} alt="" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition" />}
+                    className="group rounded-[18px] border border-rule overflow-hidden hover:border-pool-300 transition-colors bg-white flex flex-col">
+                    <div className="aspect-[2/1] relative overflow-hidden">
+                      {v.thumbnail
+                        ? <img src={v.thumbnail} alt="" className="w-full h-full object-cover bg-deep" />
+                        : <Skeleton className="w-full h-full" />}
                       {v.score != null && (
-                        <span className="absolute top-2 right-2 bg-white/95 rounded-full px-2.5 py-1 text-sm font-bold tabular-nums flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full" style={{ background: scoreColour(v.score) }} />{Math.round(v.score)}
+                        <span className="absolute top-2.5 right-2.5 bg-white rounded-full px-2.5 py-1 text-sm font-bold flex items-center gap-1.5">
+                          <span className="w-[9px] h-[9px] rounded-full" style={{ background: scoreColour(v.score) }} /><span className="num">{Math.round(v.score)}</span>
                         </span>
                       )}
                     </div>
-                    <div className="p-3">
+                    <div className="px-4 py-3.5 flex flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-pool-900 truncate">{v.filename}</span>
-                        <StrokeChip stroke={v.stroke} />
+                        <span className="font-bold text-ink truncate min-w-0">{v.filename}</span>
+                        <StrokeChip stroke={v.confirmed_stroke || v.stroke} />
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">{fmtDate(v.upload_time, true)} · {v.skill_level}</div>
+                      <div className="text-[13px] text-muted">{[fmtDate(v.upload_time, true), v.skill_level].filter(Boolean).join(" · ")}</div>
                     </div>
                   </Link>
                 ))}
               </div>
             )}
           </Card>
+          <FocusPanel summary={summary} />
+          </div>
         </>
       )}
     </div>
