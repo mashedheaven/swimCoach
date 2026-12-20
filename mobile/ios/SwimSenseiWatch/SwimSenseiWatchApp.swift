@@ -60,21 +60,32 @@ final class WatchModel: ObservableObject {
 struct PairingView: View {
     @EnvironmentObject var model: WatchModel
     @State private var code: DeviceCode?
+    @State private var deadline: Date?
     @State private var error: String?
     @State private var showServer = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 8) {
-                Image(systemName: "figure.pool.swim").font(.title2).foregroundStyle(.cyan)
+                Image(systemName: "figure.pool.swim").font(.title2).foregroundStyle(Deck.cyan)
                 if let code {
                     Text("Enter this code in the SwimSensei app")
                         .font(.footnote).multilineTextAlignment(.center)
                     Text(code.code)
-                        .font(.system(.title2, design: .monospaced).weight(.bold))
+                        .font(.system(size: 30, weight: .semibold, design: .monospaced))
+                        .minimumScaleFactor(0.6).lineLimit(1)
                         .accessibilityLabel(code.code.map(String.init).joined(separator: " "))
                     Text("Watch tab → Link a watch").font(.caption2).foregroundStyle(.secondary)
-                    ProgressView().padding(.top, 4)
+                    if let deadline {
+                        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                            HStack(spacing: 6) {
+                                ProgressView().tint(Deck.cyan).scaleEffect(0.6).frame(width: 16, height: 16)
+                                Text("Waiting · \(Fmt.duration(max(0, deadline.timeIntervalSince(ctx.date)))) left")
+                            }
+                            .font(.caption2).foregroundStyle(Deck.grey)
+                        }
+                        .padding(.top, 4)
+                    }
                 } else if let error {
                     Text(error).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
                     Button("Try again") { Task { await run() } }
@@ -95,6 +106,7 @@ struct PairingView: View {
             let c = try await APIClient.shared.requestDeviceCode(platform: "apple_watch", name: WKInterfaceDevice.current().name)
             code = c
             let deadline = Date().addingTimeInterval(TimeInterval(c.expiresIn))
+            self.deadline = deadline
             while Date() < deadline, !Task.isCancelled {
                 try await Task.sleep(for: .seconds(Double(c.interval ?? 3)))
                 let r = try await APIClient.shared.pollDeviceToken(c)
