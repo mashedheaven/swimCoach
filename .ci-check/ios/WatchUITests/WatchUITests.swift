@@ -19,15 +19,15 @@ final class WatchUITests: XCTestCase {
         n += 1
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: out.appendingPathComponent(String(format: "watch-%@%02d-%@.png", part, n, name)))
     }
-    private func any(_ part: String, in a: XCUIApplication? = nil) -> XCUIElement {
-        (a ?? app).descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    private func any(_ part: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
 
     func testA_PairLookUnlink() {
         app.launch()
         check(any("Enter this code").waitForExistence(timeout: 60), "an unlinked watch shows a pairing code"); shot("pairing")
         check(any("Pool swim").waitForExistence(timeout: 60), "it opens Home once the code is linked"); sleep(3); shot("home")
-        for i in 2...4 { app.swipeUp(); sleep(1); shot("home-\(i)") }
+        for i in 2...3 { app.swipeUp(); sleep(1); shot("home-\(i)") }
         let week = app.buttons.matching(NSPredicate(format: "label CONTAINS 'This week'")).firstMatch
         check(week.exists, "Home links to this week's totals")
         log("info  the row reads \"\(week.label)\"")
@@ -39,33 +39,41 @@ final class WatchUITests: XCTestCase {
         check(any("Enter this code").exists || any("Getting a code").exists, "unlinking goes back to the pairing code")
     }
 
+    /// Health asks on the first swim: an intro with "Review", then a page of switches to write and one to read.
+    private func allowHealth() {
+        for step in 0..<6 {
+            if any("bpm").exists { return }
+            let review = app.buttons["Review"].firstMatch
+            if review.exists { if !review.isHittable { app.swipeUp() }; review.tap(); log("info  Health: Review"); sleep(3); shot("health-\(step)"); continue }
+            let all = app.switches.firstMatch
+            if all.exists, "\(all.value ?? "")" == "0" { all.tap(); sleep(1) }
+            var pressed = false
+            for _ in 0..<14 where !pressed {
+                for name in ["Next", "Done", "Allow"] where !pressed {
+                    let b = app.buttons[name].firstMatch
+                    if b.exists && b.isHittable { shot("health-\(step)-\(name)"); b.tap(); pressed = true; log("info  Health: \(name)") }
+                }
+                if !pressed { app.swipeUp() }
+            }
+            if !pressed { shot("health-\(step)-stuck"); log("info  Health: no button found; on screen: " + app.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | ")) }
+            sleep(4)
+        }
+    }
+
     func testB_Swim() {
         part = "b"; app.launch()
         guard any("Pool swim").waitForExistence(timeout: 90) else { return check(false, "Home opens again after linking again") }
         any("Pool swim").tap(); sleep(2); shot("pool-length")
         app.buttons["Start"].firstMatch.tap(); sleep(6); shot("after-start")
-        // Health asks for permission on the first swim, in a sheet that belongs to the system.
-        let system = XCUIApplication(bundleIdentifier: "com.apple.Carousel")
-        for i in 0..<14 {
-            if any("Pause").exists || any("bpm").exists { break }
-            var tapped = false
-            for name in ["Review", "Turn On All", "All Requested Data", "Next", "Done", "Allow", "Continue"] where !tapped {
-                for a in [app, system] {
-                    let b = any(name, in: a)
-                    if b.exists && b.isHittable { b.tap(); tapped = true; log("info  Health prompt: tapped \(name)"); break }
-                }
-            }
-            if !tapped { app.swipeUp() }
-            sleep(2); if i % 3 == 0 { shot("health-\(i)") }
-        }
-        guard any("bpm").waitForExistence(timeout: 10) else { return log("info  the swim didn't start in this simulator") }
+        allowHealth()
+        guard any("bpm").waitForExistence(timeout: 20) else { shot("not-started"); return check(false, "a pool swim starts") }
         sleep(12); shot("live"); check(true, "a pool swim starts")
         log("info  \"Water lock\" shown while swimming: \(any("Water lock").exists)")
-        app.swipeUp(); sleep(1); shot("controls")
+        app.swipeUp(); sleep(2); shot("controls")
         any("Pause").tap(); sleep(3); shot("paused"); check(any("Resume").exists, "it pauses")
-        any("Resume").tap(); sleep(2)
-        any("End").tap(); check(any("Swim saved").waitForExistence(timeout: 30), "ending shows the summary"); sleep(2); shot("summary")
+        any("Resume").tap(); sleep(2); check(any("Pause").exists, "and resumes")
+        any("End").tap(); check(any("Swim saved").waitForExistence(timeout: 40), "ending shows the summary"); sleep(3); shot("summary")
         app.swipeUp(); sleep(1); shot("summary-2")
-        any("Done").tap(); sleep(3); shot("home-after"); check(any("Pool swim").exists, "Done returns to Home")
+        any("Done").tap(); sleep(4); shot("home-after"); check(any("Pool swim").exists, "Done returns to Home")
     }
 }

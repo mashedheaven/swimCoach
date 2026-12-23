@@ -1,5 +1,0 @@
-[light] PASS  the login screen appears
-[light] PASS  logging in opens Home
-[light] info  bar buttons read as: "Home" "Analyze" "Watch" "Settings"
-[keyboard] PASS  the login screen appears
-[keyboard] PASS  logging in opens Home

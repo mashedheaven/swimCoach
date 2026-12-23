@@ -3,9 +3,11 @@ import XCTest
 /// Drives the real iPhone app against recorded server responses. Every check is written to results.txt as PASS or
 /// FAIL and the run carries on, so one failure doesn't hide the rest. Test use only.
 final class PhoneUITests: XCTestCase {
+    private typealias Snap = XCUIElementSnapshot
     private let app = XCUIApplication()
     private let out = URL(fileURLWithPath: (ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] ?? NSTemporaryDirectory()) + "/ui-out")
     private var mode = "light", n = 0
+    private let tabs = ["Home", "Analyze", "Watch", "Settings"]
 
     override func setUp() {
         continueAfterFailure = true
@@ -23,83 +25,97 @@ final class PhoneUITests: XCTestCase {
         n += 1
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: out.appendingPathComponent(String(format: "%@-%02d-%@.png", mode, n, name)))
     }
+    /// How often the app has asked the stand-in server for something.
+    private func hits(_ path: String) -> Int {
+        ((try? String(contentsOf: out.appendingPathComponent("requests.log"), encoding: .utf8)) ?? "").components(separatedBy: " \(path) ").count - 1
+    }
+
+    // One snapshot of the whole screen at a time: nothing can move between finding a thing and reading it.
+    private func flat(_ s: Snap) -> [Snap] { [s] + s.children.flatMap(flat) }
+    private func nodes() -> [Snap] { (try? app.snapshot()).map(flat) ?? [] }
+    private func tap(_ f: CGRect) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap() }
     private func any(_ part: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
-    /// A tab in the floating bar: a narrow button near the bottom.
-    private func tab(_ name: String) -> XCUIElement {
-        let s = app.frame
-        let all = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", name)).allElementsBoundByIndex
-        return all.filter { $0.frame.width < s.width / 3 && $0.frame.minY > s.height * 0.6 }.max { $0.frame.minY < $1.frame.minY } ?? app.buttons[name].firstMatch
+    private func tabFrame(_ name: String) -> CGRect? {
+        let w = app.frame.width
+        return nodes().filter { $0.elementType == .button && $0.label == name && $0.frame.width < w / 3 }.map(\.frame).max { $0.minY < $1.minY }
     }
-    private func open(_ name: String) { tab(name).tap(); sleep(2) }
-    private var barTop: CGFloat { tab("Settings").frame.minY - 6 }
-    private func lowestButton(_ name: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@", name)).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY } ?? app.buttons[name].firstMatch
+    private func open(_ name: String) { if let f = tabFrame(name) { tap(f) } else { log("info  no \(name) tab found") }; sleep(3) }
+
+    /// Everything in the page with this title. Each tab keeps its own navigation stack alive behind the one on screen.
+    private func page(_ title: String) -> [Snap] {
+        guard let root = try? app.snapshot() else { return [] }
+        var found: [Snap] = []
+        func walk(_ s: Snap) {
+            let bars = flat(s).filter { $0.elementType == .navigationBar }
+            if bars.count == 1, bars[0].identifier == title || flat(bars[0]).contains(where: { $0.label == title }) { found = flat(s); return }
+            if !bars.isEmpty { s.children.forEach(walk) }
+        }
+        walk(root); return found
     }
     /// Scrolls to the end and checks that the last text isn't hidden behind the bar.
-    private func checkEndClearsBar(_ page: String) {
-        for _ in 0..<9 { app.swipeUp(velocity: .fast) }
-        sleep(1); shot("\(page)-end")
-        let bar = barTop, tabs = ["Home", "Analyze", "Watch", "Settings"]
-        let texts = app.staticTexts.allElementsBoundByIndex.filter { !$0.frame.isEmpty && !(tabs.contains($0.label) && $0.frame.minY >= bar) }
-        guard let last = texts.max(by: { $0.frame.maxY < $1.frame.maxY }) else { return check(false, "\(page): no text found at the end") }
-        check(last.frame.maxY <= bar, "\(page): its end scrolls clear of the tab bar (text ends at \(Int(last.frame.maxY)), bar starts at \(Int(bar)): \"\(last.label.prefix(50))\")")
+    private func checkEndClearsBar(_ title: String, _ name: String) {
+        for _ in 0..<7 { app.swipeUp(velocity: .fast) }
+        sleep(1); shot("\(name)-end")
+        guard let bar = tabFrame("Settings").map({ $0.minY - 6 }) else { return check(false, "\(name): the tab bar is on screen") }
+        let all = page(title).filter { [.staticText, .button].contains($0.elementType) && !$0.label.isEmpty && !$0.frame.isEmpty }
+        guard let last = all.filter({ !(tabs.contains($0.label) && $0.frame.minY >= bar - 2) }).max(by: { $0.frame.maxY < $1.frame.maxY })
+        else { return check(false, "\(name): no text found at the end") }
+        check(last.frame.maxY <= bar + 1, "\(name): its end scrolls clear of the tab bar (text ends at \(Int(last.frame.maxY)), bar starts at \(Int(bar)): \"\(last.label.prefix(50))\")")
     }
-    /// The number under a stat tile's title.
-    private func tile(_ title: String) -> String {
-        let f = app.staticTexts[title].firstMatch.frame
-        return app.staticTexts.allElementsBoundByIndex.filter { abs($0.frame.minX - f.minX) < 4 && $0.frame.minY > f.minY && $0.frame.minY < f.maxY + 20 }
-            .min { $0.frame.minY < $1.frame.minY }?.label ?? "?"
-    }
+    /// iOS offers to save the password in a sheet that belongs to another process, so tap where "Not Now" is drawn.
     private func dismissPasswordPrompt() {
-        for owner in [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
-            let b = owner.buttons["Not Now"]; if b.waitForExistence(timeout: 3) { b.tap(); sleep(1) }
+        let bar = app.buttons.matching(NSPredicate(format: "label == 'Analyze'")).firstMatch, end = Date().addingTimeInterval(12)
+        while Date() < end && bar.isHittable { usleep(400_000) }
+        if bar.isHittable { return }
+        shot("password-prompt")
+        for (x, y) in [(0.315, 0.626), (0.5, 0.93), (0.3, 0.93), (0.5, 0.88), (0.3, 0.58)] where !bar.isHittable {
+            app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); sleep(2)
         }
+        if !bar.isHittable { check(false, "(test setup) the password prompt closes") }
     }
-    private func start(_ m: String) {
+    private func start(_ m: String, signedIn: Bool) {
         mode = m; XCUIDevice.shared.orientation = .portrait
-        XCUIDevice.shared.appearance = m == "dark" ? .dark : .light
+        app.launchArguments = signedIn ? ["-token.unsignedBuildFallback", "phone-token"] : []
         app.launch()
-        if any("Your AI swim coach").waitForExistence(timeout: 20) == false, tab("Settings").exists {   // still signed in
-            open("Settings"); app.buttons["Log out"].firstMatch.tap(); sleep(2)
-        }
-    }
-    private func signIn(photos: Bool) {
-        check(any("Your AI swim coach").waitForExistence(timeout: 20), "the login screen appears")
-        if photos { shot("login") }
-        let email = app.textFields.element(boundBy: 0), pw = app.secureTextFields.firstMatch
-        email.tap(); email.typeText("test@example.com")
-        if photos { shot("login-keyboard") }
-        pw.tap(); pw.typeText("Test1234\n"); sleep(1)
-        lowestButton("Log in").tap(); dismissPasswordPrompt()
-        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); sleep(2)
+        if signedIn { check(any("Hi Alex").waitForExistence(timeout: 25), "it opens signed in"); sleep(2) }
+        else if any("Hi Alex").waitForExistence(timeout: 5) { open("Settings"); app.buttons["Log out"].firstMatch.tap(); sleep(2) }
     }
 
     // MARK: tests
 
     private func walkthrough(_ m: String) {
-        start(m); signIn(photos: true); shot("home")
-        log("info  bar buttons read as: " + ["Home", "Analyze", "Watch", "Settings"].map { "\"\(tab($0).label)\"" }.joined(separator: " "))
-        checkEndClearsBar("home")
-        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
+        start(m, signedIn: false)
+        check(any("Your AI swim coach").waitForExistence(timeout: 20), "the login screen appears"); shot("login")
+        let email = app.textFields.element(boundBy: 0), pw = app.secureTextFields.firstMatch
+        email.tap(); email.typeText("test@example.com"); pw.tap(); pw.typeText("Test1234\n"); sleep(1)
+        if let b = nodes().filter({ $0.elementType == .button && $0.label == "Log in" }).map(\.frame).max(by: { $0.minY < $1.minY }) { tap(b) }
+        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); dismissPasswordPrompt(); sleep(1); shot("home")
+        let behind = nodes().filter { ["Choose a video", "Link a watch", "Save and test"].contains($0.label) }.map(\.label)
+        check(behind.isEmpty, "VoiceOver on Home doesn't reach the other tabs (found: \(behind.isEmpty ? "nothing" : behind.joined(separator: ", ")))")
+        checkEndClearsBar("SwimSensei", "home")
+        for _ in 0..<5 { app.swipeDown(velocity: .fast) }
 
         // An analysis, opened from the list (a pushed page).
         any("freestyle_with_watch").tap()
-        check(any("Normal postures").waitForExistence(timeout: 15), "an analysis opens"); sleep(3); shot("analysis")
-        app.swipeUp(); sleep(1); shot("analysis-2"); app.swipeUp(); sleep(1); shot("analysis-3")
-        checkEndClearsBar("analysis")
+        check(any("Normal postures").waitForExistence(timeout: 15), "an analysis opens"); sleep(4); shot("analysis")
+        for i in 2...4 { app.swipeUp(); sleep(1); shot("analysis-\(i)") }
+        let title = nodes().first { $0.elementType == .navigationBar && $0.identifier.contains("freestyle") }?.identifier ?? "?"
+        checkEndClearsBar(title, "analysis")
         app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(3)
 
-        // Coming back to a tab reloads it. The stand-in server counts loads in the "Watch swims" number.
-        let before = tile("Watch swims"); open("Watch"); shot("watch")
-        check(any("Linked devices").exists || any("LINKED DEVICES").exists, "the Watch tab lists linked watches")
-        checkEndClearsBar("watch")
-        open("Home"); sleep(2); let after = tile("Watch swims")
-        check(before != after && after != "?", "Home reloads when you come back to it (\(before) → \(after))"); shot("home-again")
+        // Coming back to a tab reloads it, as the system tab bar did.
+        open("Watch"); shot("watch")
+        check(nodes().contains { $0.label == "Linked devices" || $0.label == "LINKED DEVICES" }, "the Watch tab lists linked watches")
+        checkEndClearsBar("Watch", "watch")
+        let home = hits("/api/watch/summary"), swims = hits("/api/swim_sessions")
+        open("Home"); sleep(1); check(hits("/api/watch/summary") > home, "Home reloads when you come back to it"); shot("home-again")
+        open("Watch"); sleep(1); check(hits("/api/swim_sessions") > swims, "Watch reloads when you come back to it")
 
-        open("Analyze"); shot("analyze"); checkEndClearsBar("analyze")
-        open("Settings"); shot("settings")
+        open("Analyze"); shot("analyze"); checkEndClearsBar("Analyse a swim", "analyze")
+        open("Settings"); shot("settings"); checkEndClearsBar("Settings", "settings")
+        for _ in 0..<3 { app.swipeDown(velocity: .fast) }
         app.buttons["Log out"].firstMatch.tap()
         check(any("Your AI swim coach").waitForExistence(timeout: 10), "logging out returns to login")
     }
@@ -109,43 +125,46 @@ final class PhoneUITests: XCTestCase {
 
     /// Typing in the lowest field, on its side, where the keyboard takes most of the screen.
     func testKeyboard() {
-        start("light"); mode = "keyboard"; signIn(photos: false)
-        open("Settings"); XCUIDevice.shared.orientation = .landscapeLeft; sleep(2)
+        start("keyboard", signedIn: true)
+        open("Settings"); XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         let field = app.textFields.firstMatch
-        for _ in 0..<4 where !field.isHittable { app.swipeUp() }
-        shot("before"); field.tap(); sleep(2); shot("typing")
+        for _ in 0..<5 where !field.isHittable { app.swipeUp(velocity: .slow); sleep(1) }
+        shot("before"); check(field.isHittable, "the server field can be reached on its side"); tap(field.frame); sleep(3); shot("typing")
         let kb = app.keyboards.firstMatch
         if kb.exists {
-            check(field.frame.maxY <= kb.frame.minY, "the server field stays above the keyboard (field ends at \(Int(field.frame.maxY)), keyboard starts at \(Int(kb.frame.minY)))")
-            check(tab("Settings").frame.minY >= kb.frame.minY, "the tab bar stays behind the keyboard")
+            let f = field.frame, k = kb.frame
+            check(f.maxY <= k.minY && f.minY >= 0, "the server field stays above the keyboard (field \(Int(f.minY))–\(Int(f.maxY)), keyboard starts at \(Int(k.minY)))")
+            if let t = tabFrame("Settings") { check(t.minY >= k.minY, "the tab bar stays behind the keyboard") }
         } else { log("info  no on-screen keyboard here") }
-        XCUIDevice.shared.orientation = .portrait
+        XCUIDevice.shared.orientation = .portrait; sleep(1)
     }
 
-    /// Correcting, confirming, enlarging a frame, linking a watch, and analysing a clip from Photos.
+    /// Correcting, confirming, linking a watch, and analysing a clip from Photos.
     func testActions() {
-        start("light"); mode = "actions"; signIn(photos: false)
-        any("freestyle_with_watch").tap(); _ = any("Normal postures").waitForExistence(timeout: 15)
-        any("Wrong stroke?").tap(); sleep(1); shot("which-stroke")
+        start("actions", signedIn: true)
+        any("freestyle_with_watch").tap(); _ = any("Normal postures").waitForExistence(timeout: 15); sleep(2)
+        any("Wrong stroke?").tap(); sleep(2); shot("which-stroke")
         check(app.buttons["Butterfly"].firstMatch.exists, "\"Wrong stroke?\" offers the other strokes")
-        if app.buttons["Cancel"].firstMatch.exists { app.buttons["Cancel"].firstMatch.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap() }
-        sleep(1); any("Yes, correct").tap()
-        check(any("You confirmed Freestyle").waitForExistence(timeout: 10), "confirming the stroke shows it as confirmed")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.13)).tap(); sleep(2)
+        any("Yes, correct").tap()
+        check(any("You confirmed Freestyle").waitForExistence(timeout: 10), "confirming the stroke shows it as confirmed"); shot("confirmed")
 
         open("Watch")
         let code = app.textFields.firstMatch; code.tap(); code.typeText("ZZZZZZ"); app.buttons["Link"].firstMatch.tap()
         check(any("wrong or has expired").waitForExistence(timeout: 8), "a wrong watch code is explained"); shot("wrong-code")
         code.tap(); code.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8) + "ABCDEF"); app.buttons["Link"].firstMatch.tap()
         check(any("Watch linked").waitForExistence(timeout: 8), "the right code links the watch"); shot("linked")
+        code.typeText("\n"); sleep(2)      // puts the keyboard away
 
-        open("Analyze")
-        any("Choose a video").tap(); sleep(5); shot("picker")
-        let clip = app.images.matching(NSPredicate(format: "label CONTAINS 'ideo'")).firstMatch
-        if clip.exists { clip.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.42)).tap() }
-        sleep(4); shot("picked")
-        app.switches.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap(); sleep(1)
-        let go = lowestButton("Analyse"); check(go.isEnabled, "\"Analyse\" is enabled with a video and consent"); go.tap(); sleep(3); shot("analysing")
-        check(any("Normal postures").waitForExistence(timeout: 40), "the finished analysis opens by itself"); sleep(1); shot("analysed")
+        open("Analyze"); any("Choose a video").tap(); sleep(6); shot("picker")
+        let clip = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'video'")).firstMatch
+        if clip.exists { log("info  picking \"\(clip.label)\""); tap(clip.frame) } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.42)).tap() }
+        sleep(5); shot("picked")
+        check(nodes().contains { $0.label.lowercased().contains(".mp4") || $0.label.lowercased().contains(".mov") }, "the picked video is listed")
+        let s = app.switches.firstMatch.frame; tap(CGRect(x: s.maxX - 40, y: s.minY, width: 24, height: s.height)); sleep(1); shot("consent")
+        for _ in 0..<2 { app.swipeUp() }
+        let go = app.buttons["Analyse"].firstMatch; check(go.exists && go.isEnabled, "\"Analyse\" is enabled with a video and consent"); shot("ready"); go.tap(); sleep(3); shot("analysing")
+        check(any("Normal postures").waitForExistence(timeout: 40), "the finished analysis opens by itself"); sleep(2); shot("analysed")
         check(app.navigationBars.buttons.element(boundBy: 0).exists, "with a way back")
     }
 }

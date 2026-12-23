@@ -1,34 +1,32 @@
 #!/bin/bash
-# Boots one simulator and drives the app in it. Usage: apple.sh light|dark|watch   (temporary, not for main)
+# Boots one simulator and drives the app in it. Usage: apple.sh light|dark|actions|watch|week   (temporary, not for main)
 set -uo pipefail
-SUITE=$1; ROOT=$PWD; OUT=$ROOT/out; UI=$HOME/ui-out; mkdir -p "$OUT" "$UI"; HERE=$ROOT/.ci-check
+SUITE=$1; ROOT=$PWD; OUT=$ROOT/out; UI=$HOME/ui-out; TMP=$RUNNER_TEMP; mkdir -p "$OUT" "$UI"; HERE=$ROOT/.ci-check
 cp -R "$HERE/ios/PhoneUITests" "$HERE/ios/WatchUITests" "$HERE/ios/SwimSenseiCI.xcodeproj" mobile/ios/
-OSV=${OSV:-26.5}
+SCHEME=PhoneUITests; KIND=iOS; LOOK=light
 case $SUITE in
-  light) SCHEME=PhoneUITests;  DEV="iPhone 17"; TESTS="testLight testKeyboard";;
-  dark)  SCHEME=PhoneUITests;  DEV="iPhone 17"; TESTS="testDark testActions";;
-  watch) SCHEME=WatchUITests;  DEV="Apple Watch Series 11 (46mm)"; TESTS="testA_PairLookUnlink testB_Swim";;
+  light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
+  watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
+  week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;
 esac
-KIND=iOS; [ "$SUITE" = watch ] && KIND=watchOS
-UDID=$(xcrun simctl list devices available -j | python3 -c "
-import json,sys
-d=json.load(sys.stdin)['devices']; k='SimRuntime.$KIND-'+'$OSV'.replace('.','-')
-print(next(x['udid'] for r,l in d.items() if r.endswith(k) for x in l if x['name']=='''$DEV'''))")
-echo "$DEV, $KIND $OSV, $UDID" | tee "$OUT/machine.txt"
-python3 "$HERE/mock.py" "$OUT/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
+xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
+IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
+[ -z "$UDID" ] && { cat "$OUT/pick.txt"; xcrun simctl list runtimes > "$OUT/runtimes.txt"; exit 0; }
+python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
 (xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b) > "$OUT/boot.txt" 2>&1 & BOOT=$!
-xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build > "$OUT/build-full.log" 2>&1
-echo "build exit $?" | tee -a "$OUT/machine.txt"; grep -E "error:|BUILD" "$OUT/build-full.log" | sort -u | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$OUT/build-full.log" > "$OUT/build-tail.txt"; rm "$OUT/build-full.log"
-wait $BOOT; tail -3 "$OUT/boot.txt"
-if [ "$SUITE" != watch ]; then xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; fi
+xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build > "$TMP/build.log" 2>&1
+echo "build exit $?" | tee -a "$OUT/machine.txt"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
+wait $BOOT
+[ $KIND = iOS ] && { xcrun simctl ui "$UDID" appearance $LOOK; xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; }
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
   xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
-    -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$ROOT/$t.xcresult" > "$OUT/$t-full.log" 2>&1
+    -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$TMP/$t.xcresult" > "$TMP/$t.log" 2>&1
   echo "$t exit $?" | tee -a "$OUT/machine.txt"
-  grep -E "error:|Test Case|crashed|Restarting|Assertion|Failed to" "$OUT/$t-full.log" | cut -c1-400 | head -40 > "$OUT/$t.txt"; tail -25 "$OUT/$t-full.log" | cut -c1-400 >> "$OUT/$t.txt"; rm "$OUT/$t-full.log"
+  grep -E "error:|Test Case|crashed|Restarting|Assertion" "$TMP/$t.log" | cut -c1-400 | sort -u | head -30 > "$OUT/$t.txt"; grep -m1 -A12 "crashed" "$TMP/$t.log" >> "$OUT/$t.txt"
 done
 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1
-cp -R "$UI/." "$OUT/" ; ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i swimsensei > "$OUT/crashes.txt"; for f in ~/Library/Logs/DiagnosticReports/SwimSensei*; do [ -f "$f" ] && head -c 6000 "$f" >> "$OUT/crashes.txt"; done
-kill $MOCK; cat "$OUT/results.txt" 2>/dev/null || echo "no results were written"
+cp -R "$UI/." "$OUT/"; for f in ~/Library/Logs/DiagnosticReports/SwimSensei*; do [ -f "$f" ] && { echo "$f"; head -c 6000 "$f"; } >> "$OUT/crashes.txt"; done
+kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" 2>/dev/null; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
+python3 "$HERE/note.py" "$OUT/note.txt" "$SUITE"
 exit 0

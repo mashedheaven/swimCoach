@@ -1,4 +1,0 @@
-build exit 0
-BUILD SUCCESSFUL in 2m 5s
-system-images;android-36;google_apis;x86_64 on pixel_7, booted: , , 
-adb: no devices/emulators found

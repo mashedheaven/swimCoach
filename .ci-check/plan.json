@@ -1,0 +1,14 @@
+{"apple": [
+  {"variant": "fixed", "suite": "dark", "os": "xcode-27"},
+  {"variant": "fixed", "suite": "actions", "os": "xcode-27"},
+  {"variant": "fixed", "suite": "watch", "os": "xcode-27"},
+  {"variant": "pr", "suite": "dark", "os": "xcode-27"},
+  {"variant": "fixed", "suite": "light", "os": "macos-15", "tag": "-ios18"},
+  {"variant": "pr", "suite": "actions", "os": "xcode-27"},
+  {"variant": "fixed", "suite": "light", "os": "macos-latest", "tag": "-ios26"},
+  {"variant": "fixed", "suite": "week", "os": "macos-latest", "device": "Apple Watch SE (40mm) (2nd generation)"}],
+ "android": [
+  {"variant": "fixed", "suite": "wear"}, {"variant": "pr", "suite": "wear"},
+  {"variant": "fixed", "suite": "phone light narrow"}, {"variant": "pr", "suite": "phone light narrow"},
+  {"variant": "fixed", "suite": "phone dark actions"}, {"variant": "pr", "suite": "phone dark actions"},
+  {"variant": "fixed", "suite": "phone empty idle"}, {"variant": "pr", "suite": "phone empty idle"}]}

@@ -64,6 +64,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/api/devices": return 200, {"devices": S["devices"]}
         if p == "/api/watch/summary":   # the week's swims count the loads, so a reload is visible on screen
             S["summary"] += 1; d = fx("watch_summary"); d["week"]["sessions"] = S["summary"]
+            if os.environ.get("WEEK") == "long": d["week"].update(duration_s=7260, distance_m=12350)   # a busy week: 2:01:00
             if not S["videos"]: d["latest_analysis"] = None
             return 200, d
         if p == "/api/swim_sessions" and m == "GET": return 200, {"sessions": S["swims"]}

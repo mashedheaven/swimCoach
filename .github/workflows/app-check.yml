@@ -10,23 +10,36 @@ concurrency:
   group: app-check
   cancel-in-progress: true
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { apple: '${{ steps.p.outputs.apple }}', android: '${{ steps.p.outputs.android }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: p
+        run: jq -r 'to_entries[] | "\(.key)=\(.value | tojson)"' .ci-check/plan.json >> $GITHUB_OUTPUT
   apple:
-    strategy: { fail-fast: false, matrix: { variant: [fixed, pr], suite: [watch, light, dark] } }
-    runs-on: macos-latest
-    timeout-minutes: 45
+    needs: plan
+    if: needs.plan.outputs.apple != '[]'
+    strategy: { fail-fast: false, matrix: { include: '${{ fromJSON(needs.plan.outputs.apple) }}' } }
+    runs-on: ${{ matrix.os || 'macos-latest' }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
       - if: matrix.variant == 'pr'
         run: git checkout d279dc9d39168a0c0530d2aef7fac08a90ddfdce -- mobile
       - run: bash .ci-check/apple.sh ${{ matrix.suite }}
+        env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}' }
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'apple-${{ matrix.variant }}-${{ matrix.suite }}', path: out }
+        with: { name: 'apple-${{ matrix.variant }}-${{ matrix.suite }}${{ matrix.tag }}', path: out }
   android:
-    strategy: { fail-fast: false, matrix: { variant: [fixed, pr], suite: ['wear', 'phone light narrow', 'phone dark actions', 'phone empty idle'] } }
+    needs: plan
+    if: needs.plan.outputs.android != '[]'
+    strategy: { fail-fast: false, matrix: { include: '${{ fromJSON(needs.plan.outputs.android) }}' } }
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
@@ -36,17 +49,33 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'android-${{ matrix.variant }}-${{ matrix.suite }}', path: out }
-  publish:
-    needs: [apple, android]
-    if: always()
+  publish-apple:
+    needs: apple
+    if: always() && needs.apple.result != 'skipped'
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}' }
       - uses: actions/download-artifact@v4
-        with: { path: in }
+        with: { path: in, pattern: 'apple-*' }
       - run: |
           pip install -q pillow && python3 .ci-check/shrink.py in .ci-check/results
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f .ci-check/results && git commit -qm "Test results (temporary)" && git push
+          git add -f .ci-check/results && git commit -qm "Test results: apple (temporary)"
+          for i in 1 2 3; do git push && break; git pull -q --rebase; done
+  publish-android:
+    needs: android
+    if: always() && needs.android.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { path: in, pattern: 'android-*' }
+      - run: |
+          pip install -q pillow && python3 .ci-check/shrink.py in .ci-check/results
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .ci-check/results && git commit -qm "Test results: android (temporary)"
+          for i in 1 2 3; do git push && break; git pull -q --rebase; done

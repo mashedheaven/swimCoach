@@ -47,6 +47,8 @@ def wait(label, t=25):
 def tap(x):
     if x: a, b, c, d = x["box"]; sh(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(1)
     return x
+def hide_keyboard():
+    if "mInputShown=true" in sh("dumpsys input_method | grep -m3 mInputShown"): sh("input keyevent KEYCODE_BACK"); time.sleep(1)   # Back would leave the app otherwise
 def fields(): return [x for x in nodes() or [] if x["cls"] == "EditText"]
 def size(): return tuple(map(int, re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1]))
 def density(): return int(re.findall(r"(\d+)", sh("wm density"))[-1]) / 160
@@ -67,7 +69,7 @@ def phone_start(dark=False, empty=False):
 def phone_login(password="Test1234"):
     e, p = fields()[:2]
     tap(e); sh("input keyevent KEYCODE_MOVE_END; input text test@example.com"); tap(p); sh(f"input text {password}"); time.sleep(0.5)
-    sh("input keyevent KEYCODE_BACK"); time.sleep(1)      # hides the keyboard
+    hide_keyboard()
     tap(find("Log in", lowest=True, exact=True))
 def status_bar(img, where):
     w, _ = img.size; h = int(36 * density()); px = list(img.crop((0, 0, w, h)).getdata())
@@ -109,14 +111,14 @@ def actions():
     [swipe(False) for _ in range(3)]; tap(find("Back")); check(bool(wait("Hi Alex")), "Back returns to Home")
     tap(find("Watch", lowest=True, exact=True)); wait("Linked devices")
     tap(fields()[0]); sh("input text ZZZZZZ"); tap(find("Link", exact=True))
-    check(bool(wait("wrong or has expired")), "a wrong watch code is explained"); sh("input keyevent KEYCODE_BACK"); shot("wrong-code")
+    check(bool(wait("wrong or has expired")), "a wrong watch code is explained"); hide_keyboard(); shot("wrong-code")
     for _ in range(5):
         if (r := find("Refresh")): break
         swipe(frac=0.25)
     tap(r); time.sleep(2); [swipe(False) for _ in range(4)]
     check(find("wrong or has expired") is None, "a successful refresh clears the old error")
     f = fields()[0]; tap(f); sh("input keyevent KEYCODE_MOVE_END "); [sh("input keyevent KEYCODE_DEL") for _ in range(6)]
-    sh("input text ABCDEF"); tap(find("Link", exact=True)); check(bool(wait("Watch linked")), "the right code links the watch"); sh("input keyevent KEYCODE_BACK"); shot("linked")
+    sh("input text ABCDEF"); tap(find("Link", exact=True)); check(bool(wait("Watch linked")), "the right code links the watch"); hide_keyboard(); shot("linked")
     # Analyse a clip picked with the system photo picker.
     tap(find("Analyze", lowest=True, exact=True)); tap(wait("Choose a video")); time.sleep(4); shot("picker")
     clip = find("Video taken") or find("Video"); w, h = size()
