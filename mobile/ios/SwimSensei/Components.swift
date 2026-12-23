@@ -36,12 +36,12 @@ extension View {
     func glass(cornerRadius: CGFloat = 22, dark: Bool = false) -> some View { modifier(Glass(cornerRadius: cornerRadius, dark: dark)) }
 
     /// Lists and forms sit on the tiles, each group on frosted glass, and scroll clear of the tab bar.
+    /// Don't set a text colour here: it reaches the buttons too (dark text on blue, "Log out" no longer red).
     func poolDeck(deep: Bool = false) -> some View {
         self
             .safeAreaPadding(.bottom, DeckTabs.barHeight)
             .scrollContentBackground(.hidden)
             .background { PoolTiles(deep: deep).ignoresSafeArea() }
-            .foregroundStyle(deep ? Color.white : Theme.ink)
     }
 }
 
