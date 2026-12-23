@@ -114,7 +114,7 @@ fun Skeleton(modifier: Modifier = Modifier) {
 @Composable
 fun ScoreRing(value: Double?, size: Dp = 110.dp, track: Color = PoolLight, ink: Color = Ink, ring: Color? = null) {
     Box(
-        Modifier.size(size).semantics { contentDescription = value?.let { "Score ${it.toInt()} out of 100" } ?: "No technique score" },
+        Modifier.size(size).semantics { contentDescription = value?.let { "Score ${pct(it)} out of 100" } ?: "No technique score" },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.size(size)) {
@@ -124,7 +124,7 @@ fun ScoreRing(value: Double?, size: Dp = 110.dp, track: Color = PoolLight, ink: 
         }
         if (value != null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${value.toInt()}", fontSize = (size.value * 0.3).sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = ink)
+                Text(pct(value), fontSize = (size.value * 0.3).sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = ink)
                 Text("out of 100", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
             }
         } else Text("No score", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))

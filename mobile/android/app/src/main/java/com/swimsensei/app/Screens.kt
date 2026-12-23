@@ -182,7 +182,7 @@ fun DashboardScreen(app: SwimSenseiApp, analyze: () -> Unit = {}, open: (Int) ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatTile("Sessions", "${rows.size}")
                 StatTile("Average", if (scored.isEmpty()) "–" else pct(scored.average()))
-                StatTile("Watch swims · wk", "${summary?.week?.sessions ?: 0}")
+                StatTile("Watch swims · wk", summary?.week?.sessions?.toString() ?: "–")
             }
         }
         summary?.latestAnalysis?.topCue?.let { cue ->
@@ -207,6 +207,7 @@ fun DashboardScreen(app: SwimSenseiApp, analyze: () -> Unit = {}, open: (Int) ->
         item {
             SectionCard("Analyses") {
                 if (loading) CircularProgressIndicator()
+                else if (rows.isEmpty() && error == null) Text("Nothing here yet. Tap Analyze to add a swim video.", color = Muted)
                 rows.reversed().forEachIndexed { i, r ->
                     val st = r.confirmedStroke ?: r.stroke
                     if (i > 0) HorizontalDivider(color = Color(0xFFE1EDF1))
@@ -248,7 +249,7 @@ fun AnalysisScreen(app: SwimSenseiApp, videoId: Int, back: () -> Unit) {
     var reload by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(reload) {
-        try { a = app.api.analysis(videoId) } catch (e: Exception) { error = app.errorText(e) }
+        try { a = app.api.analysis(videoId); error = null } catch (e: Exception) { error = app.errorText(e) }
     }
     fun confirm(stroke: String) {
         choosing = false
@@ -285,7 +286,7 @@ fun AnalysisScreen(app: SwimSenseiApp, videoId: Int, back: () -> Unit) {
                 Text(an.stroke.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     an.skillLevel?.let { LevelChip(it) }
-                    Text("${(an.classification.confidence * 100).toInt()}%" + if (an.watch?.fused != null) " · video + watch" else "",
+                    Text("${pct(an.classification.confidence * 100)}%" + if (an.watch?.fused != null) " · video + watch" else "",
                         style = MaterialTheme.typography.labelMedium, color = Muted)
                 }
             }
@@ -299,7 +300,7 @@ fun AnalysisScreen(app: SwimSenseiApp, videoId: Int, back: () -> Unit) {
                         }
                     }
                     else -> {
-                        Text("Is ${an.stroke.replaceFirstChar { it.uppercase() }} right? (${(an.classification.confidence * 100).toInt()}% confidence)")
+                        Text("Is ${an.stroke.replaceFirstChar { it.uppercase() }} right? (${pct(an.classification.confidence * 100)}% confidence)")
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button({ confirm(an.stroke) }) { Text("Yes, correct") }
                             OutlinedButton({ choosing = true }) { Text("Wrong stroke?") }
@@ -361,11 +362,12 @@ fun AnalysisScreen(app: SwimSenseiApp, videoId: Int, back: () -> Unit) {
             SectionCard("Annotated frames") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(frames) { f ->
+                        var loaded by remember(f.url) { mutableStateOf(false) }
                         Column(Modifier.clip(RoundedCornerShape(18.dp)).background(Surface)) {
                             Box(Modifier.size(200.dp, 112.dp)) {
-                                Skeleton(Modifier.matchParentSize())
+                                if (!loaded) Skeleton(Modifier.matchParentSize())
                                 AsyncImage(model = app.api.mediaUrl(f.url), contentDescription = "Frame at ${f.time} s",
-                                    contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
+                                    contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize(), onSuccess = { loaded = true })
                             }
                             Text("%.1f s%s".format(f.time, if (f.anomaly == true) " · unusual" else ""), style = MaterialTheme.typography.labelSmall,
                                 color = if (f.anomaly == true) Warn else Ink, fontFamily = FontFamily.Monospace,
@@ -402,7 +404,7 @@ fun WatchScreen(app: SwimSenseiApp) {
     var reload by remember { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(reload) {
-        try { sessions = app.api.swimSessions(); devices = app.api.devices() } catch (e: Exception) { error = app.errorText(e) }
+        try { sessions = app.api.swimSessions(); devices = app.api.devices(); error = null } catch (e: Exception) { error = app.errorText(e) }
     }
     LazyColumn(Modifier.fillMaxSize().background(Surface).statusBarsPadding(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {

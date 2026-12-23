@@ -236,7 +236,7 @@ fun HomeScreen(app: WearApp, unpair: () -> Unit) {
                     Column(Modifier.fillMaxWidth().background(CardBg, RoundedCornerShape(28.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text("Last video analysis", fontSize = 11.sp, color = Grey)
-                        Text("${a.score?.toInt() ?: "–"}  ${a.stroke?.replaceFirstChar { it.uppercase() } ?: ""}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text("${a.score?.let { Math.round(it) } ?: "–"}  ${a.stroke?.replaceFirstChar { it.uppercase() } ?: ""}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                         a.topCue?.let { Text(it, fontSize = 12.sp) }
                         a.drill?.let { Text("Drill: ${it.name}${it.reps?.let { r -> " · $r" } ?: ""}", fontSize = 11.sp, color = Cyan, fontWeight = FontWeight.Bold) }
                     }
