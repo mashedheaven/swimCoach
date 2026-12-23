@@ -1,0 +1,731 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10415B065ABADCB23BED42F3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BF8E86A753C1B3878DAFB8 /* SettingsView.swift */; };
+		169DC15721969057B749DE88 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C20E8644B7388F1F1B27DC /* Components.swift */; };
+		186D31BA72EDF8D3C1D48994 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D85BC38D80959B84DE088B58 /* Models.swift */; };
+		24A6AD9A9B409F543BBF8878 /* AnalyzeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF7FF0EEA86C94B30E652FE3 /* AnalyzeView.swift */; };
+		29553FAACBC0DF3D48C7E464 /* SwimSenseiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7E1D868363569940CFF06788 /* SwimSenseiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3E409C3188B07388A17CE85A /* SwimSenseiWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FEDCFD2B485497666BF6AF /* SwimSenseiWatchApp.swift */; };
+		3E5018FCA768065A1D46C069 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217B2ED21754F816514254F3 /* LoginView.swift */; };
+		3E8D3949A13966C91032564C /* WatchSwimsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F94F8512DF2086FE48DB23E /* WatchSwimsView.swift */; };
+		4895AD95B0791C095B346458 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB274CE0661AC29AC039CE2E /* APIClient.swift */; };
+		52751E504A248EE5A9ED5CBF /* WatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6C2313CD1B65BE5EE4E12F /* WatchUITests.swift */; };
+		6C85C2839282E2A781C41AFE /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5119CC630C9CC20D74DEB618 /* DashboardView.swift */; };
+		797F8941B5501904E703C337 /* MotionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307837C22D1B09DE4CEC00B1 /* MotionRecorder.swift */; };
+		7E55DC09933245368965D826 /* PhoneUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ADF2A77C6F08E29091CF02B /* PhoneUITests.swift */; };
+		85561B43FE6D42CBF743EC8C /* SwimSenseiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB75453C2A5774888B642C73 /* SwimSenseiApp.swift */; };
+		922A8048248F478CF5046BD6 /* AnalysisDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3D2E58195CA16953D1B1DC8 /* AnalysisDetailView.swift */; };
+		9EFB27FF30BC7B2B3C26C587 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB274CE0661AC29AC039CE2E /* APIClient.swift */; };
+		C2B3983F5AE14B00DB09D482 /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C836961E4793E4A614869F43 /* WorkoutManager.swift */; };
+		F3CE5CB2702805E386CD5112 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D85BC38D80959B84DE088B58 /* Models.swift */; };
+		FD55B48166CCA8E80BA57B84 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB77721CC7172FD3E94F3916 /* WatchViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9014F0FD25ADB8B638578663 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB1C882265A72310CC137E0B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD0075AAFC6CF3279E040E9A;
+			remoteInfo = SwimSensei;
+		};
+		A28EE8DD3CC16216D8041D67 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB1C882265A72310CC137E0B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 28961D2608B35CC1002AEA07;
+			remoteInfo = SwimSenseiWatch;
+		};
+		B7E2668C902038C43329C78D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB1C882265A72310CC137E0B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 28961D2608B35CC1002AEA07;
+			remoteInfo = SwimSenseiWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3F7CA9637B32903E98D45AFB /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				29553FAACBC0DF3D48C7E464 /* SwimSenseiWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		060D443EE654C1231D3E45AB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0F3F5A720C10EC42C69A6518 /* SwimSensei.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SwimSensei.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10BD83B6982EB1E0F0327656 /* WatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11C20E8644B7388F1F1B27DC /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		217B2ED21754F816514254F3 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		307837C22D1B09DE4CEC00B1 /* MotionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRecorder.swift; sourceTree = "<group>"; };
+		5119CC630C9CC20D74DEB618 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		55022ACD6DB6F64D7EBAD2CF /* PhoneUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhoneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5ADF2A77C6F08E29091CF02B /* PhoneUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneUITests.swift; sourceTree = "<group>"; };
+		66DC869EED0B9FF71F701737 /* SwimSenseiWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwimSenseiWatch.entitlements; sourceTree = "<group>"; };
+		7B1D00E854CE26FC96E2F596 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		7E1D868363569940CFF06788 /* SwimSenseiWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwimSenseiWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F94F8512DF2086FE48DB23E /* WatchSwimsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSwimsView.swift; sourceTree = "<group>"; };
+		93F394C7A49C4BDEDE016190 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		A6FEDCFD2B485497666BF6AF /* SwimSenseiWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwimSenseiWatchApp.swift; sourceTree = "<group>"; };
+		AB75453C2A5774888B642C73 /* SwimSenseiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwimSenseiApp.swift; sourceTree = "<group>"; };
+		B3D2E58195CA16953D1B1DC8 /* AnalysisDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisDetailView.swift; sourceTree = "<group>"; };
+		C7BF8E86A753C1B3878DAFB8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C836961E4793E4A614869F43 /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
+		CB274CE0661AC29AC039CE2E /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		D3154AD9729460FDF65B68A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D85BC38D80959B84DE088B58 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		FB77721CC7172FD3E94F3916 /* WatchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
+		FD6C2313CD1B65BE5EE4E12F /* WatchUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchUITests.swift; sourceTree = "<group>"; };
+		FF7FF0EEA86C94B30E652FE3 /* AnalyzeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8616EBD589D4850503E28A11 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C08915B89753364F37ACB2A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		19A00E5CA3DAA9A63346F12A /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				CB274CE0661AC29AC039CE2E /* APIClient.swift */,
+				D85BC38D80959B84DE088B58 /* Models.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		1B1FDEC2A66DDC715D454770 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				72B9FDE08574BEF7477D46B0 /* iOS */,
+				AF1B17285A764CFD37A9D48E /* watchOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		357B1BFAD691860586299561 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0F3F5A720C10EC42C69A6518 /* SwimSensei.app */,
+				7E1D868363569940CFF06788 /* SwimSenseiWatch.app */,
+				55022ACD6DB6F64D7EBAD2CF /* PhoneUITests.xctest */,
+				10BD83B6982EB1E0F0327656 /* WatchUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		563D0ED3ECEFEC65068453F6 /* PhoneUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5ADF2A77C6F08E29091CF02B /* PhoneUITests.swift */,
+			);
+			name = PhoneUITests;
+			path = PhoneUITests;
+			sourceTree = "<group>";
+		};
+		57DA713395BADEFCBC489E8A /* SwimSenseiWatch */ = {
+			isa = PBXGroup;
+			children = (
+				D3154AD9729460FDF65B68A5 /* Info.plist */,
+				307837C22D1B09DE4CEC00B1 /* MotionRecorder.swift */,
+				66DC869EED0B9FF71F701737 /* SwimSenseiWatch.entitlements */,
+				A6FEDCFD2B485497666BF6AF /* SwimSenseiWatchApp.swift */,
+				FB77721CC7172FD3E94F3916 /* WatchViews.swift */,
+				C836961E4793E4A614869F43 /* WorkoutManager.swift */,
+			);
+			path = SwimSenseiWatch;
+			sourceTree = "<group>";
+		};
+		72B9FDE08574BEF7477D46B0 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				93F394C7A49C4BDEDE016190 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		798F18139ED6CC0E0D28734C = {
+			isa = PBXGroup;
+			children = (
+				19A00E5CA3DAA9A63346F12A /* Shared */,
+				FBB3417DE6EBA05CD6519FAD /* SwimSensei */,
+				57DA713395BADEFCBC489E8A /* SwimSenseiWatch */,
+				357B1BFAD691860586299561 /* Products */,
+				1B1FDEC2A66DDC715D454770 /* Frameworks */,
+				563D0ED3ECEFEC65068453F6 /* PhoneUITests */,
+				94B8C8B2A4AED45C7A567EDF /* WatchUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		94B8C8B2A4AED45C7A567EDF /* WatchUITests */ = {
+			isa = PBXGroup;
+			children = (
+				FD6C2313CD1B65BE5EE4E12F /* WatchUITests.swift */,
+			);
+			name = WatchUITests;
+			path = WatchUITests;
+			sourceTree = "<group>";
+		};
+		AF1B17285A764CFD37A9D48E /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				7B1D00E854CE26FC96E2F596 /* Foundation.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		FBB3417DE6EBA05CD6519FAD /* SwimSensei */ = {
+			isa = PBXGroup;
+			children = (
+				B3D2E58195CA16953D1B1DC8 /* AnalysisDetailView.swift */,
+				FF7FF0EEA86C94B30E652FE3 /* AnalyzeView.swift */,
+				11C20E8644B7388F1F1B27DC /* Components.swift */,
+				5119CC630C9CC20D74DEB618 /* DashboardView.swift */,
+				060D443EE654C1231D3E45AB /* Info.plist */,
+				217B2ED21754F816514254F3 /* LoginView.swift */,
+				C7BF8E86A753C1B3878DAFB8 /* SettingsView.swift */,
+				AB75453C2A5774888B642C73 /* SwimSenseiApp.swift */,
+				8F94F8512DF2086FE48DB23E /* WatchSwimsView.swift */,
+			);
+			path = SwimSensei;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0A154DA1AC3A8FD95DA15413 /* WatchUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D6739E7C1C387370632D1CA /* Build configuration list for PBXNativeTarget "WatchUITests" */;
+			buildPhases = (
+				BC3C7FDF50A0A1995CDC8677 /* Sources */,
+				C08915B89753364F37ACB2A3 /* Frameworks */,
+				EEA8B693E9DE003EB57D75B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E250BF5DE78CA1E5A7FC1E8 /* PBXTargetDependency */,
+			);
+			name = WatchUITests;
+			productName = WatchUITests;
+			productReference = 10BD83B6982EB1E0F0327656 /* WatchUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		28961D2608B35CC1002AEA07 /* SwimSenseiWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07502D7AD2F4886A5CF61A4D /* Build configuration list for PBXNativeTarget "SwimSenseiWatch" */;
+			buildPhases = (
+				B5CDB5AD30EEFF3CC4728F8E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SwimSenseiWatch;
+			productName = SwimSenseiWatch;
+			productReference = 7E1D868363569940CFF06788 /* SwimSenseiWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C812C420A392CF3060F19C4F /* PhoneUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 72C5731CE42D6A7EAB7CC4AE /* Build configuration list for PBXNativeTarget "PhoneUITests" */;
+			buildPhases = (
+				A85BF4B8A59AE1348745FB32 /* Sources */,
+				8616EBD589D4850503E28A11 /* Frameworks */,
+				F876F68035ABEED6E2F6354B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58040A7924061B8F7AC88F3F /* PBXTargetDependency */,
+			);
+			name = PhoneUITests;
+			productName = PhoneUITests;
+			productReference = 55022ACD6DB6F64D7EBAD2CF /* PhoneUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FD0075AAFC6CF3279E040E9A /* SwimSensei */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3BFFE5600056BF2FC717C7D /* Build configuration list for PBXNativeTarget "SwimSensei" */;
+			buildPhases = (
+				8A0085097864C75A0DF1AFA7 /* Sources */,
+				3F7CA9637B32903E98D45AFB /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				01F72EABC38466082FD257F6 /* PBXTargetDependency */,
+			);
+			name = SwimSensei;
+			productName = SwimSensei;
+			productReference = 0F3F5A720C10EC42C69A6518 /* SwimSensei.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB1C882265A72310CC137E0B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0A154DA1AC3A8FD95DA15413 = {
+						TestTargetID = 28961D2608B35CC1002AEA07;
+					};
+					28961D2608B35CC1002AEA07 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C812C420A392CF3060F19C4F = {
+						TestTargetID = FD0075AAFC6CF3279E040E9A;
+					};
+					FD0075AAFC6CF3279E040E9A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D9F4850A1A7495379CB1D2C5 /* Build configuration list for PBXProject "SwimSenseiCI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 798F18139ED6CC0E0D28734C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 357B1BFAD691860586299561 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD0075AAFC6CF3279E040E9A /* SwimSensei */,
+				28961D2608B35CC1002AEA07 /* SwimSenseiWatch */,
+				C812C420A392CF3060F19C4F /* PhoneUITests */,
+				0A154DA1AC3A8FD95DA15413 /* WatchUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EEA8B693E9DE003EB57D75B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F876F68035ABEED6E2F6354B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8A0085097864C75A0DF1AFA7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9EFB27FF30BC7B2B3C26C587 /* APIClient.swift in Sources */,
+				922A8048248F478CF5046BD6 /* AnalysisDetailView.swift in Sources */,
+				24A6AD9A9B409F543BBF8878 /* AnalyzeView.swift in Sources */,
+				169DC15721969057B749DE88 /* Components.swift in Sources */,
+				6C85C2839282E2A781C41AFE /* DashboardView.swift in Sources */,
+				3E5018FCA768065A1D46C069 /* LoginView.swift in Sources */,
+				F3CE5CB2702805E386CD5112 /* Models.swift in Sources */,
+				10415B065ABADCB23BED42F3 /* SettingsView.swift in Sources */,
+				85561B43FE6D42CBF743EC8C /* SwimSenseiApp.swift in Sources */,
+				3E8D3949A13966C91032564C /* WatchSwimsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A85BF4B8A59AE1348745FB32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E55DC09933245368965D826 /* PhoneUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5CDB5AD30EEFF3CC4728F8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4895AD95B0791C095B346458 /* APIClient.swift in Sources */,
+				186D31BA72EDF8D3C1D48994 /* Models.swift in Sources */,
+				797F8941B5501904E703C337 /* MotionRecorder.swift in Sources */,
+				3E409C3188B07388A17CE85A /* SwimSenseiWatchApp.swift in Sources */,
+				FD55B48166CCA8E80BA57B84 /* WatchViews.swift in Sources */,
+				C2B3983F5AE14B00DB09D482 /* WorkoutManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC3C7FDF50A0A1995CDC8677 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				52751E504A248EE5A9ED5CBF /* WatchUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		01F72EABC38466082FD257F6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 28961D2608B35CC1002AEA07 /* SwimSenseiWatch */;
+			targetProxy = B7E2668C902038C43329C78D /* PBXContainerItemProxy */;
+		};
+		1E250BF5DE78CA1E5A7FC1E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SwimSenseiWatch;
+			target = 28961D2608B35CC1002AEA07 /* SwimSenseiWatch */;
+			targetProxy = A28EE8DD3CC16216D8041D67 /* PBXContainerItemProxy */;
+		};
+		58040A7924061B8F7AC88F3F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SwimSensei;
+			target = FD0075AAFC6CF3279E040E9A /* SwimSensei */;
+			targetProxy = 9014F0FD25ADB8B638578663 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		076A607D21D4D7FA9FC5E9D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.watchuitests;
+				PRODUCT_NAME = WatchUITests;
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = SwimSenseiWatch;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		16675B0B75A6A6D27BB579B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.watchuitests;
+				PRODUCT_NAME = WatchUITests;
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = SwimSenseiWatch;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		3E58F3C535A30988DCE504D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SwimSensei/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5B04BB0C6DA874879D0A5F28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.phoneuitests;
+				PRODUCT_NAME = PhoneUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SwimSensei;
+			};
+			name = Debug;
+		};
+		61B5CE19EDA160315C831CBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SwimSenseiWatch/SwimSenseiWatch.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SwimSenseiWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.app.watchkitapp;
+				PRODUCT_NAME = SwimSenseiWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		6B400BF59179662860078610 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		8C84B2ACBBAEDED4BDACE34A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SwimSenseiWatch/SwimSenseiWatch.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SwimSenseiWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.app.watchkitapp;
+				PRODUCT_NAME = SwimSenseiWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		9FDB825B4BC9B94040031620 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.phoneuitests;
+				PRODUCT_NAME = PhoneUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SwimSensei;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D0758E0EA18C0134E840D97D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		D29A5D3C233A66F50AE0B924 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SwimSensei/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swimsensei.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07502D7AD2F4886A5CF61A4D /* Build configuration list for PBXNativeTarget "SwimSenseiWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61B5CE19EDA160315C831CBA /* Debug */,
+				8C84B2ACBBAEDED4BDACE34A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		72C5731CE42D6A7EAB7CC4AE /* Build configuration list for PBXNativeTarget "PhoneUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9FDB825B4BC9B94040031620 /* Release */,
+				5B04BB0C6DA874879D0A5F28 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8D6739E7C1C387370632D1CA /* Build configuration list for PBXNativeTarget "WatchUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				076A607D21D4D7FA9FC5E9D6 /* Release */,
+				16675B0B75A6A6D27BB579B0 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C3BFFE5600056BF2FC717C7D /* Build configuration list for PBXNativeTarget "SwimSensei" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E58F3C535A30988DCE504D1 /* Debug */,
+				D29A5D3C233A66F50AE0B924 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D9F4850A1A7495379CB1D2C5 /* Build configuration list for PBXProject "SwimSenseiCI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B400BF59179662860078610 /* Debug */,
+				D0758E0EA18C0134E840D97D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AB1C882265A72310CC137E0B /* Project object */;
+}

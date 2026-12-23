@@ -1,4 +1,4 @@
-# Temporary: builds the phone and watch apps while PR 1 is being tested. Not for main.
+# Temporary: drives the phone and watch apps in simulators while PR 1 is being tested. Not for main.
 name: app-check (temporary)
 on:
   push:
@@ -11,45 +11,31 @@ concurrency:
   cancel-in-progress: true
 jobs:
   apple:
-    strategy: { fail-fast: false, matrix: { variant: [pr, fixed] } }
+    strategy: { fail-fast: false, matrix: { variant: [fixed, pr], suite: [watch, light, dark] } }
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
       - if: matrix.variant == 'pr'
         run: git checkout d279dc9d39168a0c0530d2aef7fac08a90ddfdce -- mobile
-      - name: What is installed
-        run: |
-          mkdir -p out; { sw_vers; xcodebuild -version; ls /Applications | grep -i xcode; xcrun simctl list runtimes; xcrun simctl list devices available; xcrun simctl list pairs; } > out/machine.txt 2>&1 || true
-      - name: Build with the committed project
-        run: |
-          set -o pipefail
-          xcodebuild -project mobile/ios/SwimSensei.xcodeproj -scheme SwimSensei -destination 'generic/platform=iOS Simulator' -derivedDataPath build build 2>&1 | tee out/build-full.log | grep -E "error:|warning:|BUILD|error " > out/build.txt; echo "exit ${PIPESTATUS[0]}" >> out/build.txt
-          ls -d build/Build/Products/*/*.app >> out/build.txt; tail -40 out/build-full.log > out/build-tail.txt; rm out/build-full.log
+      - run: bash .ci-check/apple.sh ${{ matrix.suite }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'apple-${{ matrix.variant }}', path: out }
+        with: { name: 'apple-${{ matrix.variant }}-${{ matrix.suite }}', path: out }
   android:
-    strategy: { fail-fast: false, matrix: { variant: [pr, fixed] } }
+    strategy: { fail-fast: false, matrix: { variant: [fixed, pr], suite: ['wear', 'phone light narrow', 'phone dark actions', 'phone empty idle'] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
       - if: matrix.variant == 'pr'
         run: git checkout d279dc9d39168a0c0530d2aef7fac08a90ddfdce -- mobile
-      - name: Build and lint both apps
-        working-directory: mobile/android
-        run: |
-          export JAVA_HOME=$JAVA_HOME_17_X64; O=$GITHUB_WORKSPACE/out; mkdir -p $O
-          ./gradlew --no-daemon --continue :app:assembleDebug :wear:assembleDebug :app:lintDebug :wear:lintDebug > $O/build-full.log 2>&1; echo "exit $?" > $O/build.txt
-          grep -E "^(e|w): |BUILD|FAILED|What went wrong|error:" $O/build-full.log >> $O/build.txt || true; tail -60 $O/build-full.log > $O/build-tail.txt; rm $O/build-full.log
-          find . -name "*.apk" -exec ls -la {} + >> $O/build.txt; for m in app wear; do cp $m/build/reports/lint-results-debug.txt $O/lint-$m.txt; done || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -E "system-images;android-3[3-9].*x86_64" | sort -u > $O/images.txt || true; ls -la /dev/kvm >> $O/images.txt 2>&1 || true
+      - run: bash .ci-check/android.sh ${{ matrix.suite }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: 'android-${{ matrix.variant }}', path: out }
+        with: { name: 'android-${{ matrix.variant }}-${{ matrix.suite }}', path: out }
   publish:
     needs: [apple, android]
     if: always()
