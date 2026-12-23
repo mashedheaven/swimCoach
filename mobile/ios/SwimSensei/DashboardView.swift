@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @EnvironmentObject var session: Session
+    @Environment(\.tabIsSelected) private var tabIsSelected
     @State private var rows: [HistoryRow] = []
     @State private var summary: WatchSummary?
     @State private var error: String?
@@ -31,7 +32,7 @@ struct DashboardView: View {
                     HStack(spacing: 10) {
                         StatTile(title: "Sessions", value: "\(rows.count)")
                         StatTile(title: "Average", value: scored.isEmpty ? "–" : pct(scored.reduce(0, +) / Double(scored.count)))
-                        StatTile(title: "Watch swims", value: "\(summary?.week.sessions ?? 0)", hint: "this week")
+                        StatTile(title: "Watch swims", value: summary.map { "\($0.week.sessions)" } ?? "–", hint: "this week")
                     }
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
@@ -75,7 +76,7 @@ struct DashboardView: View {
         .navigationDestination(for: Int.self) { AnalysisDetailView(videoId: $0) }
         .overlay { if loading && rows.isEmpty { ProgressView() } }
         .refreshable { await load() }
-        .task { await load() }
+        .task(id: tabIsSelected) { if tabIsSelected { await load() } }
     }
 
     private func load() async {
@@ -87,7 +88,7 @@ struct DashboardView: View {
             summary = try? await s
             error = nil
         } catch {
-            self.error = session.handle(error)
+            if !Task.isCancelled { self.error = session.handle(error) }   // cancelled = you switched tabs
         }
     }
 }

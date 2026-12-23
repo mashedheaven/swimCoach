@@ -53,13 +53,18 @@ struct RootView: View {
     @EnvironmentObject var session: Session
 
     var body: some View {
-        if session.restoring {
-            ProgressView("Loading…").frame(maxWidth: .infinity, maxHeight: .infinity).background(PoolTiles().ignoresSafeArea())
-        } else if session.user == nil {
-            LoginView()
-        } else {
-            DeckTabs()
+        Group {
+            if session.restoring {
+                ProgressView("Loading…").frame(maxWidth: .infinity, maxHeight: .infinity).background(PoolTiles().ignoresSafeArea())
+            } else if session.user == nil {
+                LoginView()
+            } else {
+                DeckTabs()
+            }
         }
+        // The deck is drawn light and the login screen deep blue whatever the phone is set to. Without this,
+        // dark mode puts white titles on the light tiles.
+        .preferredColorScheme(session.restoring || session.user != nil ? .light : .dark)
     }
 }
 
@@ -69,24 +74,36 @@ struct DeckTabs: View {
     enum Tab: String, CaseIterable { case home = "Home", analyze = "Analyze", watch = "Watch", settings = "Settings" }
     @State private var tab: Tab = .home
 
+    /// Space the bar covers. Every scrolling page leaves this much room at its end (see poolDeck).
+    static let barHeight: CGFloat = 76
+
     var body: some View {
-        ZStack(alignment: .bottom) {
-            ZStack {
-                page(.home) { DashboardView() }
-                page(.analyze) { AnalyzeView() }
-                page(.watch) { WatchSwimsView() }
-                page(.settings) { SettingsView() }
-            }
-            FloatingTabBar(selection: $tab)
+        ZStack {
+            page(.home) { DashboardView() }
+            page(.analyze) { AnalyzeView() }
+            page(.watch) { WatchSwimsView() }
+            page(.settings) { SettingsView() }
+            // Only the bar stays behind the keyboard; the pages still move the field being typed in into view.
+            VStack { Spacer(); FloatingTabBar(selection: $tab) }.ignoresSafeArea(.keyboard)
         }
-        .ignoresSafeArea(.keyboard)
     }
 
     private func page<Content: View>(_ t: Tab, @ViewBuilder _ content: () -> Content) -> some View {
-        NavigationStack { content().safeAreaPadding(.bottom, 76) }
+        NavigationStack { content() }
+            .environment(\.tabIsSelected, tab == t)
             .opacity(tab == t ? 1 : 0)
             .allowsHitTesting(tab == t)
             .accessibilityHidden(tab != t)
+    }
+}
+
+private struct TabIsSelectedKey: EnvironmentKey { static let defaultValue = true }
+
+extension EnvironmentValues {
+    /// False on the tabs behind the one on screen. They stay alive, so `.task` alone wouldn't run again on return.
+    var tabIsSelected: Bool {
+        get { self[TabIsSelectedKey.self] }
+        set { self[TabIsSelectedKey.self] = newValue }
     }
 }
 

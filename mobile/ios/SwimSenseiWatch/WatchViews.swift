@@ -1,4 +1,5 @@
 import SwiftUI
+import WatchKit
 
 /// Watch palette: true black for OLED, cyan for SwimSensei, lane yellow for the clock, red for heart rate.
 /// Stroke colours match the phone app's Theme.stroke, so a stroke looks the same on the wrist and the phone.
@@ -64,7 +65,7 @@ private struct MiniRing: View {
         }
         .frame(width: 52, height: 52)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(value.map { "Score \(Int($0)) out of 100" } ?? "No score")
+        .accessibilityLabel(value.map { "Score \(Int($0.rounded())) out of 100" } ?? "No score")
     }
 }
 
@@ -111,7 +112,7 @@ struct HomeView: View {
                         HStack {
                             Text("This week").font(.footnote.weight(.bold))
                             Spacer()
-                            Text("\(model.summary?.week.sessions ?? 0) swims").font(.footnote.monospacedDigit()).foregroundStyle(Deck.grey)
+                            Text(model.summary.map { Fmt.count($0.week.sessions, "swim") } ?? "–").font(.footnote.monospacedDigit()).foregroundStyle(Deck.grey)
                             Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Deck.grey)
                         }
                     }
@@ -135,13 +136,14 @@ struct HomeView: View {
 /// The week's totals, uploads still waiting, and unlinking.
 struct WeekView: View {
     @EnvironmentObject var model: WatchModel
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
                 if let w = model.summary?.week {
                     HStack(spacing: 6) {
-                        tile("\(w.sessions)", "swims")
+                        tile("\(w.sessions)", w.sessions == 1 ? "swim" : "swims")
                         tile(String(format: "%.2f", w.distanceM / 1000), "km")
                         tile(Fmt.duration(w.durationS), "time")
                     }
@@ -160,6 +162,8 @@ struct WeekView: View {
         }
         .navigationTitle("This week")
         .refreshable { await model.refresh() }
+        // Unlinked, here or from the phone: go back, where the pairing code now is.
+        .onChange(of: model.paired) { _, paired in if !paired { dismiss() } }
     }
 
     private func tile(_ v: String, _ unit: String) -> some View {
@@ -230,7 +234,7 @@ struct LiveWorkoutView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     // Water lock is switched on when the swim starts (WorkoutManager.start); turn the crown to unlock.
-                    if workout.phase == .running { Label("Water lock", systemImage: "drop.fill").labelStyle(.titleAndIcon) }
+                    if WKInterfaceDevice.current().isWaterLockEnabled { Label("Water lock", systemImage: "drop.fill").labelStyle(.titleAndIcon) }
                     Spacer()
                     if let style = workout.laps.last?.style { Text(style.capitalized) }
                 }

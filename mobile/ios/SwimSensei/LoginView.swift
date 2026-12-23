@@ -44,7 +44,8 @@ struct LoginView: View {
                         field("Password") { SecureField("", text: $password).textContentType(signingUp ? .newPassword : .password) }
                     }
                     .padding(18)
-                    .glass(cornerRadius: 24)
+                    // Nearly solid: frosted glass turns grey over the deep end, too dark for the labels.
+                    .background(.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
 
                     if let error { ErrorBanner(message: error) }
 
@@ -64,6 +65,7 @@ struct LoginView: View {
                             TextField("http://192.168.1.20:5001", text: $server)
                                 .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                                 .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 12)).foregroundStyle(Theme.ink)
+                                .environment(\.colorScheme, .light)   // dark mode's placeholder is white, unreadable here
                                 .onSubmit { AppSettings.serverURL = server }
                             Text("Your Mac's address on Wi-Fi, port 5001. The simulator can use http://localhost:5001.")
                                 .font(.caption).foregroundStyle(Color(hex: 0xBFDCE8))

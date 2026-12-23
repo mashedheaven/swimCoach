@@ -3,6 +3,7 @@ import SwiftUI
 /// Swims recorded on a paired watch, plus pairing.
 struct WatchSwimsView: View {
     @EnvironmentObject var session: Session
+    @Environment(\.tabIsSelected) private var tabIsSelected
     @State private var sessions: [SwimSession] = []
     @State private var devices: [LinkedDevice] = []
     @State private var code = ""
@@ -85,7 +86,7 @@ struct WatchSwimsView: View {
         .poolDeck()
         .navigationTitle("Watch")
         .refreshable { await load() }
-        .task { await load() }
+        .task(id: tabIsSelected) { if tabIsSelected { await load() } }
     }
 
     private func metric(_ t: String, _ v: String) -> some View {
@@ -102,7 +103,10 @@ struct WatchSwimsView: View {
             async let d = APIClient.shared.devices()
             sessions = try await s
             devices = try await d
-        } catch { self.error = session.handle(error) }
+            error = nil
+        } catch {
+            if !Task.isCancelled { self.error = session.handle(error) }   // cancelled = you switched tabs
+        }
     }
 
     private func link() async {
