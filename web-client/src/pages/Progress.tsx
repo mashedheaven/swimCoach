@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { api } from "../api";
+import { api, strokeOf } from "../api";
 import type { HistoryRow } from "../api";
 import { Card, EmptyState, ErrorBox, PageHeader, SERIES, SkillBadge, Spinner, Stat, StrokeChip, fmtDate, scoreColour } from "../components/ui";
 
@@ -15,13 +15,13 @@ export default function Progress() {
 
   const filtered = useMemo(() => {
     const cutoff = range === "all" ? 0 : Date.now() - Number(range) * 86400000;
-    return (videos || []).filter((v) => v.score != null && (stroke === "all" || v.stroke === stroke) && new Date(v.upload_time).getTime() >= cutoff);
+    return (videos || []).filter((v) => v.score != null && (stroke === "all" || strokeOf(v) === stroke) && new Date(v.upload_time).getTime() >= cutoff);
   }, [videos, stroke, range]);
 
   if (error) return <ErrorBox message={error} />;
   if (!videos) return <Card><Spinner label="Loading progress…" /></Card>;
 
-  const strokes = Array.from(new Set(videos.map((v) => v.stroke)));
+  const strokes = Array.from(new Set(videos.map(strokeOf)));
   const avg = (k: (v: HistoryRow) => number | null) => {
     const xs = filtered.map(k).filter((x): x is number => x != null);
     return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
@@ -58,7 +58,7 @@ export default function Progress() {
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <Stat label="Average score" value={fmt(avg((v) => v.score))} sub={`${filtered.length} session${filtered.length > 1 ? "s" : ""}`} />
-            <Stat label="Best score" value={fmt(best?.score ?? null)} sub={best ? `${best.stroke} · ${fmtDate(best.upload_time)}` : ""} />
+            <Stat label="Best score" value={fmt(best?.score ?? null)} sub={best ? `${strokeOf(best)} · ${fmtDate(best.upload_time)}` : ""} />
             <Stat label="Avg technique" value={fmt(avg((v) => v.metrics.technique))} sub="match with experts" />
             <Stat label="Change since first" value={first && last && filtered.length > 1 ? `${(last.score || 0) >= (first.score || 0) ? "+" : ""}${Math.round((last.score || 0) - (first.score || 0))}` : "–"} sub="overall score points" />
           </div>
@@ -109,7 +109,7 @@ export default function Progress() {
                     <tr key={v.video_id} className="border-t border-[#E1EDF1] hover:bg-pool-50">
                       <td className="py-3 whitespace-nowrap">{fmtDate(v.upload_time, true)}</td>
                       <td className="max-w-[180px] truncate">{v.filename}</td>
-                      <td><StrokeChip stroke={v.confirmed_stroke || v.stroke} small /></td>
+                      <td><StrokeChip stroke={strokeOf(v)} small /></td>
                       <td className="text-right font-semibold num">
                         <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full" style={{ background: scoreColour(v.score || 0) }} />{fmt(v.score)}</span>
                       </td>

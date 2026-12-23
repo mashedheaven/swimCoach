@@ -41,7 +41,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`min-h-screen flex flex-col ${deep ? "tiles-deep" : "tiles"}`}>
       <div className="flex flex-col flex-grow">
-        <header className="glass-panel-dark !border-x-0 !border-t-0 text-white sticky top-0 z-50">
+        <header className="glass-panel-dark !bg-pool-900/80 !border-x-0 !border-t-0 text-white sticky top-0 z-50">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 py-3">
             <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-3 group">
               <Logo />

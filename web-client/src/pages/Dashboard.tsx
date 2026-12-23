@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, fmt } from "../api";
+import { api, fmt, strokeOf } from "../api";
 import type { HistoryRow, WatchSummary } from "../api";
 import { useAuth } from "../auth";
 import { Card, EmptyState, ErrorBox, Icon, PageHeader, Skeleton, Spinner, Stat, StrokeChip, btn, fmtDate, scoreColour } from "../components/ui";
@@ -13,13 +13,14 @@ const ACTIONS: { to: string; title: string; body: string; cls: string; icon: Ico
 ];
 
 /** What to work on next (latest analysis's top cue and first drill) and this week's watch swims. */
-function FocusPanel({ summary }: { summary: WatchSummary | null }) {
+function FocusPanel({ summary, failed }: { summary: WatchSummary | null; failed: boolean }) {
   const latest = summary?.latest_analysis;
   const week = summary?.week;
   return (
     <section className="glass-panel rounded-[20px] p-6 flex flex-col gap-4">
       <div className="lbl">Focus for your next swim</div>
-      {!summary && <><Skeleton className="h-10 rounded-xl" /><Skeleton className="h-10 rounded-xl" /></>}
+      {failed && <p className="text-[15px] text-muted">We couldn't load this right now. Reload the page to try again.</p>}
+      {!summary && !failed && <><Skeleton className="h-10 rounded-xl" /><Skeleton className="h-10 rounded-xl" /></>}
       {summary && !latest?.top_cue && !latest?.drill && (
         <p className="text-[15px] text-muted">Analyse a swim and its biggest fix shows up here.</p>
       )}
@@ -42,7 +43,7 @@ function FocusPanel({ summary }: { summary: WatchSummary | null }) {
         <div className="border-t border-pool-200 pt-4">
           <div className="lbl mb-2.5">Watch swims this week</div>
           <div className="flex gap-[18px]">
-            <div><div className="num text-2xl font-semibold">{week.sessions}</div><div className="text-[13px] text-muted">swims</div></div>
+            <div><div className="num text-2xl font-semibold">{week.sessions}</div><div className="text-[13px] text-muted">{week.sessions === 1 ? "swim" : "swims"}</div></div>
             <div><div className="num text-2xl font-semibold">{fmt.distance(week.distance_m)}</div><div className="text-[13px] text-muted">distance</div></div>
             <div><div className="num text-2xl font-semibold">{fmt.hours(week.duration_s)}</div><div className="text-[13px] text-muted">hours</div></div>
           </div>
@@ -58,11 +59,12 @@ export default function Dashboard() {
   const [videos, setVideos] = useState<HistoryRow[] | null>(null);
   const [error, setError] = useState("");
   const [summary, setSummary] = useState<WatchSummary | null>(null);
+  const [summaryFailed, setSummaryFailed] = useState(false);
 
   useEffect(() => {
     api.videos().then(setVideos).catch((e) => setError(e.message));
     // The side panel is a bonus: if it fails the dashboard still works.
-    api.watchSummary().then(setSummary).catch(() => setSummary({ user: { name: "" }, latest_analysis: null, week: { sessions: 0, distance_m: 0, duration_s: 0 }, last_swim: null }));
+    api.watchSummary().then(setSummary).catch(() => setSummaryFailed(true));
   }, []);
 
   const scored = (videos || []).filter((v) => v.score != null);
@@ -96,7 +98,7 @@ export default function Dashboard() {
             <Stat label="Average score" value={avg == null ? "–" : Math.round(avg)} sub="out of 100" />
             <Stat label="Best score" value={best == null ? "–" : Math.round(best)} />
             <Stat label="Latest" value={last ? Math.round(last.score || 0) : "–"}
-              sub={last && prev ? `${(last.score || 0) >= (prev.score || 0) ? "▲" : "▼"} ${Math.abs(Math.round((last.score || 0) - (prev.score || 0)))} vs previous` : last ? last.stroke : undefined} />
+              sub={last && prev ? `${(last.score || 0) >= (prev.score || 0) ? "▲" : "▼"} ${Math.abs(Math.round((last.score || 0) - (prev.score || 0)))} vs previous` : last ? strokeOf(last) : undefined} />
           </div>
 
           <div className="grid lg:grid-cols-3 gap-4 items-start">
@@ -122,7 +124,7 @@ export default function Dashboard() {
                     <div className="px-4 py-3.5 flex flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-ink truncate min-w-0">{v.filename}</span>
-                        <StrokeChip stroke={v.confirmed_stroke || v.stroke} />
+                        <StrokeChip stroke={strokeOf(v)} />
                       </div>
                       <div className="text-[13px] text-muted">{[fmtDate(v.upload_time, true), v.skill_level].filter(Boolean).join(" · ")}</div>
                     </div>
@@ -131,7 +133,7 @@ export default function Dashboard() {
               </div>
             )}
           </Card>
-          <FocusPanel summary={summary} />
+          <FocusPanel summary={summary} failed={summaryFailed} />
           </div>
         </>
       )}

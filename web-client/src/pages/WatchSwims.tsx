@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { api, fmt } from "../api";
+import { api, ApiError, fmt } from "../api";
 import type { LinkedDevice, SwimSession, WatchSummary } from "../api";
 import { Card, ErrorBox, Icon, PageHeader, Skeleton, Spinner, StrokeChip, StrokeLegend, StrokeTimeline, btn, fmtDate } from "../components/ui";
 
@@ -15,7 +15,7 @@ function SwimCard({ s, onDelete }: { s: SwimSession; onDelete: (s: SwimSession) 
   const metrics: [string, string][] = [
     ["Distance", fmt.distance(s.distance_m)],
     ["Time", fmt.duration(s.duration_s)],
-    ["Pace", fmt.pace(s.pace_per_100m_s)],
+    ["Pace /100 m", fmt.pace(s.pace_per_100m_s)],
     ["Laps", s.laps == null ? "–" : String(s.laps)],
     ["Strokes/lap", s.strokes_per_lap == null ? "–" : String(Math.round(s.strokes_per_lap))],
     ["Avg HR", s.avg_hr == null ? "–" : `${Math.round(s.avg_hr)} bpm`],
@@ -24,9 +24,9 @@ function SwimCard({ s, onDelete }: { s: SwimSession; onDelete: (s: SwimSession) 
     <article className="bg-white border border-rule rounded-[20px] p-[22px] flex flex-col gap-4">
       <div className="flex justify-between items-center gap-2.5 flex-wrap">
         <b className="text-[17px]">{fmtDate(s.started_at, true)}</b>
-        <div className="flex gap-2 items-center">
+        <div className="flex gap-2 items-center ml-auto">
           {style && <StrokeChip stroke={style} />}
-          <button type="button" onClick={() => onDelete(s)} className={`${btn.danger} min-h-10 px-3`} aria-label="Delete swim">
+          <button type="button" onClick={() => onDelete(s)} className={`${btn.danger} !min-h-10 !px-3`} aria-label="Delete swim">
             <Icon name="trash" size={16} />
           </button>
         </div>
@@ -81,14 +81,21 @@ export default function WatchSwims() {
     finally { setLinking(false); }
   };
 
-  const unlink = async (d: LinkedDevice) => {
-    if (!confirm(`Unlink ${d.name || "this watch"}? It stops syncing swims until you link it again.`)) return;
-    try { await api.unlinkDevice(d.id); load(); } catch (err) { setError((err as Error).message); }
+  // "Not found" means it's already gone (removed on the phone or in another tab), so showing the current list is enough.
+  const removeThenReload = async (request: Promise<unknown>) => {
+    const failure = await request.then(() => "", (e: ApiError) => (e.status === 404 ? "" : e.message));
+    await load();
+    if (failure) setError(failure);
   };
 
-  const remove = async (s: SwimSession) => {
+  const unlink = (d: LinkedDevice) => {
+    if (!confirm(`Unlink ${d.name || "this watch"}? It stops syncing swims until you link it again.`)) return;
+    removeThenReload(api.unlinkDevice(d.id));
+  };
+
+  const remove = (s: SwimSession) => {
     if (!confirm("Delete this swim and its wrist-motion recording? This can't be undone.")) return;
-    try { await api.deleteSwim(s.id); load(); } catch (err) { setError((err as Error).message); }
+    removeThenReload(api.deleteSwim(s.id));
   };
 
   return (
@@ -96,7 +103,7 @@ export default function WatchSwims() {
       <PageHeader title="Watch swims" subtitle="Pool swims from your Apple Watch or Wear OS watch" />
       {error && <ErrorBox message={error} />}
 
-      <div className="grid lg:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2 flex flex-col gap-4">
           {!swims && !error && (
             <div className="bg-white border border-rule rounded-[20px] p-[22px] flex flex-col gap-4" aria-busy>
@@ -145,7 +152,7 @@ export default function WatchSwims() {
                         <b className="block truncate">{d.name || "Watch"}</b>
                         <div className="text-[13px] text-muted">{wear ? "Wear OS · " : ""}Last seen {fmtDate(d.last_seen || d.linked_at, true) || "never"}</div>
                       </div>
-                      <button type="button" onClick={() => unlink(d)} className={`${btn.ghost} min-h-10 text-sm px-3.5`}>Unlink</button>
+                      <button type="button" onClick={() => unlink(d)} className={`${btn.ghost} !min-h-10 !text-sm !px-3.5`}>Unlink</button>
                     </li>
                   );
                 })}
@@ -156,7 +163,7 @@ export default function WatchSwims() {
           <Card title="This week">
             {week ? (
               <div className="grid grid-cols-3 gap-2.5">
-                <div><div className="num text-2xl font-semibold">{week.sessions}</div><div className="text-[13px] text-muted">swims</div></div>
+                <div><div className="num text-2xl font-semibold">{week.sessions}</div><div className="text-[13px] text-muted">{week.sessions === 1 ? "swim" : "swims"}</div></div>
                 <div><div className="num text-2xl font-semibold">{(week.distance_m / 1000).toFixed(2)}</div><div className="text-[13px] text-muted">km</div></div>
                 <div><div className="num text-2xl font-semibold">{fmt.hours(week.duration_s)}</div><div className="text-[13px] text-muted">hours</div></div>
               </div>

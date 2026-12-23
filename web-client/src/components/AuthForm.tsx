@@ -80,7 +80,7 @@ export default function AuthForm() {
         <LaneRope floats={28} height={7} className="mt-8 max-w-[420px]" />
       </div>
 
-      <div className="glass-panel w-full max-w-[460px] mx-auto p-7 sm:p-9 rounded-[28px]">
+      <div className="glass-panel !bg-white/92 w-full max-w-[460px] mx-auto p-7 sm:p-9 rounded-[28px]">
         <h2 className="text-[32px] font-extrabold text-ink mb-1.5">{titles[mode]}</h2>
         <p className="text-muted mb-6 text-[15px]">
           {mode === "login" ? "Log in to analyse your swims." : mode === "signup" ? "Start tracking your technique in minutes." : "We'll help you get back in the water."}

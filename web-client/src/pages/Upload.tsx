@@ -30,6 +30,10 @@ export default function Upload() {
   const [job, setJob] = useState<{ stage: string; progress: number } | null>(null);
   const [error, setError] = useState<{ message: string; tips?: string[] } | null>(null);
 
+  // The analysis finishes on the server without this page, so once you leave, its result mustn't pull you back here.
+  const left = useRef(false);
+  useEffect(() => { left.current = false; return () => { left.current = true; }; }, []);
+
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
@@ -59,10 +63,13 @@ export default function Upload() {
     setJob({ stage: "Uploading", progress: 0 });
     try {
       const { job_id } = await api.startAnalysis(file, stroke);
+      setJob({ stage: "Queued", progress: 0 });
       // poll the job
       for (;;) {
         await new Promise((r) => setTimeout(r, 1000));
+        if (left.current) return;
         const j = await api.job(job_id);
+        if (left.current) return;
         if (j.status === "done" && j.result) {
           navigate(`/analysis/${j.result.video_id}`, { state: { fresh: true } });
           return;
@@ -139,14 +146,16 @@ export default function Upload() {
               {error && <div className="mt-4"><ErrorBox message={error.message} tips={error.tips} /></div>}
 
               <button onClick={start} disabled={!file || !consent}
-                className={`${btn.primary} mt-[22px] w-full min-h-14 text-lg`}>
+                className={`${btn.primary} mt-[22px] w-full min-h-14 !text-lg`}>
                 Start analysis
               </button>
             </>
           ) : (
             <div className="py-2 sm:py-3" aria-live="polite">
               <h2 className="text-[30px] font-extrabold text-ink">Analysing your swim…</h2>
-              <p className="text-muted mt-1.5">This usually takes 10–60 seconds. You can leave this page; the report is saved to your history.</p>
+              <p className="text-muted mt-1.5">This usually takes 10–60 seconds. {job.stage === "Uploading"
+                ? "Keep this page open until the video is uploaded."
+                : "You can leave this page; the report is saved to your history."}</p>
               <div className="flex justify-between mt-[18px] text-sm"><b>{stageIdx >= 0 ? STAGES[stageIdx] : job.stage}</b><span className="num">{Math.round(overall)}%</span></div>
               <div className="h-3 bg-[#E3EEF2] rounded-full mt-2 overflow-hidden">
                 <div className="h-full bg-pool-600 rounded-full transition-all duration-700 motion-reduce:transition-none" style={{ width: `${Math.max(overall, 3)}%` }} />
