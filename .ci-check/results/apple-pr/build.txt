@@ -1,0 +1,6 @@
+2026-12-23 14:59:38.220 appintentsmetadataprocessor[2518:10631] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-23 14:59:43.413 appintentsmetadataprocessor[2622:10923] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+** BUILD SUCCEEDED **
+exit 0
+build/Build/Products/Debug-iphonesimulator/SwimSensei.app
+build/Build/Products/Debug-watchsimulator/SwimSenseiWatch.app
