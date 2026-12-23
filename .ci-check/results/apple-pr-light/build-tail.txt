@@ -1,0 +1,30 @@
+
+Copy /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app
+/Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+Touch /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    /usr/bin/touch -c /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

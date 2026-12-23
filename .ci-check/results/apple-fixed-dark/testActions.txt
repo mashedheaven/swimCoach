@@ -1,0 +1,28 @@
+Test Case '-[PhoneUITests.PhoneUITests testActions]' started.
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:142: error: -[PhoneUITests.PhoneUITests testActions] : Failed to not hittable: Button, {{16.0, 208.0}, {370.0, 52.0}}, label: 'Choose a video'
+Test Case '-[PhoneUITests.PhoneUITests testActions]' failed (170.512 seconds).
+    t =   168.88s             Computed hit point {-1, -1} after scrolling to visible
+    t =   168.88s             Failed: Not hittable: Button, {{16.0, 208.0}, {370.0, 52.0}}, label: 'Choose a video'
+    t =   168.89s Requesting snapshot of accessibility hierarchy for app with pid 18316
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:142: error: -[PhoneUITests.PhoneUITests testActions] : Failed to not hittable: Button, {{16.0, 208.0}, {370.0, 52.0}}, label: 'Choose a video'
+    t =   169.97s Tear Down
+Test Case '-[PhoneUITests.PhoneUITests testActions]' failed (170.512 seconds).
+Test Suite 'PhoneUITests' failed at 2026-12-23 15:29:12.543.
+	 Executed 1 test, with 1 failure (0 unexpected) in 170.512 (170.519) seconds
+Test Suite 'PhoneUITests.xctest' failed at 2026-12-23 15:29:12.544.
+	 Executed 1 test, with 1 failure (0 unexpected) in 170.512 (170.521) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 15:29:12.547.
+	 Executed 1 test, with 1 failure (0 unexpected) in 170.512 (170.524) seconds
+2026-12-23 15:30:04.969 xcodebuild[16460:53025] [MT] IDETestOperationsObserverDebug: 245.054 elapsed -- Testing started completed.
+2026-12-23 15:30:04.970 xcodebuild[16460:53025] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:30:04.970 xcodebuild[16460:53025] [MT] IDETestOperationsObserverDebug: 245.054 sec, +245.054 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/swimCoach/swimCoach/testActions.xcresult
+
+Failing tests:
+	PhoneUITests.testActions()
+
+** TEST EXECUTE FAILED **
+
+Testing started

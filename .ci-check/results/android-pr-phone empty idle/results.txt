@@ -1,0 +1,12 @@
+[empty] FAIL  the test itself stopped: Traceback (most recent call last):
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/android_drive.py", line 185, in run
+    try: f(*a, **k)
+         ~^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/android_drive.py", line 134, in empty
+    phone_start(empty=True); phone_login(); wait("Hi Alex"); time.sleep(2); shot("home")
+                             ~~~~~~~~~~~^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/android_drive.py", line 68, in phone_login
+    e, p = fields()[:2]
+    ^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+

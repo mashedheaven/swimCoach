@@ -1,0 +1,27 @@
+Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' started.
+Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' passed (36.479 seconds).
+    t =    30.47s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    30.47s     Find the "Unlink this watch" Button
+    t =    30.51s     Check for interrupting elements affecting "Unlink this watch" Button
+    t =    30.59s     Synthesize event
+    t =    30.89s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    36.00s Checking existence of `Any (First Match)`
+    t =    36.10s Checking existence of `Any (First Match)`
+    t =    36.21s Tear Down
+Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' passed (36.479 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-23 15:09:38.883.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.479 (36.480) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-23 15:09:38.883.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.479 (36.481) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 15:09:38.884.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.479 (36.483) seconds
+2026-12-23 15:09:39.660 xcodebuild[4237:17254] [MT] IDETestOperationsObserverDebug: 64.225 elapsed -- Testing started completed.
+2026-12-23 15:09:39.661 xcodebuild[4237:17254] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:09:39.661 xcodebuild[4237:17254] [MT] IDETestOperationsObserverDebug: 64.225 sec, +64.225 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/swimCoach/swimCoach/testA_PairLookUnlink.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

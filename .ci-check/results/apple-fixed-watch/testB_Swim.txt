@@ -1,0 +1,28 @@
+Test Case '-[WatchUITests.WatchUITests testB_Swim]' started.
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:58: error: -[WatchUITests.WatchUITests testB_Swim] : Failed to application com.swimsensei.app.watchkitapp is not running
+Test Case '-[WatchUITests.WatchUITests testB_Swim]' failed (288.890 seconds).
+    t =   267.74s         Wait for com.swimsensei.app.watchkitapp to idle
+    t =   267.74s         Find the Target Application 'com.swimsensei.app.watchkitapp'
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:58: error: -[WatchUITests.WatchUITests testB_Swim] : Failed to application com.swimsensei.app.watchkitapp is not running
+    t =   268.48s Tear Down
+    t =   268.85s Checking for crash reports corresponding to unexpected termination of com.swimsensei.app.watchkitapp
+Test Case '-[WatchUITests.WatchUITests testB_Swim]' failed (288.890 seconds).
+Test Suite 'WatchUITests' failed at 2026-12-23 15:14:56.546.
+	 Executed 1 test, with 1 failure (0 unexpected) in 288.890 (288.892) seconds
+Test Suite 'WatchUITests.xctest' failed at 2026-12-23 15:14:56.549.
+	 Executed 1 test, with 1 failure (0 unexpected) in 288.890 (288.895) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 15:14:56.550.
+	 Executed 1 test, with 1 failure (0 unexpected) in 288.890 (288.897) seconds
+2026-12-23 15:19:19.368 xcodebuild[6154:23158] [MT] IDETestOperationsObserverDebug: 560.226 elapsed -- Testing started completed.
+2026-12-23 15:19:19.371 xcodebuild[6154:23158] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:19:19.371 xcodebuild[6154:23158] [MT] IDETestOperationsObserverDebug: 560.228 sec, +560.228 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/swimCoach/swimCoach/testB_Swim.xcresult
+
+Failing tests:
+	WatchUITests.testB_Swim()
+
+** TEST EXECUTE FAILED **
+
+Testing started

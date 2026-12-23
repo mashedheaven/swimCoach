@@ -1,0 +1,5 @@
+iPhone 17, iOS 26.5, 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
+build exit 0
+** TEST BUILD SUCCEEDED **
+testDark exit 65
+testActions exit 65

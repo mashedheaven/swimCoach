@@ -1,0 +1,4 @@
+build exit 0
+BUILD SUCCESSFUL in 2m 43s
+system-images;android-36;android-wear-signed;x86_64 on wearos_large_round, booted: , , 
+adb: no devices/emulators found

@@ -1,0 +1,30 @@
+2026-12-23 15:12:35.688572+0000 PhoneUITests-Runner[8139:29932] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 15:12:35.732467+0000 PhoneUITests-Runner[8139:29932] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Case '-[PhoneUITests.PhoneUITests testDark]' started.
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:45: error: -[PhoneUITests.PhoneUITests testDark] : Failed to get matching snapshot: No matches found for Element at index 94 from input {(
+Test Case '-[PhoneUITests.PhoneUITests testDark]' failed (152.584 seconds).
+    "XC_kAXXCAttributeElementType" = UILabel;
+    "XC_kAXXCAttributeTraits" = 8590000128;
+}
+See test report attachments for more detail.
+    t =   150.94s Tear Down
+Test Case '-[PhoneUITests.PhoneUITests testDark]' failed (152.584 seconds).
+Test Suite 'PhoneUITests' failed at 2026-12-23 15:15:16.230.
+	 Executed 1 test, with 1 failure (0 unexpected) in 152.584 (152.586) seconds
+Test Suite 'PhoneUITests.xctest' failed at 2026-12-23 15:15:16.232.
+	 Executed 1 test, with 1 failure (0 unexpected) in 152.584 (152.589) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 15:15:16.233.
+	 Executed 1 test, with 1 failure (0 unexpected) in 152.584 (152.590) seconds
+2026-12-23 15:16:12.021 xcodebuild[5893:22639] [MT] IDETestOperationsObserverDebug: 260.058 elapsed -- Testing started completed.
+2026-12-23 15:16:12.022 xcodebuild[5893:22639] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 15:16:12.022 xcodebuild[5893:22639] [MT] IDETestOperationsObserverDebug: 260.058 sec, +260.058 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/swimCoach/swimCoach/testDark.xcresult
+
+Failing tests:
+	PhoneUITests.testDark()
+
+** TEST EXECUTE FAILED **
+
+Testing started

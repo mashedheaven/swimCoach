@@ -1,0 +1,5 @@
+Apple Watch Series 11 (46mm), watchOS 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+build exit 0
+** TEST BUILD SUCCEEDED **
+testA_PairLookUnlink exit 0
+testB_Swim exit 65

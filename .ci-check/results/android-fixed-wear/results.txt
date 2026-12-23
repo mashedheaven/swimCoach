@@ -1,0 +1,12 @@
+[wear] FAIL  an unlinked watch shows a pairing code
+[wear] FAIL  the test itself stopped: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/android_drive.py", line 23, in check
+    if not ok: shot("FAIL")
+               ~~~~^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/android_drive.py", line 20, in shot
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/PIL/Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7f2e954e0400>
+
