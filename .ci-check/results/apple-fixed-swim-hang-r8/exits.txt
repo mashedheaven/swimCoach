@@ -1,0 +1,40 @@
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+	LaunchTAL=InvalidateAndTerminateProcess
+	NonUserInteractive=InvalidateAndTerminateProcess
+	Background=InvalidateAndTerminateProcess
+	BackgroundUI> intransientState:<RBAssertionIntransientState| strt:Fixed end:InvalidateAndTerminateProcess nvld:0.00 warn:0.00drel prevSus runningReason:0 legRes:7 doms:(null) invOnConds:{
+			com.apple.multitasking.termination,
+			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:1471-1466-212 target:[app<com.swimsensei.watchuitests.xctrunner((null))>:3472] explanation:"com.apple.frontboard.after-life.interrupted" originator:[osservice<com.apple.Carousel>:1466] intransientState:<RBAssertionIntransientState| strt:After-Originator-Exit end:Invalidate nvld:30.00 warn:0.00dom prevSus runningReason:10001 legRes:0 doms
+			com.apple.runningboard.terminateprocess,
+			com.apple.multitasking.termination,
+	SupportsBackgroundAudio> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00suspdreldom prevSus runningReason:10000 legRes:0 doms:com.apple.frontboard:SuspendableLPRunReason-Resume,com.apple.frontboard:SuspendableJetsamLimit-ActiveUI,com.apple.frontboard:SuspendableRole-Utility,com.apple.frontboard:Visibility,com.apple.frontboard:SuspendableRole-UIFocal,com.apple.frontboa
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-Foreground" sourceEnvironment:"(null)">
+			com.apple.multitasking.termination,
+	SupportsBackgroundAudio> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00suspdreldom prevSus runningReason:10000 legRes:0 doms:com.apple.frontboard:SuspendableLPRunReason-Resume,com.apple.frontboard:SuspendableJetsamLimit-ActiveUI,com.apple.frontboard:SuspendableRole-Utility,com.apple.frontboard:Visibility,com.apple.frontboard:SuspendableRole-UIFocal,com.apple.frontboa
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-Foreground" sourceEnvironment:"(null)">
+	LaunchTAL=InvalidateAndTerminateProcess
+	NonUserInteractive=InvalidateAndTerminateProcess
+	Background=InvalidateAndTerminateProcess
+	BackgroundUI> intransientState:<RBAssertionIntransientState| strt:Fixed end:InvalidateAndTerminateProcess nvld:0.00 warn:0.00drel prevSus runningReason:0 legRes:7 doms:(null) invOnConds:{
+	LaunchTAL=InvalidateAndTerminateProcess
+	NonUserInteractive=InvalidateAndTerminateProcess
+	Background=InvalidateAndTerminateProcess
+	BackgroundUI> intransientState:<RBAssertionIntransientState| strt:Fixed end:InvalidateAndTerminateProcess nvld:0.00 warn:0.00drel prevSus runningReason:0 legRes:7 doms:(null) invOnConds:{
+			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:1471-1466-224 target:[app<com.swimsensei.app.watchkitapp((null))>:3972] explanation:"com.apple.frontboard.after-life.interrupted" originator:[osservice<com.apple.Carousel>:1466] intransientState:<RBAssertionIntransientState| strt:After-Originator-Exit end:Invalidate nvld:30.00 warn:0.00dom prevSus runningReason:10001 legRes:0 doms:com.ap
+			com.apple.multitasking.termination
+			com.apple.multitasking.termination,
+	]>><RBAssertion| identifier:1471-1820-291 target:[app<com.apple.NowExercising.watchkitapp((null))>:5303] explanation:"com.apple.frontboard.after-life.interrupted" originator:[app<com.apple.clockface((null))>:1820] intransientState:<RBAssertionIntransientState| strt:After-Originator-Exit end:Invalidate nvld:30.00 warn:0.00dom prevSus runningReason:10001 legRes:0 doms:com.apple.frontboard:AfterLife-Interrupted invOnCo
+			com.apple.runningboard.terminateprocess,
+			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:1471-1466-279 target:[app<com.swimsensei.app.watchkitapp((null))>:3972] explanation:"Termination Resistance (forestall upgrade)" active originator:[osservice<com.apple.Carousel>:1466] transientState:<RBAssertionTransientState| policies:[
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:1471-1466-226 target:[app<com.swimsensei.app.watchkitapp((null))>:3972] explanation:"CSLJetsamBand" active originator:[osservice<com.apple.Carousel>:1466] transientState:<RBAssertionTransientState| policies:[
+2026-12-24 01:46:42.608 Df runningboardd[1471:5537] [com.apple.runningboard:assertion] ignoring [app<com.swimsensei.app.watchkitapp((null))>:3972] as candidate for concrete target as it is terminating
+2026-12-24 01:46:42.642 Df runningboardd[1471:5e49] [com.apple.runningboard:assertion] ignoring [app<com.swimsensei.app.watchkitapp((null))>:3972] as candidate for concrete target as it is terminating
+2026-12-24 01:46:42.647 Df runningboardd[1471:5e4c] [com.apple.runningboard:ttl] [app<com.swimsensei.app.watchkitapp((null))>:3972] termination reported by launchd (2, 15, 15)
+2026-12-24 01:46:42.648 Df runningboardd[1471:5e4c] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.app.watchkitapp((null))>:3972]
+2026-12-24 01:46:42.649 Df runningboardd[1471:5ec1] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1466] that process [app<com.swimsensei.app.watchkitapp((null))>:3972] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGTERM(15)>>
+2026-12-24 01:46:42.827 Df runningboardd[1471:5ec1] [com.apple.runningboard:ttl] [app<com.swimsensei.watchuitests.xctrunner((null))>:3472] termination reported by launchd (0, 0, 0)
+2026-12-24 01:46:42.827 Df runningboardd[1471:5ec1] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.watchuitests.xctrunner((null))>:3472]
+2026-12-24 01:46:42.828 Df runningboardd[1471:5954] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1466] that process [app<com.swimsensei.watchuitests.xctrunner((null))>:3472] exited with context <RBSProcessExitContext| voluntary>

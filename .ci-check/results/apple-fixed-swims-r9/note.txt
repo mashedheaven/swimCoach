@@ -1,0 +1,34 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+01:47:35 building
+01:48:57 booted
+01:50:10 build exit 0
+** TEST BUILD SUCCEEDED **
+01:50:10 simulator ready
+01:53:13 testF_SwimsInARow exit 65
+01:55:12 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the swim is saved (after 10 s)
+[watch] FAIL  first: its time is the swim's own (0:00 when tapping End, 0:17 in the summary)
+[watch] info  Health: no way on; app: Back | Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:54 AM, Disconnected | Disconnected | 1:54 AM | iphone.slash
+[watch] FAIL  plain: the swim starts
+01:51:24.741  start: asking Health
+01:51:52.085  start: Health answered
+01:51:52.091  start: session made, state 1
+01:51:52.109  start: activity started, state 1
+01:51:52.294  start: collecting, state 1
+01:51:52.358  state 1 -> 2
+01:52:08.876  stopping, state 2
+01:52:13.973  waited, state 2
+01:52:13.997  endCollection done
+01:52:18.915  session.end() returned, state 2
+01:52:18.917  saving 16.766305 s, 1 laps
+01:53:52.206  start: asking Health
+01:53:52.225  start: Health answered
+01:53:52.228  start: session made, state 1
+01:53:52.229  start: activity started, state 1
+  swim: {"duration_s": 16.766305088996887, "distance_m": 4, "laps": 1, "strokes": 9, "avg_hr": null}
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:83: error: -[WatchUITests.WatchUITests testF_SwimsInARow] : Failed to get matching snapshot: No matches found for Element at index 38 from input {(

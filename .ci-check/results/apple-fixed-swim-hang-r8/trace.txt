@@ -1,0 +1,7 @@
+01:46:08.683  state 1 -> 2
+01:46:25.024  stopping, state 2
+01:46:30.060  waited, state 2
+01:46:30.084  endCollection done
+01:46:30.084  Health stops answering
+01:46:35.057  session.end() returned, state 2
+01:46:35.058  saving 16.614704 s, 2 laps
