@@ -1,0 +1,4 @@
+[keyboard] PASS  it opens signed in
+[keyboard] PASS  on its side, the server field can be scrolled clear of the bar
+[keyboard] PASS  the server field stays above the keyboard (field 140–162, keyboard starts at 238)
+[keyboard] PASS  the tab bar stays behind the keyboard
