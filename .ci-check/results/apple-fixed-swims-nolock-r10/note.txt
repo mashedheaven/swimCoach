@@ -1,0 +1,46 @@
+Xcode 16.4 Build version 16F6 Apple Watch Series 10 (46mm), watchOS 11.5, SDK 11.5, 756462CB-FDBE-42EE-9166-3087C208F5D3
+01:59:24 building
+02:00:31 booted
+02:01:43 build exit 0
+** TEST BUILD SUCCEEDED **
+02:01:43 simulator ready
+02:08:39 testF_SwimsInARow exit 0
+02:10:50 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 10 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 19 m | 0:21 | Pace 1:51 /100m | 2 laps · 22 strokes/lap | Avg HR 132 bpm | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] info  Health: no way on; app: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start // system: 2:05 AM, Disconnected | Disconnected | iphone.slash | 2:05 AM
+[watch] FAIL  second: the swim starts
+[watch] FAIL  third: Home opens
+[watch] info  Health: no way on; app: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start // system: 2:10 AM, Disconnected | Disconnected | iphone.slash | 2:10 AM
+[watch] FAIL  plain: the swim starts
+02:03:01.558  start: asking Health
+02:03:31.281  start: Health answered
+02:03:31.301  start: session made, state 1
+02:03:31.320  start: activity started, state 1
+02:03:31.566  start: collecting, state 1
+02:03:31.996  state 1 -> 2
+02:03:52.443  stopping, state 2
+02:03:54.608  state 2 -> 6
+02:03:54.769  waited, state 6
+02:03:54.809  endCollection done
+02:04:02.519  session.end() returned, state 6
+02:04:02.533  saving 21.133470 s, 2 laps
+02:04:02.588  state 6 -> 3
+02:04:58.943  start: asking Health
+02:04:58.957  start: Health answered
+02:04:58.958  start: session made, state 1
+02:04:58.959  start: activity started, state 1
+02:09:24.740  start: asking Health
+02:09:24.750  start: Health answered
+02:09:24.752  start: session made, state 1
+02:09:24.753  start: activity started, state 1
+  swim: {"duration_s": 21.133469939231873, "distance_m": 19, "laps": 2, "strokes": 44, "avg_hr": 132.36363636363637}

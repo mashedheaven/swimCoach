@@ -1,0 +1,21 @@
+02:03:01.558  start: asking Health
+02:03:31.281  start: Health answered
+02:03:31.301  start: session made, state 1
+02:03:31.320  start: activity started, state 1
+02:03:31.566  start: collecting, state 1
+02:03:31.996  state 1 -> 2
+02:03:52.443  stopping, state 2
+02:03:54.608  state 2 -> 6
+02:03:54.769  waited, state 6
+02:03:54.809  endCollection done
+02:04:02.519  session.end() returned, state 6
+02:04:02.533  saving 21.133470 s, 2 laps
+02:04:02.588  state 6 -> 3
+02:04:58.943  start: asking Health
+02:04:58.957  start: Health answered
+02:04:58.958  start: session made, state 1
+02:04:58.959  start: activity started, state 1
+02:09:24.740  start: asking Health
+02:09:24.750  start: Health answered
+02:09:24.752  start: session made, state 1
+02:09:24.753  start: activity started, state 1
