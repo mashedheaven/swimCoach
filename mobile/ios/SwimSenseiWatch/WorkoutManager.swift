@@ -14,6 +14,7 @@ final class WorkoutManager: NSObject, ObservableObject {
     private let motion = MotionRecorder()
     private var session: HKWorkoutSession?
     private var builder: HKLiveWorkoutBuilder?
+    private var savedToHealth: HKLiveWorkoutBuilder?   // the last swim Health is done with
     private var startDate = Date()
     private var poolLength = 25.0
 
@@ -76,20 +77,37 @@ final class WorkoutManager: NSObject, ObservableObject {
     func resume() { session?.resume() }
 
     func end() async {
-        guard let session, let builder else { return }
+        guard let session, let builder, phase == .running || phase == .paused else { return }
         phase = .saving
+        let endDate = Date()
         let recording = motion.stop()
+        // Health doesn't always answer. Give it ten seconds, then save the swim here with the numbers so far.
+        Task { await saveToHealth(session, builder, endDate) }
+        await wait(atMost: 10) { self.savedToHealth === builder }
         session.end()
+        let result = makeSession(endDate)
+        lastResult = result
+        phase = .finished
+        uploaded = await PendingUploads.shared.add(result, motion: recording)
+    }
+
+    /// In the order Apple asks for: stop, wait until the session says it has stopped, finish the workout, and only then end the
+    /// session (in `end`). Ending the session first can leave finishWorkout waiting for ever.
+    private func saveToHealth(_ session: HKWorkoutSession, _ builder: HKLiveWorkoutBuilder, _ endDate: Date) async {
+        session.stopActivity(with: endDate)
+        await wait(atMost: 5) { session.state == .stopped || session.state == .ended }
         do {
-            try await builder.endCollection(at: Date())
+            try await builder.endCollection(at: endDate)
             _ = try await builder.finishWorkout()   // saved to the Health app too
         } catch {
             self.error = "Saved to SwimSensei, but not to Health: \(error.localizedDescription)"
         }
-        let result = makeSession()
-        lastResult = result
-        phase = .finished
-        uploaded = await PendingUploads.shared.add(result, motion: recording)
+        savedToHealth = builder
+    }
+
+    private func wait(atMost seconds: Double, until done: () -> Bool) async {
+        let limit = Date().addingTimeInterval(seconds)
+        while !done(), Date() < limit { try? await Task.sleep(for: .milliseconds(100)) }
     }
 
     private func reset() {
@@ -97,10 +115,10 @@ final class WorkoutManager: NSObject, ObservableObject {
         lastResult = nil; uploaded = nil
     }
 
-    private func makeSession() -> SwimSession {
+    private func makeSession(_ endDate: Date) -> SwimSession {
         let styles = laps.compactMap(\.style).filter { $0 != "mixed" && $0 != "kickboard" }
         let dominant = Dictionary(grouping: styles, by: { $0 }).max { $0.value.count < $1.value.count }?.key
-        let duration = builder?.elapsedTime ?? Date().timeIntervalSince(startDate)
+        let duration = builder?.elapsedTime(at: endDate) ?? endDate.timeIntervalSince(startDate)
         return SwimSession(
             clientId: UUID().uuidString, source: "apple_watch",
             startedAt: ISO8601DateFormatter().string(from: startDate), durationS: duration,
@@ -140,7 +158,7 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
         Task { @MainActor in
             switch to {
             case .running: if self.phase == .paused { self.phase = .running }
-            case .paused: self.phase = .paused
+            case .paused: if self.phase == .running { self.phase = .paused }   // not while it's being saved
             default: break
             }
         }
