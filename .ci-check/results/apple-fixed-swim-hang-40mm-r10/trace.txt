@@ -1,0 +1,7 @@
+02:13:18.750  start: asking Health
+02:14:03.983  start: Health answered
+02:14:04.000  start: session made, state 1
+02:14:04.024  start: activity started, state 1
+02:14:04.140  session.end() called
+02:14:04.142  start failed: Not authorized
+02:14:04.198  state 1 -> 3

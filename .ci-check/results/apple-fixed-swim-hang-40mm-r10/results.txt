@@ -1,0 +1,6 @@
+[watch] info  Health: Review
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] info  Health: no way on; app: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Not authorized // system: 2:14 AM | 2:14 AM
+[watch] FAIL  plain: the swim starts
