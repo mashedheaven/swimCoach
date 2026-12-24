@@ -1,0 +1,18 @@
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=403):
+Incompatible device
+Traceback (most recent call last):
+  File "/Users/runner/work/swimCoach/swimCoach/.ci-check/pick_device.py", line 16, in <module>
+    udid, label = run("simctl", "create", "ci-" + t["name"], t["identifier"], rt["identifier"]).strip(), t["name"] + " (created)"
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/swimCoach/swimCoach/.ci-check/pick_device.py", line 4, in <lambda>
+    run = lambda *a: subprocess.check_output(["xcrun", *a], text=True)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 617, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 722, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['xcrun', 'simctl', 'create', 'ci-iPhone 7', 'com.apple.CoreSimulator.SimDeviceType.iPhone-7', 'com.apple.CoreSimulator.SimRuntime.iOS-27-1'] returned non-zero exit status 147.

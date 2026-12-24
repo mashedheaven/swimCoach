@@ -1,0 +1,3 @@
+Monitoring boot status for ci-Apple Watch SE (40mm) (2nd generation) (29934DD6-E96E-4A40-81C3-D68F4A749EF8).
+Device already booted, nothing to do.
+
