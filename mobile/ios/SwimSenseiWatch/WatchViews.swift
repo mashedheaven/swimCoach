@@ -287,6 +287,23 @@ struct SwimSummaryView: View {
     @EnvironmentObject var workout: WorkoutManager
     @Environment(\.dismiss) private var dismiss
 
+    // Built outside `body`: inline, these were too much for Xcode 16's type checker.
+    /// "24 laps · 18 strokes/lap"
+    private var lapsLine: String {
+        let laps = session.laps ?? 0
+        guard laps > 0, let strokes = session.strokes else { return Fmt.count(laps, "lap") }
+        let perLap = Int((Double(strokes) / Double(laps)).rounded())
+        return "\(Fmt.count(laps, "lap")) · \(perLap) strokes/lap"
+    }
+
+    /// "Stroke: Freestyle · 31/min"
+    private func strokeLine(_ m: MotionSummary) -> String {
+        var parts: [String] = []
+        if let style = m.style ?? session.strokeStyle { parts.append("Stroke: \(style.capitalized)") }
+        if let rate = m.strokeRate { parts.append("\(Int(rate.rounded()))/min") }
+        return parts.joined(separator: " · ")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
@@ -295,17 +312,14 @@ struct SwimSummaryView: View {
                 Text(Fmt.duration(session.durationS)).font(.system(.headline, design: .monospaced)).foregroundStyle(Deck.grey)
                 VStack(alignment: .leading, spacing: 2) {
                     if let d = session.distanceM, d > 0 { Text("Pace \(Fmt.pace(session.durationS / d * 100))") }
-                    Text("\(Fmt.count(session.laps ?? 0, "lap"))"
-                         + ((session.strokes).flatMap { s in session.laps.flatMap { $0 > 0 ? " · \(Int((Double(s) / Double($0)).rounded())) strokes/lap" : nil } } ?? ""))
+                    Text(lapsLine)
                     if let hr = session.avgHr { Text("Avg HR \(Int(hr.rounded())) bpm").foregroundStyle(Deck.red) }
                 }
                 .font(.footnote)
                 // read from the wrist's accelerometer + gyroscope on the server (sensing/wrist_motion.py)
                 if let m = workout.uploaded?.motion {
                     if let segs = m.segments, !segs.isEmpty { StrokeBar(segments: segs).padding(.top, 4) }
-                    let style = (m.style ?? session.strokeStyle)?.capitalized
-                    Text([style.map { "Stroke: \($0)" }, m.strokeRate.map { "\(Int($0.rounded()))/min" }].compactMap { $0 }.joined(separator: " · "))
-                        .font(.caption2).foregroundStyle(Deck.grey)
+                    Text(strokeLine(m)).font(.caption2).foregroundStyle(Deck.grey)
                 } else if let st = session.strokeStyle {
                     Text("Stroke: \(st.capitalized)").font(.caption2).foregroundStyle(Deck.grey)
                 }
