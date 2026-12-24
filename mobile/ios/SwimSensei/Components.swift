@@ -136,7 +136,7 @@ struct StatTile: View {
                 .lineLimit(1).minimumScaleFactor(0.7)
             if let hint { Text(hint).font(.caption2).foregroundStyle(Theme.muted) }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)   // as tall as its neighbours
         .padding(12)
         .glass(cornerRadius: 18)
     }

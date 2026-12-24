@@ -33,6 +33,7 @@ struct DashboardView: View {
                         StatTile(title: "Average", value: scored.isEmpty ? "–" : pct(scored.reduce(0, +) / Double(scored.count)))
                         StatTile(title: "Watch swims", value: summary.map { "\($0.week.sessions)" } ?? "–", hint: "this week")
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
                 if let cue = summary?.latestAnalysis?.topCue {

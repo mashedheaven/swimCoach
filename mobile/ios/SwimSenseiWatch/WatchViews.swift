@@ -95,6 +95,7 @@ struct HomeView: View {
                                 Text((a.stroke ?? "").capitalized).font(.headline)
                                 Text(a.skillLevel ?? "").font(.footnote).foregroundStyle(Deck.grey)
                             }
+                            .lineLimit(1).minimumScaleFactor(0.6)   // "Breaststroke" beside the ring on a 40 mm watch
                         }
                     }
                     if a.topCue != nil || a.drill != nil {
@@ -142,11 +143,17 @@ struct WeekView: View {
         ScrollView {
             VStack(spacing: 10) {
                 if let w = model.summary?.week {
+                    let seconds = Int(w.durationS.rounded())
                     HStack(spacing: 6) {
                         tile("\(w.sessions)", w.sessions == 1 ? "swim" : "swims")
                         tile(String(format: "%.2f", w.distanceM / 1000), "km")
-                        tile(Fmt.duration(w.durationS), "time")
+                        if seconds >= 3600 {   // without the seconds, or it's cut off on the small watches
+                            tile(String(format: "%d:%02d", seconds / 3600, seconds % 3600 / 60), "hours")
+                        } else {
+                            tile(Fmt.duration(w.durationS), "min")
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)   // all as tall as the tallest
                 }
                 if model.pending > 0 {
                     Label("\(Fmt.count(model.pending, "swim")) waiting to upload", systemImage: "arrow.up.circle")
@@ -168,10 +175,11 @@ struct WeekView: View {
 
     private func tile(_ v: String, _ unit: String) -> some View {
         VStack(spacing: 2) {
-            Text(v).font(.system(.title3, design: .monospaced).weight(.semibold)).minimumScaleFactor(0.6).lineLimit(1)
+            Text(v).font(.system(.title3, design: .monospaced).weight(.semibold)).minimumScaleFactor(0.5).lineLimit(1)
             Text(unit).font(.caption2).foregroundStyle(Deck.grey)
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 10)
+        .padding(.horizontal, 4).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Deck.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
