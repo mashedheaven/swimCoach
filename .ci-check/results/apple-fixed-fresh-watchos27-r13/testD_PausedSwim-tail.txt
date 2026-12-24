@@ -1,0 +1,25 @@
+    t =     1.74s         Terminate com.swimsensei.app.watchkitapp:10463
+2026-12-24 03:00:30.960 xcodebuild[11752:38684] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 03:00:30.960 xcodebuild[11752:38684] [MT] IDELaunchParametersSnapshot: no debugger version
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/_temp/testD_PausedSwim.xcresult
+
+2026-12-24 03:00:32.400 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:32.498 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:32.498 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:41.100 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:42.511 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 487.621 elapsed -- Testing started completed.
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 487.621 sec, +487.621 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testD_PausedSwim.xcresult
+
+Testing failed:
+	testD_PausedSwim() encountered an error (The test runner timed out while preparing to run tests.)
+
+** TEST EXECUTE FAILED **
+
+Testing started

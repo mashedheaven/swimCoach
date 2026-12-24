@@ -1,0 +1,13 @@
+03:02:04.072  start: asking Health
+03:02:35.747  start: Health answered
+03:02:35.794  start: session made, state 1
+03:02:35.798  start: activity started, state 1
+03:02:35.915  start: collecting, state 1
+03:02:36.067  state 1 -> 2
+03:02:56.577  state 2 -> 4
+03:03:00.311  state 4 -> 2
+03:03:02.839  stopping, state 2
+03:03:08.265  waited, state 2
+03:03:08.308  endCollection done
+03:03:08.356  finishWorkout done
+03:03:08.374  saving 23.323507 s, 3 laps, error: none

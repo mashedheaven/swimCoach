@@ -1,0 +1,112 @@
+== /Users/runner/work/_temp/build.log
+rk/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app
+/Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+Touch /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    /usr/bin/touch -c /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
+== /Users/runner/work/_temp/testC_PlainSwim.log
+scription
+    t =    88.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    88.01s         Checking existence of `Any (First Match)`
+    t =    88.07s         Capturing element debug description
+    t =    89.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.00s         Checking existence of `Any (First Match)`
+    t =    89.08s         Capturing element debug description
+    t =    89.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.99s         Checking existence of `Any (First Match)`
+    t =    91.06s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    91.09s Find the Any (First Match)
+    t =    91.15s Find the Any (First Match)
+    t =    91.33s Find the Any (First Match)
+    t =    91.39s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    91.41s Checking existence of `Any (First Match)`
+    t =    91.47s Tap Any (First Match)
+    t =    91.47s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    91.47s     Find the Any (First Match)
+    t =    91.54s     Check for interrupting elements affecting "Done" Button
+    t =    91.54s         Wait for com.apple.Carousel to idle
+    t =    91.60s     Synthesize event
+    t =    91.92s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    96.18s Checking existence of `Any (First Match)`
+    t =    96.24s Tear Down
+Test Case '-[WatchUITests.WatchUITests testC_PlainSwim]' passed (96.528 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 02:53:07.266.
+	 Executed 1 test, with 0 failures (0 unexpected) in 96.528 (96.531) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 02:53:07.266.
+	 Executed 1 test, with 0 failures (0 unexpected) in 96.528 (96.531) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 02:53:07.267.
+	 Executed 1 test, with 0 failures (0 unexpected) in 96.528 (96.532) seconds
+2026-12-24 02:53:08.037 xcodebuild[4316:17288] [MT] IDETestOperationsObserverDebug: 133.726 elapsed -- Testing started completed.
+2026-12-24 02:53:08.037 xcodebuild[4316:17288] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:53:08.037 xcodebuild[4316:17288] [MT] IDETestOperationsObserverDebug: 133.726 sec, +133.726 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testC_PlainSwim.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+== /Users/runner/work/_temp/testD_PausedSwim.log
+6-12-24 02:58:58.712202+0000 WatchUITests-Runner[12255:40094] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-24 03:00:04.954.
+Test Suite 'WatchUITests.xctest' started at 2026-12-24 03:00:04.961.
+Test Suite 'WatchUITests' started at 2026-12-24 03:00:04.961.
+Test Case '-[WatchUITests.WatchUITests testD_PausedSwim]' started.
+    t =     0.00s Start Test at 2026-12-24 03:00:04.965
+    t =     1.59s Set Up
+    t =     1.59s Open com.swimsensei.app.watchkitapp
+    t =     1.59s     Launch com.swimsensei.app.watchkitapp
+    t =     1.59s         Waiting for system app quiescence
+    t =     1.74s         Terminate com.swimsensei.app.watchkitapp:10463
+2026-12-24 03:00:30.960 xcodebuild[11752:38684] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 03:00:30.960 xcodebuild[11752:38684] [MT] IDELaunchParametersSnapshot: no debugger version
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/_temp/testD_PausedSwim.xcresult
+
+2026-12-24 03:00:32.400 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:32.498 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:32.498 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:41.100 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:00:42.511 xcodebuild[11752:38684] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 487.621 elapsed -- Testing started completed.
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:02:31.919 xcodebuild[11752:38684] [MT] IDETestOperationsObserverDebug: 487.621 sec, +487.621 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testD_PausedSwim.xcresult
+
+Testing failed:
+	testD_PausedSwim() encountered an error (The test runner timed out while preparing to run tests.)
+
+** TEST EXECUTE FAILED **
+
+Testing started

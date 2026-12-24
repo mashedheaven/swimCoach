@@ -1,0 +1,107 @@
+== /Users/runner/work/_temp/build.log
+/work/swimCoach/swimCoach/mobile/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app
+/Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app: replacing existing signature
+
+Touch /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    /usr/bin/touch -c /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+
+== /Users/runner/work/_temp/testC_PlainSwim.log
+5s         Checking existence of `Any (First Match)`
+    t =    60.67s         Capturing element debug description
+    t =    61.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.66s         Checking existence of `Any (First Match)`
+    t =    61.70s         Capturing element debug description
+    t =    61.71s     Checking existence of `Any (First Match)`
+    t =    61.79s Collecting debug information to assist test failure triage
+    t =    61.79s     Requesting snapshot of accessibility hierarchy for app with pid 19615
+    t =    61.96s Checking existence of `Any (First Match)`
+    t =    61.99s Checking existence of `StaticText (First Match)`
+    t =    62.02s Find the StaticText (First Match)
+    t =    62.04s Checking existence of `"Health isn't answering. Restart the watch." StaticText`
+    t =    62.06s Find the "Health isn't answering. Restart the watch." StaticText
+    t =    62.09s Checking existence of `"Health isn't answering. Restart the watch." StaticText`
+    t =    62.13s Find the "Health isn't answering. Restart the watch." StaticText
+    t =    62.16s Checking existence of `Picker (First Match)`
+    t =    62.19s Checking existence of `"Pool length" StaticText`
+    t =    62.20s Find the "Pool length" StaticText
+    t =    62.23s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    62.25s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    62.29s Tear Down
+Test Case '-[WatchUITests.WatchUITests testC_PlainSwim]' passed (62.539 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 03:07:43.136.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.539 (62.541) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 03:07:43.138.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.539 (62.543) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 03:07:43.139.
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.539 (62.545) seconds
+2026-12-24 03:07:43.876 xcodebuild[18963:55657] [MT] IDETestOperationsObserverDebug: 68.021 elapsed -- Testing started completed.
+2026-12-24 03:07:43.876 xcodebuild[18963:55657] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:07:43.876 xcodebuild[18963:55657] [MT] IDETestOperationsObserverDebug: 68.021 sec, +68.021 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testC_PlainSwim.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+== /Users/runner/work/_temp/testF_SwimsInARow.log
+ Checking existence of `Any (First Match)`
+    t =   294.36s         Capturing element debug description
+    t =   295.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   295.31s         Checking existence of `Any (First Match)`
+    t =   295.39s         Capturing element debug description
+    t =   295.39s     Checking existence of `Any (First Match)`
+    t =   295.42s Collecting debug information to assist test failure triage
+    t =   295.42s     Requesting snapshot of accessibility hierarchy for app with pid 5998
+    t =   295.51s Checking existence of `Any (First Match)`
+    t =   295.56s Checking existence of `StaticText (First Match)`
+    t =   295.59s Find the StaticText (First Match)
+    t =   295.65s Checking existence of `"Health isn't answering. Restart the watch." StaticText`
+    t =   295.69s Find the "Health isn't answering. Restart the watch." StaticText
+    t =   295.77s Checking existence of `"Health isn't answering. Restart the watch." StaticText`
+    t =   295.81s Find the "Health isn't answering. Restart the watch." StaticText
+    t =   295.85s Checking existence of `Picker (First Match)`
+    t =   295.92s Checking existence of `"Pool length" StaticText`
+    t =   295.95s Find the "Pool length" StaticText
+    t =   295.98s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =   296.01s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =   296.05s Tear Down
+Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' passed (296.389 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 03:06:04.477.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.393) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 03:06:04.477.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.394) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 03:06:04.478.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.397) seconds
+2026-12-24 03:06:05.883 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 322.937 elapsed -- Testing started completed.
+2026-12-24 03:06:05.895 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:06:05.895 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 322.937 sec, +322.937 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testF_SwimsInARow.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

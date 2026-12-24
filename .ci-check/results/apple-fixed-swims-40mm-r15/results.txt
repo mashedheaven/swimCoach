@@ -1,0 +1,23 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 6 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 16 m | 0:21 | Pace 2:10 /100m | 2 laps · 21 strokes/lap | Avg HR 122 bpm | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  second: Health is stuck, and the app says so
+[watch] PASS  second: the message has two lines (33 points high)
+[watch] info  second, message (3.25, 144.5, 155.5, 33.5), picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  second, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
+[watch] PASS  third: Health is stuck, and the app says so
+[watch] PASS  third: the message has two lines (33 points high)
+[watch] info  third, message (3.25, 144.5, 155.5, 33.5), picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  third, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
+[watch] PASS  plain: Health is stuck, and the app says so
+[watch] PASS  plain: the message has two lines (33 points high)
+[watch] info  plain, message (3.25, 144.5, 155.5, 33.5), picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  plain, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.

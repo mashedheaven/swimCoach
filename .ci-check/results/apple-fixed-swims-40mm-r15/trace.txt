@@ -1,0 +1,23 @@
+03:01:28.931  start: asking Health
+03:02:10.764  start: Health answered
+03:02:10.795  start: session made, state 1
+03:02:10.803  start: activity started, state 1
+03:02:11.115  start: collecting, state 2
+03:02:11.167  state 1 -> 2
+03:02:31.568  stopping, state 2
+03:02:36.860  waited, state 2
+03:02:36.896  endCollection done
+03:02:36.921  finishWorkout done
+03:02:36.970  saving 20.764448 s, 2 laps, error: none
+03:02:55.048  state 2 -> 3
+03:03:33.244  start: asking Health
+03:03:33.280  start: Health answered
+03:03:33.281  start: session made, state 1
+03:03:33.282  start: activity started, state 1
+03:03:44.042  start failed: Health isn't answering. Restart the watch.
+03:05:19.044  start: asking Health
+03:06:50.813  start: asking Health
+03:06:50.836  start: Health answered
+03:06:50.839  start: session made, state 1
+03:06:50.840  start: activity started, state 1
+03:07:01.641  start failed: Health isn't answering. Restart the watch.

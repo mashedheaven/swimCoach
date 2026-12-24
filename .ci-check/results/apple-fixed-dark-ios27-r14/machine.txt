@@ -1,0 +1,12 @@
+Xcode 27.1 Build version 27A9275 iPhone 17, iOS 27.0, SDK 27.1, 67A19394-84B0-410F-B0E3-A58B4380B622
+02:53:33 building
+02:54:37 build exit 0
+02:54:37 interim report: built
+** TEST BUILD SUCCEEDED **
+02:56:50 booted
+02:56:52 simulator ready
+ 2:57  up 6 mins, 1 user, load averages: 334.59 165.57 75.51
+02:57:58 interim report: booted
+02:59:00 stopped after 60 s: xcrun simctl ui
+02:59:00 appearance set
+02:59:01 clip added
