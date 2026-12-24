@@ -9,7 +9,7 @@ limit() { local s=$1; shift; "$@" & local p=$!; (sleep "$s"; kill "$p" 2>/dev/nu
 case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
-  swims) TESTS="testC_PlainSwim testD_PausedSwim testE_EndWhilePaused"; SCHEME=WatchUITests; KIND=watchOS;;
+  swims) TESTS="testF_SwimsInARow testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
   swim)  TESTS="testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
   keyboard) TESTS="testKeyboard";;
   week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;

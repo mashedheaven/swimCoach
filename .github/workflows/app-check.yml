@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: app-check-r8
+  group: app-check-r9
   cancel-in-progress: true
 jobs:
   plan:

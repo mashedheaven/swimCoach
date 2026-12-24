@@ -1,7 +1,0 @@
-Xcode 26.6 Build version 17F113 iPhone 17, iOS 26.5, SDK 26.5, 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
-01:33:11 building
-01:35:12 booted
-01:37:03 build exit 0
-** TEST BUILD SUCCEEDED **
-01:37:04 simulator ready
-01:42:02 testKeyboard exit 0

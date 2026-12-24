@@ -58,9 +58,15 @@ final class WatchUITests: XCTestCase {
             if let b = find("Review") { b.tap(); log("info  Health: Review"); sleep(4); break }
             app.swipeUp()
         }
-        for page in 1...3 {
+        for page in 1...4 {
             if any("bpm").exists { return }
             shot("health-\(page)")
+            if find("historical data") != nil {   // new in watchOS 27: Done stays off until one is chosen
+                for _ in 0..<6 {
+                    if let all = find("Full History") { all.tap(); log("info  Health: full history"); sleep(1); break }
+                    app.swipeUp()
+                }
+            }
             if let all = find("All Requested Data") { all.tap(); log("info  Health: all on, page \(page)"); sleep(1); shot("health-\(page)-on") }
             var pressed = false
             for _ in 0..<10 where !pressed {
@@ -97,8 +103,8 @@ final class WatchUITests: XCTestCase {
     private func clock() -> String { app.staticTexts.matching(NSPredicate(format: "label MATCHES '[0-9]+:[0-9][0-9]'")).allElementsBoundByIndex.map(\.label).last ?? "?" }
     private func seconds(_ c: String) -> Int { c.split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 } }
     /// One short swim from Home to Home. How long does saving take, and is the time in the summary the swim's own?
-    private func swim(_ name: String, _ letter: String, _ steps: () -> Void) {
-        part = letter; app.launch()
+    private func swim(_ name: String, _ letter: String, launch: Bool = true, _ steps: () -> Void) {
+        part = letter; if launch { app.launch() }
         guard any("Pool swim").waitForExistence(timeout: 90) else { return check(false, "\(name): Home opens") }
         any("Pool swim").tap(); sleep(2); app.buttons["Start"].firstMatch.tap(); sleep(4)
         if !any("bpm").exists { allowHealth() }
@@ -110,9 +116,17 @@ final class WatchUITests: XCTestCase {
         guard ok else { return }
         let after = clock(); check(abs(seconds(after) - seconds(before)) <= 4, "\(name): its time is the swim's own (\(before) when tapping End, \(after) in the summary)")
         for _ in 0..<3 where !any("Done").isHittable { app.swipeUp() }
+        log("info  \(name), summary: \(texts(app))"); check(!any("Back").exists, "\(name): no way back but Done")
         shot("end-2"); any("Done").tap(); sleep(4); check(any("Pool swim").exists, "\(name): Done returns to Home")
     }
+    private func pauseAndResume() { any("Pause").tap(); sleep(8); shot("paused"); check(any("Resume").exists, "it pauses"); any("Resume").tap(); sleep(4) }
     func testC_PlainSwim() { swim("plain", "c") {} }
-    func testD_PausedSwim() { swim("paused and resumed", "d") { any("Pause").tap(); sleep(8); shot("paused"); check(any("Resume").exists, "it pauses"); any("Resume").tap(); sleep(4) } }
+    /// The app stays open, with a rest in between.
+    func testF_SwimsInARow() {
+        swim("first", "f") {}; sleep(45)
+        swim("second", "g", launch: false) { pauseAndResume() }; sleep(45)
+        swim("third", "h", launch: false) { any("Pause").tap(); sleep(8); check(any("Resume").exists, "it pauses again") }
+    }
+    func testD_PausedSwim() { swim("paused and resumed", "d") { pauseAndResume() } }
     func testE_EndWhilePaused() { swim("ended while paused", "e") { any("Pause").tap(); sleep(8); check(any("Resume").exists, "it pauses again") } }
 }

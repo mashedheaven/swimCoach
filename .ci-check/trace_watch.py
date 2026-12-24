@@ -8,6 +8,11 @@ def put(old, new):
     assert s.count(old) == 1, old
     s = s.replace(old, new)
 put("import WatchKit\n", 'import WatchKit\nimport os\n\nprivate let trace = Logger(subsystem: "swimtrace", category: "swim")\n')
+N = lambda text: '            trace.notice("' + text + '")\n'
+put("            try await requestAuthorization()\n", N("start: asking Health") + "            try await requestAuthorization()\n" + N("start: Health answered"))
+put("            let b = s.associatedWorkoutBuilder()\n", N("start: session made, state \\(s.state.rawValue)") + "            let b = s.associatedWorkoutBuilder()\n")
+put("            try await b.beginCollection(at: startDate)\n", N("start: activity started, state \\(s.state.rawValue)") + "            try await b.beginCollection(at: startDate)\n" + N("start: collecting, state \\(s.state.rawValue)"))
+put("            self.error = error.localizedDescription\n            phase = .idle\n", N("start failed: \\(error.localizedDescription, privacy: .public)") + "            self.error = error.localizedDescription\n            phase = .idle\n")
 if variant in ("log", "hang"):
     T = lambda text: '        trace.notice("' + text + '")\n'
     put("        session.stopActivity(with: endDate)\n", T("stopping, state \\(session.state.rawValue)") + "        session.stopActivity(with: endDate)\n")
