@@ -14,8 +14,10 @@ case $SUITE in
   fresh) TESTS="testC_PlainSwim testD_PausedSwim testE_EndWhilePaused"; SCHEME=WatchUITests; KIND=watchOS;;   # restarts the watch before each
   swim)  TESTS="testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
   keyboard) TESTS="testKeyboard";;
+  look) TESTS=""; LOOK=dark;;   # no driving, only starts the app on each tab and takes pictures: for machines too slow for more
   week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;
 esac
+[ "$SUITE" = look ] && sed -i '' 's/@State private var tab: Tab = .home/@State private var tab = Tab(rawValue: UserDefaults.standard.string(forKey: "firstTab") ?? "") ?? .home/' mobile/ios/SwimSensei/SwimSenseiApp.swift && grep -n firstTab mobile/ios/SwimSensei/SwimSenseiApp.swift | tee "$OUT/patch.txt"
 [ -n "${TRACE:-}" ] && python3 "$HERE/trace_watch.py" mobile/ios/SwimSenseiWatch/WorkoutManager.swift "$TRACE"
 xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
@@ -26,9 +28,19 @@ at "building"; limit 780 xcodebuild build-for-testing -project mobile/ios/SwimSe
 at "build exit $?"; touch "$TMP/built"; early built; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
 wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
 load() { uptime | sed 's/.*averages: //; s/[ ,].*//; s/\..*//'; }
-[ -n "${SEQ:-}" ] && { for i in $(seq 36); do [ "$(load)" -lt 7 ] && break; sleep 15; done; at "load $(load)"; early booted; }
+[ -n "${SEQ:-}" ] && { for i in $(seq ${SETTLE:-36}); do [ "$(load)" -lt 7 ] && break; sleep 15; done; at "load $(load)"; early booted; }
 [ $KIND = iOS ] && { limit 100 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; [ "$SUITE" = actions ] && limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
 [ $KIND = iOS ] && (while sleep 45; do xcrun simctl io "$UDID" screenshot "$OUT/progress-$(date +%H%M%S).png"; done) > /dev/null 2>&1 & PROGRESS=$!
+if [ "$SUITE" = look ]; then
+  (while sleep 40; do date +%T; uptime; ps -Ao pcpu,comm -r | head -9; done) > "$OUT/top.txt" 2>&1 & TOP=$!
+  APP=$(find build/Build/Products -maxdepth 2 -name SwimSensei.app | head -1); limit 240 xcrun simctl install "$UDID" "$APP"; at "installed ($?) $APP"
+  for page in Home Analyze Watch Settings Login; do
+    args=(-token.unsignedBuildFallback phone-token -firstTab $page); [ $page = Login ] && args=()
+    limit 100 xcrun simctl launch --terminate-running-process "$UDID" com.swimsensei.app "${args[@]}" > /dev/null 2>> "$OUT/boot.txt"; at "launched $page ($?)"
+    for i in 1 2; do sleep 25; limit 60 xcrun simctl io "$UDID" screenshot "$OUT/look-$page-$i.png" > /dev/null 2>&1; done; at "pictures of $page"; early "$page"
+  done
+  kill $TOP
+fi
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
   [ "$SUITE" = swims ] && sleep 20

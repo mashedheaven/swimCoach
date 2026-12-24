@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: app-check-r16
+  group: app-check-r17
   cancel-in-progress: true
 jobs:
   plan:
@@ -32,7 +32,7 @@ jobs:
         run: git checkout d279dc9d39168a0c0530d2aef7fac08a90ddfdce -- mobile
       - run: bash .ci-check/apple.sh ${{ matrix.suite }}
         timeout-minutes: 23
-        env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}', TRACE: '${{ matrix.trace }}', SEQ: '${{ matrix.seq }}',
+        env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}', TRACE: '${{ matrix.trace }}', SEQ: '${{ matrix.seq }}', SETTLE: '${{ matrix.settle }}',
                TOKEN: '${{ github.token }}', NAME: 'apple-${{ matrix.variant }}-${{ matrix.suite }}${{ matrix.tag }}' }
       - if: always()
         run: cp -R ~/ui-out/. out/; for f in "$RUNNER_TEMP"/*.log; do echo "== $f"; tail -c 2500 "$f"; done > out/tails.txt 2>/dev/null; bash .ci-check/publish.sh

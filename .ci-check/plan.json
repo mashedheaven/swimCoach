@@ -2,20 +2,20 @@
  "apple": [
   {
    "variant": "fixed",
-   "suite": "swim",
+   "suite": "look",
    "os": "xcode-27",
    "osv": "27.0",
-   "trace": "log",
    "seq": "1",
-   "tag": "-watchos27-r16"
+   "settle": "12",
+   "tag": "-ios27-r17"
   },
   {
    "variant": "fixed",
-   "suite": "dark",
-   "os": "xcode-27",
-   "osv": "27.0",
+   "suite": "look",
+   "os": "macos-latest",
    "seq": "1",
-   "tag": "-ios27-r16"
+   "settle": "12",
+   "tag": "-ios26-r17"
   }
  ],
  "android": []
