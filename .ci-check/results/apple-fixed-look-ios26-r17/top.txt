@@ -1,0 +1,24 @@
+03:45:22
+ 3:45  up 8 mins, 1 user, load averages: 144.28 163.73 86.97
+ %CPU COMM
+ 21.6 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/provjobd3310372931
+ 13.7 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+  9.6 /System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsViewService.xpc/Contents/MacOS/ShortcutsViewService
+  7.5 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+  7.4 /usr/libexec/diagnosticd
+  4.1 /usr/libexec/diskimagesiod
+  3.5 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager
+  3.1 /System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd
+ps: stdout: Broken pipe
+03:46:02
+ 3:46  up 9 mins, 1 user, load averages: 87.62 146.61 84.21
+ %CPU COMM
+ 95.7 /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/F23688CF-863C-443D-879B-FC6DAAB05A8E/SwimSensei.app/SwimSensei
+ 25.5 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+ 15.7 /usr/libexec/diagnosticd
+ 13.0 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+ 11.0 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+  9.1 /usr/libexec/diskimagesiod
+  7.2 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/SpringBoard.app/SpringBoard
+  6.1 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost
+ps: stdout: Broken pipe
