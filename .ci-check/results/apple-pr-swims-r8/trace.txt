@@ -1,0 +1,6 @@
+01:36:35.490  state 1 -> 2
+01:36:51.576  end(): state 2
+01:36:51.576  session.end() returned, state 2
+01:36:51.603  endCollection done
+01:36:51.622  finishWorkout done
+01:36:51.622  making the session, error: none
