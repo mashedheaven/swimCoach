@@ -1,0 +1,30 @@
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app
+/Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+Touch /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest (in target 'PhoneUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    /usr/bin/touch -c /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-iphonesimulator/PhoneUITests-Runner.app/PlugIns/PhoneUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/swimCoach/swimCoach/build/SDKExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
