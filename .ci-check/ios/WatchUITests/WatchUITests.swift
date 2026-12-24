@@ -121,6 +121,7 @@ final class WatchUITests: XCTestCase {
         guard any("bpm").waitForExistence(timeout: 40) else {
             shot("not-started"); check(any("answering").exists, "\(name): Health is stuck, and the app says so")
             let e = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'answering'")).firstMatch, title = app.staticTexts["Pool length"].firstMatch
+            check(e.exists && e.frame.height > 24, "\(name): the message has two lines (\(e.exists ? Int(e.frame.height) : 0) points high)")
             log("info  \(name), message \(e.exists ? "\(e.frame)" : "none"), picker \(app.pickers.firstMatch.exists ? "\(app.pickers.firstMatch.frame)" : "?"), title \(title.exists ? "\(title.frame)" : "?"), screen \(app.frame.size)")
             return log("info  \(name), not started: \(texts(app))")
         }

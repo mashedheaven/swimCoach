@@ -1,2 +1,0 @@
-Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' passed (38.883 seconds).
-Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' started.

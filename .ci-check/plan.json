@@ -2,11 +2,26 @@
  "apple": [
   {
    "variant": "fixed",
-   "suite": "dark",
-   "os": "xcode-27",
-   "osv": "27.0",
-   "seq": "1",
-   "tag": "-ios27-r14"
+   "suite": "swims",
+   "os": "macos-latest",
+   "device": "40mm",
+   "trace": "log",
+   "tag": "-40mm-r15"
+  },
+  {
+   "variant": "fixed",
+   "suite": "swims",
+   "os": "macos-15",
+   "osv": "11.5",
+   "trace": "log",
+   "tag": "-watchos11-r15"
+  },
+  {
+   "variant": "fixed",
+   "suite": "watch",
+   "os": "macos-latest",
+   "trace": "log",
+   "tag": "-r15"
   }
  ],
  "android": []
