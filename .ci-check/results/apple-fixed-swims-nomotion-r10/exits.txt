@@ -1,0 +1,40 @@
+2026-12-24 02:02:16.710 Df runningboardd[1575:5461] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.swimsensei.app.watchkitapp((null))>:6835] from originator [osservice<com.apple.Carousel>:1569] with description <RBSAssertionDescriptor| "Termination Resistance (forestall upgrade)" ID:1575-1569-291 target:6835 attributes:[
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+2026-12-24 02:02:16.889 Df runningboardd[1575:6b74] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.swimsensei.app.watchkitapp((null))>:6835] from originator [osservice<com.apple.Carousel>:1569] with description <RBSAssertionDescriptor| "Termination Resistance (forestall upgrade)" ID:1575-1569-299 target:6835 attributes:[
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+2026-12-24 02:07:26.833 Df runningboardd[1575:e468] [com.apple.runningboard:ttl] [app<com.swimsensei.app.watchkitapp((null))>:6835] termination reported by launchd (2, 15, 15)
+2026-12-24 02:07:26.834 Df runningboardd[1575:e468] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.app.watchkitapp((null))>:6835]
+2026-12-24 02:07:26.837 Df runningboardd[1575:e74e] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1569] that process [app<com.swimsensei.app.watchkitapp((null))>:6835] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGTERM(15)>>
+2026-12-24 02:07:27.704 Df runningboardd[1575:e74c] [com.apple.runningboard:ttl] [app<com.swimsensei.watchuitests.xctrunner((null))>:6477] termination reported by launchd (0, 0, 0)
+2026-12-24 02:07:27.708 Df runningboardd[1575:e74c] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.watchuitests.xctrunner((null))>:6477]
+2026-12-24 02:07:27.709 Df runningboardd[1575:d582] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1569] that process [app<com.swimsensei.watchuitests.xctrunner((null))>:6477] exited with context <RBSProcessExitContext| voluntary>
+2026-12-24 02:08:06.383 Df runningboardd[1575:f868] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.installcoordinationd>:2161] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.watchuitests.xctrunner">> with context <RBSTerminateContext| explanation:installcoordinationd app:[com.swimsensei.watchuitests.xctrunner/Invalid] uuid:98207D6A-8B96-43F2-B9
+2026-12-24 02:08:06.415 Df runningboardd[1575:e74c] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.watchuitests.xctrunner">>
+2026-12-24 02:08:06.649 Df runningboardd[1575:f86d] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.installcoordinationd>:2161] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.watchuitests.xctrunner">> with context <RBSTerminateContext| explanation:installcoordinationd app:[com.swimsensei.watchuitests.xctrunner/Invalid] uuid:98207D6A-8B96-43F2-B9
+2026-12-24 02:08:06.767 Df runningboardd[1575:f878] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.watchuitests.xctrunner">>
+	"EnablePressuredExit" => <bool: 0x1d68c6530>: false
+		"MTC_CRASH_ON_REPORT" => <string: 0x1032647f0> { length = 1, contents = "1" }
+	"ExitTimeOut" => <int64: 0xa40e870519ea3817>: 1
+ <RBJetsamProperties| tasklimit=0
+2026-12-24 02:08:08.250 Df runningboardd[1575:f868] [com.apple.runningboard:ttl] Assertion 1575-1569-377 (target:[app<com.swimsensei.watchuitests.xctrunner((null))>:23123]) will be created as inactive as originator process has not exited
+2026-12-24 02:08:10.021 Df runningboardd[1575:e74c] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.installcoordinationd>:2161] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.app.watchkitapp">> with context <RBSTerminateContext| explanation:installcoordinationd app:[com.swimsensei.app.watchkitapp/Invalid] uuid:A1F99CD4-4DCB-4803-BC3E-7B35CFF25D6
+2026-12-24 02:08:10.025 Df runningboardd[1575:e74c] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.app.watchkitapp">>
+2026-12-24 02:08:10.161 Df runningboardd[1575:e74c] [com.apple.runningboard:connection] Received termination request from [osservice<com.apple.installcoordinationd>:2161] on <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.app.watchkitapp">> with context <RBSTerminateContext| explanation:installcoordinationd app:[com.swimsensei.app.watchkitapp/Invalid] uuid:A1F99CD4-4DCB-4803-BC3E-7B35CFF25D6
+2026-12-24 02:08:10.220 Df runningboardd[1575:e74c] [com.apple.runningboard:process] Executing termination request for: <RBSProcessPredicate <RBSProcessBundleIdentifierPredicate "com.swimsensei.app.watchkitapp">>
+	"EnablePressuredExit" => <bool: 0x1d68c6530>: false
+		"MTC_CRASH_ON_REPORT" => <string: 0x103367970> { length = 1, contents = "1" }
+	"ExitTimeOut" => <int64: 0xa40e870519ea3817>: 1
+ <RBJetsamProperties| tasklimit=0
+2026-12-24 02:08:11.592 Df runningboardd[1575:f878] [com.apple.runningboard:ttl] Assertion 1575-1569-387 (target:[app<com.swimsensei.app.watchkitapp((null))>:23133]) will be created as inactive as originator process has not exited
+2026-12-24 02:09:43.181 Df runningboardd[1575:12120] [com.apple.runningboard:ttl] [app<com.swimsensei.app.watchkitapp((null))>:23133] termination reported by launchd (2, 15, 15)
+2026-12-24 02:09:43.183 Df runningboardd[1575:12120] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.app.watchkitapp((null))>:23133]
+2026-12-24 02:09:43.186 Df runningboardd[1575:12122] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1569] that process [app<com.swimsensei.app.watchkitapp((null))>:23133] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGTERM(15)>>
+2026-12-24 02:09:43.525 Df runningboardd[1575:12121] [com.apple.runningboard:ttl] [app<com.swimsensei.watchuitests.xctrunner((null))>:23123] termination reported by launchd (0, 0, 0)
+2026-12-24 02:09:43.525 Df runningboardd[1575:12121] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.watchuitests.xctrunner((null))>:23123]
+2026-12-24 02:09:43.526 Df runningboardd[1575:12122] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1569] that process [app<com.swimsensei.watchuitests.xctrunner((null))>:23123] exited with context <RBSProcessExitContext| voluntary>
