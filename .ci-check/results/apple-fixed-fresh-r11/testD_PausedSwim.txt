@@ -1,2 +1,0 @@
-Test Case '-[WatchUITests.WatchUITests testD_PausedSwim]' passed (61.715 seconds).
-Test Case '-[WatchUITests.WatchUITests testD_PausedSwim]' started.

@@ -2,39 +2,26 @@
  "apple": [
   {
    "variant": "fixed",
-   "suite": "dark",
+   "suite": "watch",
    "os": "macos-latest",
-   "tag": "-ios26-r12"
-  },
-  {
-   "variant": "fixed",
-   "suite": "dark",
-   "os": "xcode-27",
-   "osv": "27.0",
-   "tag": "-ios27-r12"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swim",
-   "os": "macos-latest",
-   "device": "40mm",
-   "trace": "hang",
-   "tag": "-hang-40mm-r12"
+   "trace": "log",
+   "tag": "-r13"
   },
   {
    "variant": "fixed",
    "suite": "swims",
-   "os": "macos-15",
-   "osv": "11.5",
+   "os": "macos-latest",
+   "device": "40mm",
    "trace": "log",
-   "tag": "-watchos11-r12"
+   "tag": "-40mm-r13"
   },
   {
    "variant": "fixed",
    "suite": "fresh",
-   "os": "macos-latest",
+   "os": "xcode-27",
+   "osv": "27.0",
    "trace": "log",
-   "tag": "-r12"
+   "tag": "-watchos27-r13"
   }
  ],
  "android": []

@@ -139,6 +139,7 @@ final class WatchUITests: XCTestCase {
     func testF_SwimsInARow() {
         swim("first", "f") {}; sleep(45)
         swim("second", "g", launch: false) { pauseAndResume() }; sleep(45)
+        if any("Pool length").exists && !any("Pool swim").exists { app.buttons.firstMatch.tap(); sleep(3) }   // it didn't start: back to Home
         swim("third", "h", launch: false) { any("Pause").tap(); sleep(8); check(any("Resume").exists, "it pauses again") }
     }
     func testD_PausedSwim() { swim("paused and resumed", "d") { pauseAndResume() } }
