@@ -3,3 +3,7 @@ Xcode 26.6 Build version 17F113 iPhone 17, iOS 26.5, SDK 26.5, 2842ADE0-EA39-4B1
 03:39:36 build exit 0
 03:39:37 interim report: built
 ** TEST BUILD SUCCEEDED **
+03:41:20 booted
+03:41:20 simulator ready
+03:44:34 load 245
+03:44:35 interim report: booted
