@@ -57,8 +57,9 @@ object SwimTracker {
         override fun onExerciseUpdateReceived(update: ExerciseUpdate) {
             var s = _state.value
             // Health Services can deliver a last update or two after end() is done. The swim is saved by then; letting them
-            // through turned the summary back into the "ending" spinner, for good.
-            if (s.phase == LiveSwim.Phase.ENDED || s.phase == LiveSwim.Phase.IDLE) return
+            // through turned the summary back into the "ending" spinner, for good. (Idle with an error is different: start()
+            // failed halfway, but the swim is running, and its next update brings it back on screen.)
+            if (s.phase == LiveSwim.Phase.ENDED || (s.phase == LiveSwim.Phase.IDLE && s.error == null)) return
             val m = update.latestMetrics
             m.getData(DataType.DISTANCE_TOTAL)?.let { s = s.copy(distanceM = it.total) }
             m.getData(DataType.CALORIES_TOTAL)?.let { s = s.copy(calories = it.total) }
