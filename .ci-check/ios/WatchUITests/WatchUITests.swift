@@ -120,6 +120,8 @@ final class WatchUITests: XCTestCase {
         if !any("bpm").exists { allowHealth() }
         guard any("bpm").waitForExistence(timeout: 40) else {
             shot("not-started"); check(any("answering").exists, "\(name): Health is stuck, and the app says so")
+            let e = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'answering'")).firstMatch, title = app.staticTexts["Pool length"].firstMatch
+            log("info  \(name), message \(e.exists ? "\(e.frame)" : "none"), picker \(app.pickers.firstMatch.exists ? "\(app.pickers.firstMatch.frame)" : "?"), title \(title.exists ? "\(title.frame)" : "?"), screen \(app.frame.size)")
             return log("info  \(name), not started: \(texts(app))")
         }
         sleep(8); shot("live"); app.swipeUp(); sleep(2); steps()

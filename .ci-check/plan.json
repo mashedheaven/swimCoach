@@ -17,6 +17,14 @@
   },
   {
    "variant": "fixed",
+   "suite": "swims",
+   "os": "macos-15",
+   "osv": "11.5",
+   "trace": "log",
+   "tag": "-watchos11-r13"
+  },
+  {
+   "variant": "fixed",
    "suite": "fresh",
    "os": "xcode-27",
    "osv": "27.0",
