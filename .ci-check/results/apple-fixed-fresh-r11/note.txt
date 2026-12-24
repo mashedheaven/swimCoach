@@ -1,0 +1,82 @@
+Xcode 16.4 Build version 16F6 Apple Watch Series 10 (46mm), watchOS 11.5, SDK 11.5, 756462CB-FDBE-42EE-9166-3087C208F5D3
+02:19:48 building
+02:20:45 booted
+02:21:46 build exit 0
+** TEST BUILD SUCCEEDED **
+02:21:46 simulator ready
+02:23:47 testC_PlainSwim exit 0
+02:24:36 restarted
+02:26:00 testD_PausedSwim exit 0
+02:26:51 restarted
+02:28:02 testE_EndWhilePaused exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  plain: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  plain: the swim is saved (after 10 s)
+[watch] PASS  plain: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  plain, summary: SwimSensei | Swim saved | 6 m | 0:21 | Pace 5:44 /100m | 2 laps · 7 strokes/lap | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  plain: no way back but Done
+[watch] PASS  plain: Done returns to Home
+[watch] PASS  it pauses
+[watch] PASS  paused and resumed: the clock beside Pause and End runs (0:20, 4 s later 0:25)
+[watch] PASS  paused and resumed: the swim is saved (after 10 s)
+[watch] PASS  paused and resumed: its time is the swim's own (0:25 when tapping End, 0:25 in the summary)
+[watch] info  paused and resumed, summary: SwimSensei | Swim saved | 10 m | 0:25 | Pace 4:09 /100m | 3 laps · 8 strokes/lap | Avg HR 129 bpm | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  paused and resumed: no way back but Done
+[watch] PASS  paused and resumed: Done returns to Home
+[watch] PASS  it pauses again
+[watch] PASS  ended while paused: the clock beside Pause and End stands still while paused (0:17, 4 s later 0:17)
+[watch] PASS  ended while paused: the swim is saved (after 1 s)
+[watch] PASS  ended while paused: its time is the swim's own (0:17 when tapping End, 0:17 in the summary)
+[watch] info  ended while paused, summary: SwimSensei | Swim saved | 13 m | 0:17 | Pace 2:10 /100m | 2 laps · 16 strokes/lap | Avg HR 105 bpm | Synced | Done
+[watch] PASS  ended while paused: no way back but Done
+[watch] PASS  ended while paused: Done returns to Home
+02:22:40.958  start: asking Health
+02:23:08.565  start: Health answered
+02:23:08.571  start: session made, state 1
+02:23:08.579  start: activity started, state 1
+02:23:08.721  start: collecting, state 1
+02:23:08.804  state 1 -> 2
+02:23:29.207  stopping, state 2
+02:23:31.389  state 2 -> 6
+02:23:31.420  waited, state 6
+02:23:31.441  endCollection done
+02:23:39.257  session.end() returned, state 6
+02:23:39.261  saving 20.627519 s, 2 laps
+02:23:39.301  state 6 -> 3
+02:25:06.854  start: asking Health
+02:25:06.873  start: Health answered
+02:25:06.875  start: session made, state 1
+02:25:06.876  start: activity started, state 1
+02:25:06.907  start: collecting, state 1
+02:25:06.933  state 1 -> 2
+02:25:23.349  state 2 -> 4
+02:25:31.761  state 4 -> 2
+02:25:40.370  stopping, state 2
+02:25:42.492  state 2 -> 6
+02:25:42.493  waited, state 6
+02:25:42.531  endCollection done
+02:25:50.399  session.end() returned, state 6
+02:25:50.404  saving 24.944052 s, 3 laps
+02:25:50.460  state 6 -> 3
+02:27:24.070  start: asking Health
+02:27:24.089  start: Health answered
+02:27:24.096  start: session made, state 1
+02:27:24.098  start: activity started, state 1
+02:27:24.146  start: collecting, state 1
+02:27:24.199  state 1 -> 2
+02:27:40.960  state 2 -> 4
+02:27:53.749  stopping, state 4
+02:27:53.775  state 4 -> 6
+02:27:53.853  waited, state 6
+02:27:53.878  endCollection done
+02:27:53.907  Health is done, error: none
+02:27:53.917  session.end() returned, state 6
+02:27:53.924  saving 16.854580 s, 2 laps
+02:27:53.934  state 6 -> 3
+  swim: {"duration_s": 20.627519011497498, "distance_m": 6, "laps": 2, "strokes": 14, "avg_hr": null}
+  swim: {"duration_s": 24.94405210018158, "distance_m": 10, "laps": 3, "strokes": 24, "avg_hr": 129}
+  swim: {"duration_s": 16.85457992553711, "distance_m": 13, "laps": 2, "strokes": 32, "avg_hr": 105.0909090909091}
