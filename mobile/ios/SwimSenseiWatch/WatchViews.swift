@@ -200,14 +200,17 @@ struct PoolSetupView: View {
             }
             .labelsHidden()
             .font(.system(.title3, design: .monospaced))
-            .frame(minHeight: 44, maxHeight: 80)   // makes room for an error message
+            .frame(minHeight: 30, maxHeight: 80)   // makes room for an error message
             Button {
                 Task { await workout.start(poolLength: poolLength); started = workout.phase == .running }
             } label: {
                 Label("Start", systemImage: "play.fill").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
             }
             .tint(Deck.green)
-            if let e = workout.error { Text(e).font(.caption2).foregroundStyle(Deck.red).multilineTextAlignment(.center).layoutPriority(1) }
+            if let e = workout.error {
+                Text(e).font(.caption2).foregroundStyle(Deck.red).multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8).layoutPriority(1)
+            }
         }
         .navigationTitle("Pool length")
         .navigationDestination(isPresented: $started) { LiveWorkoutView() }
@@ -339,7 +342,7 @@ struct SwimSummaryView: View {
                     Label(model.pending > 0 ? "Uploads when online" : "Synced", systemImage: model.pending > 0 ? "arrow.up.circle" : "checkmark")
                         .font(.caption2).foregroundStyle(model.pending > 0 ? Deck.amber : Deck.green)
                     Spacer()
-                    Button("Done") { dismiss() }.font(.footnote.weight(.bold))
+                    Button("Done") { workout.error = nil; dismiss() }.font(.footnote.weight(.bold))
                 }
                 .padding(.top, 4)
             }

@@ -44,9 +44,10 @@ final class WorkoutManager: NSObject, ObservableObject {
     }
 
     func start(poolLength: Double) async {
-        error = nil; session = nil
+        session = nil
         do {
             try await requestAuthorization()
+            error = nil
             let cfg = HKWorkoutConfiguration()
             cfg.activityType = .swimming
             cfg.swimmingLocationType = .pool
