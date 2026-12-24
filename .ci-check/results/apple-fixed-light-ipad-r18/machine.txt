@@ -1,0 +1,9 @@
+Xcode 26.6 Build version 17F113 iPad (A16), iOS 26.5, SDK 26.5, B162E23C-3E15-4C71-AEEE-BEE2161DE1D6
+04:00:56 building
+04:02:54 booted
+04:06:54 build exit 0
+** TEST BUILD SUCCEEDED **
+04:06:54 simulator ready
+04:07:06 appearance set
+04:07:06 clip added
+04:12:52 testLight exit 0
