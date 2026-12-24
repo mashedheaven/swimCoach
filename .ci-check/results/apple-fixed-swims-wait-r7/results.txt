@@ -1,0 +1,7 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] FAIL  swim 1 is saved (waited 75 s)
+[watch] FAIL  swim 2 starts

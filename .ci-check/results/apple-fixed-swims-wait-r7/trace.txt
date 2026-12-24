@@ -1,0 +1,4 @@
+01:23:48.384  state 1 -> 2
+01:24:06.181  end(): state 2
+01:24:17.496  waited, state 2
+01:24:17.540  endCollection done
