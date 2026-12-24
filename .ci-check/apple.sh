@@ -25,8 +25,9 @@ python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
 at "building"; limit 780 xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
 at "build exit $?"; touch "$TMP/built"; early built; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
 wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
-[ -n "${SEQ:-}" ] && { sleep 60; uptime | tee -a "$OUT/machine.txt"; early booted; }
-[ $KIND = iOS ] && { limit 60 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; [ "$SUITE" = actions ] && limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
+load() { uptime | sed 's/.*averages: //; s/[ ,].*//; s/\..*//'; }
+[ -n "${SEQ:-}" ] && { for i in $(seq 36); do [ "$(load)" -lt 7 ] && break; sleep 15; done; at "load $(load)"; early booted; }
+[ $KIND = iOS ] && { limit 100 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; [ "$SUITE" = actions ] && limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
 [ $KIND = iOS ] && (while sleep 45; do xcrun simctl io "$UDID" screenshot "$OUT/progress-$(date +%H%M%S).png"; done) > /dev/null 2>&1 & PROGRESS=$!
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
@@ -34,7 +35,7 @@ for t in $TESTS; do
   [ "$SUITE" = fresh ] && [ "$t" != testC_PlainSwim ] && { xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; limit 300 xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1; sleep 15; at "restarted"; }
   limit ${TEST_LIMIT:-600} xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
     -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$TMP/$t.xcresult" > "$TMP/$t.log" 2>&1
-  at "$t exit $?"; tail -25 "$TMP/$t.log" | cut -c1-300 > "$OUT/$t-tail.txt"
+  at "$t exit $?"; tail -25 "$TMP/$t.log" | cut -c1-300 > "$OUT/$t-tail.txt"; cp -R "$UI/." "$OUT/"; early "$t"
   grep -E "error:|Test Case|crashed|Restarting|Assertion" "$TMP/$t.log" | cut -c1-400 | sort -u | head -30 > "$OUT/$t.txt"; grep -m1 -A12 "crashed" "$TMP/$t.log" >> "$OUT/$t.txt"
 done
 limit 30 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1; kill $PROGRESS 2>/dev/null

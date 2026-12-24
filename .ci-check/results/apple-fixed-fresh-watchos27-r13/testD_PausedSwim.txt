@@ -1,1 +1,0 @@
-Test Case '-[WatchUITests.WatchUITests testD_PausedSwim]' started.

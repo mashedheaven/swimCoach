@@ -1,6 +1,0 @@
-Monitoring boot status for Apple Watch Series 10 (46mm) (756462CB-FDBE-42EE-9166-3087C208F5D3).
-Device already booted, nothing to do.
-
-.ci-check/apple.sh: line 8:  1495 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2> /dev/null; } ) > /dev/null 2>&1
-03:01:27 booted
-.ci-check/apple.sh: line 7:  1573 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2> /dev/null; } ) > /dev/null 2>&1

@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: app-check-r15
+  group: app-check-r16
   cancel-in-progress: true
 jobs:
   plan:
@@ -35,7 +35,7 @@ jobs:
         env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}', TRACE: '${{ matrix.trace }}', SEQ: '${{ matrix.seq }}',
                TOKEN: '${{ github.token }}', NAME: 'apple-${{ matrix.variant }}-${{ matrix.suite }}${{ matrix.tag }}' }
       - if: always()
-        run: for f in "$RUNNER_TEMP"/*.log; do echo "== $f"; tail -c 2500 "$f"; done > out/tails.txt 2>/dev/null; bash .ci-check/publish.sh
+        run: cp -R ~/ui-out/. out/; for f in "$RUNNER_TEMP"/*.log; do echo "== $f"; tail -c 2500 "$f"; done > out/tails.txt 2>/dev/null; bash .ci-check/publish.sh
         env: { TOKEN: '${{ github.token }}', NAME: 'apple-${{ matrix.variant }}-${{ matrix.suite }}${{ matrix.tag }}' }
   android:
     needs: plan

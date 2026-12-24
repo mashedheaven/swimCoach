@@ -1,9 +1,0 @@
-Xcode 27.1 Build version 27A9275 Apple Watch Series 12 (46mm), watchOS 27.0, SDK 27.0, 24EFF48A-4BC4-43AC-880B-BCC4BFA6320C
-02:47:45 building
-02:48:55 booted
-02:50:45 build exit 0
-** TEST BUILD SUCCEEDED **
-02:50:45 simulator ready
-02:53:08 testC_PlainSwim exit 0
-02:54:17 restarted
-03:02:39 testD_PausedSwim exit 65
