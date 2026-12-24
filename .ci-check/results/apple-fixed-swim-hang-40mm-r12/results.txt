@@ -1,0 +1,11 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  plain: the clock beside Pause and End runs (0:15, 4 s later 0:19)
+[watch] PASS  plain: the swim is saved (after 11 s)
+[watch] PASS  plain: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  plain, summary: SwimSensei | Swim saved | 13 m | 0:21 | Pace 2:40 /100m | 2 laps · 17 strokes/lap | Avg HR 116 bpm | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  plain: no way back but Done
+[watch] PASS  plain: Done returns to Home
