@@ -5,7 +5,7 @@ SUITE=$1; ROOT=$PWD; OUT=$ROOT/out; UI=$HOME/ui-out; TMP=$RUNNER_TEMP; mkdir -p 
 cp -R "$HERE/ios/PhoneUITests" "$HERE/ios/WatchUITests" "$HERE/ios/SwimSenseiCI.xcodeproj" mobile/ios/
 SCHEME=PhoneUITests; KIND=iOS; LOOK=light
 at() { echo "$(date +%T) $*" | tee -a "$OUT/machine.txt"; }
-limit() { local s=$1; shift; "$@" & local p=$!; (sleep "$s"; kill "$p" 2>/dev/null && at "stopped after $s s: $1 $2") > /dev/null 2>&1 & local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; return $r; }
+limit() { local s=$1; shift; "$@" & local p=$!; (sleep "$s"; kill "$p" 2>/dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2>/dev/null; }) > /dev/null 2>&1 & local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; return $r; }
 case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
@@ -20,21 +20,22 @@ xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
 [ -z "$UDID" ] && { { cat "$OUT/pick.txt" | tail -3; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPhone" | head -20; } >> "$OUT/machine.txt" 2>&1; python3 "$HERE/note.py" "$OUT/machine.txt" "$SUITE: no simulator"; exit 0; }
 python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
-(xcrun simctl boot "$UDID"; limit 600 xcrun simctl bootstatus "$UDID" -b; at "booted") > "$OUT/boot.txt" 2>&1 & BOOT=$!
+(limit 200 xcrun simctl boot "$UDID"; limit 400 xcrun simctl bootstatus "$UDID" -b; at "booted") > "$OUT/boot.txt" 2>&1 & BOOT=$!
 at "building"; limit 780 xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
 at "build exit $?"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
 wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
-[ $KIND = iOS ] && { xcrun simctl ui "$UDID" appearance $LOOK; xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; }
+[ $KIND = iOS ] && { limit 60 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
+[ $KIND = iOS ] && (while sleep 45; do xcrun simctl io "$UDID" screenshot "$OUT/progress-$(date +%H%M%S).png"; done) > /dev/null 2>&1 & PROGRESS=$!
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
   [ "$SUITE" = swims ] && sleep 20
   [ "$SUITE" = fresh ] && [ "$t" != testC_PlainSwim ] && { xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; limit 300 xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1; sleep 15; at "restarted"; }
   limit ${TEST_LIMIT:-600} xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
     -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$TMP/$t.xcresult" > "$TMP/$t.log" 2>&1
-  at "$t exit $?"
+  at "$t exit $?"; tail -25 "$TMP/$t.log" | cut -c1-300 > "$OUT/$t-tail.txt"
   grep -E "error:|Test Case|crashed|Restarting|Assertion" "$TMP/$t.log" | cut -c1-400 | sort -u | head -30 > "$OUT/$t.txt"; grep -m1 -A12 "crashed" "$TMP/$t.log" >> "$OUT/$t.txt"
 done
-xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1
+limit 30 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1; kill $PROGRESS 2>/dev/null
 [ $KIND = watchOS ] && xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'process IN {"runningboardd", "launchd_sim", "ReportCrash", "carousel"} AND eventMessage CONTAINS[c] "swimsensei"' 2>/dev/null \
   | grep -iE "exit|terminat|jetsam|crash|kill" | cut -c1-420 | tail -40 > "$OUT/exits.txt"
 if [ $KIND = watchOS ]; then

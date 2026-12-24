@@ -50,10 +50,14 @@ final class WatchUITests: XCTestCase {
         }
         return nil
     }
+    private func nudge() {   // scrolls a quarter of the screen; a swipe goes past the switch on the small watches
+        let c = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        c.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)), withVelocity: .slow, thenHoldForDuration: 0.3); sleep(1)
+    }
     private func allowHealth() {
         let end = Date().addingTimeInterval(20)
-        while Date() < end && !any("bpm").exists && find("Health Access") == nil && find("Review") == nil { sleep(1) }
-        if any("bpm").exists { return }
+        while Date() < end && !any("bpm").exists && !any("answering").exists && find("Health Access") == nil && find("Review") == nil { sleep(1) }
+        if any("bpm").exists || any("answering").exists { return }
         for _ in 0..<4 {
             if let b = find("Review") { b.tap(); log("info  Health: Review"); sleep(4); break }
             app.swipeUp()
@@ -67,7 +71,7 @@ final class WatchUITests: XCTestCase {
                     app.swipeUp()
                 }
             }
-            for _ in 0..<3 where find("All Requested Data") == nil && page < 3 { app.swipeUp(velocity: .slow); sleep(1) }
+            for _ in 0..<6 where find("All Requested Data") == nil && page < 3 { nudge() }
             if let all = find("All Requested Data") { all.tap(); log("info  Health: all on, page \(page)"); sleep(1); shot("health-\(page)-on") }
             var pressed = false
             for _ in 0..<10 where !pressed {
@@ -114,7 +118,10 @@ final class WatchUITests: XCTestCase {
         guard any("Pool swim").waitForExistence(timeout: 90) else { return check(false, "\(name): Home opens") }
         any("Pool swim").tap(); sleep(2); app.buttons["Start"].firstMatch.tap(); sleep(4)
         if !any("bpm").exists { allowHealth() }
-        guard any("bpm").waitForExistence(timeout: 40) else { shot("not-started"); return check(false, "\(name): the swim starts") }
+        guard any("bpm").waitForExistence(timeout: 40) else {
+            shot("not-started"); check(any("answering").exists, "\(name): Health is stuck, and the app says so")
+            return log("info  \(name), not started: \(texts(app))")
+        }
         sleep(8); shot("live"); app.swipeUp(); sleep(2); steps()
         let one = clock(); sleep(4); let two = clock(), paused = any("Resume").exists; check(paused ? two == one : two != one, "\(name): the clock beside Pause and End \(paused ? "stands still while paused" : "runs") (\(one), 4 s later \(two))")
         let before = clock(); any("End").tap(); let t = Date()

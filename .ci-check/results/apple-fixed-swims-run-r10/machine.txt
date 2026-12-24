@@ -1,8 +1,0 @@
-Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
-02:11:00 building
-02:11:58 booted
-02:12:34 build exit 0
-** TEST BUILD SUCCEEDED **
-02:12:34 simulator ready
-02:17:29 testF_SwimsInARow exit 0
-02:18:38 testC_PlainSwim exit 0

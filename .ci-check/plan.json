@@ -2,35 +2,39 @@
  "apple": [
   {
    "variant": "fixed",
+   "suite": "dark",
+   "os": "macos-latest",
+   "tag": "-ios26-r12"
+  },
+  {
+   "variant": "fixed",
+   "suite": "dark",
+   "os": "xcode-27",
+   "osv": "27.0",
+   "tag": "-ios27-r12"
+  },
+  {
+   "variant": "fixed",
+   "suite": "swim",
+   "os": "macos-latest",
+   "device": "40mm",
+   "trace": "hang",
+   "tag": "-hang-40mm-r12"
+  },
+  {
+   "variant": "fixed",
    "suite": "swims",
    "os": "macos-15",
    "osv": "11.5",
-   "trace": "textbook",
-   "tag": "-textbook-r11"
+   "trace": "log",
+   "tag": "-watchos11-r12"
   },
   {
    "variant": "fixed",
    "suite": "fresh",
-   "os": "macos-15",
-   "osv": "11.5",
+   "os": "macos-latest",
    "trace": "log",
-   "tag": "-r11"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swims",
-   "os": "macos-15",
-   "osv": "11.5",
-   "trace": "nodata",
-   "tag": "-nodata-r11"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swims",
-   "os": "macos-15",
-   "osv": "11.5",
-   "trace": "open",
-   "tag": "-open-r11"
+   "tag": "-r12"
   }
  ],
  "android": []
