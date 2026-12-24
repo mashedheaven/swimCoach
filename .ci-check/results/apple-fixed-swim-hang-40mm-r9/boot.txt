@@ -1,0 +1,5 @@
+Monitoring boot status for Apple Watch SE 3 (40mm) (79708234-3D6E-400F-A679-B1E818A7B138).
+Device already booted, nothing to do.
+
+01:46:20 booted
+.ci-check/apple.sh: line 7:  1473 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && at "stopped after $s s: $1 $2" ) > /dev/null 2>&1
