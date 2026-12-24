@@ -1,0 +1,9 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the swim is saved (after 10 s)
+[watch] FAIL  first: its time is the swim's own (0:00 when tapping End, 0:17 in the summary)
+[watch] info  Health: no way on; app: Back | Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:54 AM, Disconnected | Disconnected | 1:54 AM | iphone.slash
+[watch] FAIL  plain: the swim starts
