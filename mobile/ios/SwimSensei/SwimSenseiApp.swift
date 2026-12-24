@@ -68,8 +68,8 @@ struct RootView: View {
     }
 }
 
-/// The four tabs under a floating frosted-glass bar. Each tab keeps its own navigation stack alive,
-/// so switching tabs doesn't lose your place (same as TabView).
+/// The four tabs under a floating frosted-glass bar. The system TabView still does the switching: each tab keeps its
+/// place, runs its `.task` again when you come back, and is out of VoiceOver's reach while another tab is open.
 struct DeckTabs: View {
     enum Tab: String, CaseIterable { case home = "Home", analyze = "Analyze", watch = "Watch", settings = "Settings" }
     @State private var tab: Tab = .home
@@ -79,10 +79,12 @@ struct DeckTabs: View {
 
     var body: some View {
         ZStack {
-            page(.home) { DashboardView() }
-            page(.analyze) { AnalyzeView() }
-            page(.watch) { WatchSwimsView() }
-            page(.settings) { SettingsView() }
+            TabView(selection: $tab) {
+                page(.home) { DashboardView() }
+                page(.analyze) { AnalyzeView() }
+                page(.watch) { WatchSwimsView() }
+                page(.settings) { SettingsView() }
+            }
             // Only the bar stays behind the keyboard; the pages still move the field being typed in into view.
             VStack { Spacer(); FloatingTabBar(selection: $tab) }.ignoresSafeArea(.keyboard)
         }
@@ -90,20 +92,8 @@ struct DeckTabs: View {
 
     private func page<Content: View>(_ t: Tab, @ViewBuilder _ content: () -> Content) -> some View {
         NavigationStack { content() }
-            .environment(\.tabIsSelected, tab == t)
-            .opacity(tab == t ? 1 : 0)
-            .allowsHitTesting(tab == t)
-            .accessibilityHidden(tab != t)
-    }
-}
-
-private struct TabIsSelectedKey: EnvironmentKey { static let defaultValue = true }
-
-extension EnvironmentValues {
-    /// False on the tabs behind the one on screen. They stay alive, so `.task` alone wouldn't run again on return.
-    var tabIsSelected: Bool {
-        get { self[TabIsSelectedKey.self] }
-        set { self[TabIsSelectedKey.self] = newValue }
+            .toolbar(.hidden, for: .tabBar)   // FloatingTabBar takes its place
+            .tag(t)
     }
 }
 

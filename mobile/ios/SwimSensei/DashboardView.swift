@@ -2,7 +2,6 @@ import SwiftUI
 
 struct DashboardView: View {
     @EnvironmentObject var session: Session
-    @Environment(\.tabIsSelected) private var tabIsSelected
     @State private var rows: [HistoryRow] = []
     @State private var summary: WatchSummary?
     @State private var error: String?
@@ -76,7 +75,7 @@ struct DashboardView: View {
         .navigationDestination(for: Int.self) { AnalysisDetailView(videoId: $0) }
         .overlay { if loading && rows.isEmpty { ProgressView() } }
         .refreshable { await load() }
-        .task(id: tabIsSelected) { if tabIsSelected { await load() } }
+        .task { await load() }   // again each time you come back to the tab
     }
 
     private func load() async {
