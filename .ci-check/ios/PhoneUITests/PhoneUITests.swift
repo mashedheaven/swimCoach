@@ -138,7 +138,10 @@ final class PhoneUITests: XCTestCase {
         open("Settings"); XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         let field = app.textFields.firstMatch
         func clear() -> Bool { field.exists && field.frame.minY > 30 && field.frame.maxY < (tabFrame("Settings")?.minY ?? 0) - 6 }
-        for _ in 0..<8 where !clear() { app.swipeUp(velocity: .slow); sleep(1) }
+        for _ in 0..<8 where !clear() {
+            let c = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            c.press(forDuration: 0.05, thenDragTo: c.withOffset(CGVector(dx: 0, dy: -110)), withVelocity: .slow, thenHoldForDuration: 0.2); sleep(1)
+        }
         shot("before"); check(clear(), "on its side, the server field can be scrolled clear of the bar"); tap(field.frame); sleep(3); shot("typing")
         let kb = app.keyboards.firstMatch
         if kb.exists {

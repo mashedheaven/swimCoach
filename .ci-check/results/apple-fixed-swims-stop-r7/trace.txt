@@ -1,7 +1,0 @@
-01:25:58.774  state 1 -> 2
-01:26:16.055  end(): state 2
-01:26:26.738  waited, state 2
-01:26:26.755  endCollection done
-01:26:26.771  finishWorkout done
-01:26:26.771  making the session, error: none
-01:26:38.439  state 2 -> 3

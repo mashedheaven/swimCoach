@@ -1,3 +1,0 @@
-Monitoring boot status for Apple Watch Series 11 (46mm) (B982F1AF-20A0-4635-A99D-684D00237B0F).
-Device already booted, nothing to do.
-

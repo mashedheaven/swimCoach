@@ -71,7 +71,7 @@ class H(BaseHTTPRequestHandler):
             return 200, d
         if p == "/api/swim_sessions" and m == "GET": return 200, {"sessions": S["swims"]}
         if p == "/api/swim_sessions":
-            s = {k: v for k, v in body.items() if k != "motion"}; s["id"] = 100 + len(S["swims"]); S["swims"].insert(0, s)
+            s = {k: v for k, v in body.items() if k != "motion"}; LOG.write("  swim: " + json.dumps({k: body.get(k) for k in ("duration_s", "distance_m", "laps", "strokes", "avg_hr")}) + "\n"); s["id"] = 100 + len(S["swims"]); S["swims"].insert(0, s)
             return 201, {"status": "success", "session": s}
         if p == "/api/device/link":
             return (200, {"status": "linked", "device": S["devices"][0]}) if body.get("code") == "ABCDEF" else (404, {"error": "That code is wrong or has expired. Get a new one on the watch."})

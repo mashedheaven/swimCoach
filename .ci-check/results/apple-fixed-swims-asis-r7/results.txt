@@ -1,7 +1,0 @@
-[watch] info  Health: Review
-[watch] info  Health: all on, page 1
-[watch] info  Health: Next
-[watch] info  Health: all on, page 2
-[watch] info  Health: Done
-[watch] PASS  swim 1 is saved (waited 1 s)
-[watch] PASS  swim 1: Done returns to Home

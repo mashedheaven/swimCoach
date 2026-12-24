@@ -4,30 +4,43 @@
    "variant": "fixed",
    "suite": "swims",
    "os": "macos-latest",
+   "trace": "log",
+   "tag": "-r8"
+  },
+  {
+   "variant": "pr",
+   "suite": "swims",
+   "os": "macos-latest",
    "trace": "asis",
-   "tag": "-asis-r7"
+   "tag": "-r8"
   },
   {
    "variant": "fixed",
-   "suite": "swims",
+   "suite": "swim",
    "os": "macos-latest",
-   "trace": "stop",
-   "tag": "-stop-r7"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swims",
-   "os": "macos-latest",
-   "trace": "wait",
-   "tag": "-wait-r7"
+   "trace": "hang",
+   "tag": "-hang-r8"
   },
   {
    "variant": "fixed",
    "suite": "swims",
    "os": "xcode-27",
    "osv": "27.0",
-   "trace": "asis",
-   "tag": "-asis-watchos27-r7"
+   "trace": "log",
+   "tag": "-watchos27-r8"
+  },
+  {
+   "variant": "fixed",
+   "suite": "dark",
+   "os": "xcode-27",
+   "osv": "27.0",
+   "tag": "-ios27-r8"
+  },
+  {
+   "variant": "fixed",
+   "suite": "keyboard",
+   "os": "macos-latest",
+   "tag": "-r8"
   }
  ],
  "android": []

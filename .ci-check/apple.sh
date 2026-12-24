@@ -4,10 +4,14 @@ set -uo pipefail
 SUITE=$1; ROOT=$PWD; OUT=$ROOT/out; UI=$HOME/ui-out; TMP=$RUNNER_TEMP; mkdir -p "$OUT" "$UI"; HERE=$ROOT/.ci-check
 cp -R "$HERE/ios/PhoneUITests" "$HERE/ios/WatchUITests" "$HERE/ios/SwimSenseiCI.xcodeproj" mobile/ios/
 SCHEME=PhoneUITests; KIND=iOS; LOOK=light
+at() { echo "$(date +%T) $*" | tee -a "$OUT/machine.txt"; }
+limit() { local s=$1; shift; "$@" & local p=$!; (sleep "$s"; kill "$p" 2>/dev/null && at "stopped after $s s: $1 $2") > /dev/null 2>&1 & local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; return $r; }
 case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
-  swims) TESTS="testC_Swims"; SCHEME=WatchUITests; KIND=watchOS;;
+  swims) TESTS="testC_PlainSwim testD_PausedSwim testE_EndWhilePaused"; SCHEME=WatchUITests; KIND=watchOS;;
+  swim)  TESTS="testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
+  keyboard) TESTS="testKeyboard";;
   week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;
 esac
 [ -n "${TRACE:-}" ] && python3 "$HERE/trace_watch.py" mobile/ios/SwimSenseiWatch/WorkoutManager.swift "$TRACE"
@@ -15,16 +19,17 @@ xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
 [ -z "$UDID" ] && { { cat "$OUT/pick.txt" | tail -3; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPhone" | head -20; } >> "$OUT/machine.txt" 2>&1; python3 "$HERE/note.py" "$OUT/machine.txt" "$SUITE: no simulator"; exit 0; }
 python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
-(xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b) > "$OUT/boot.txt" 2>&1 & BOOT=$!
-xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
-echo "build exit $?" | tee -a "$OUT/machine.txt"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
-wait $BOOT
+(xcrun simctl boot "$UDID"; limit 600 xcrun simctl bootstatus "$UDID" -b; at "booted") > "$OUT/boot.txt" 2>&1 & BOOT=$!
+at "building"; limit 780 xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
+at "build exit $?"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
+wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
 [ $KIND = iOS ] && { xcrun simctl ui "$UDID" appearance $LOOK; xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; }
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
-  xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
+  [ "$SUITE" = swims ] && sleep 20
+  limit ${TEST_LIMIT:-600} xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
     -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$TMP/$t.xcresult" > "$TMP/$t.log" 2>&1
-  echo "$t exit $?" | tee -a "$OUT/machine.txt"
+  at "$t exit $?"
   grep -E "error:|Test Case|crashed|Restarting|Assertion" "$TMP/$t.log" | cut -c1-400 | sort -u | head -30 > "$OUT/$t.txt"; grep -m1 -A12 "crashed" "$TMP/$t.log" >> "$OUT/$t.txt"
 done
 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1
@@ -35,6 +40,6 @@ if [ $KIND = watchOS ]; then
   xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate '(process == "healthd" OR subsystem == "com.apple.HealthKit") AND (messageType == error OR messageType == fault)' 2>/dev/null | cut -c1-330 | awk '{k=substr($0,60); if (!(k in s)) { s[k]=1; print }}' | tail -70 > "$OUT/health.txt"
 fi
 cp -R "$UI/." "$OUT/"; for f in ~/Library/Logs/DiagnosticReports/SwimSensei*; do [ -f "$f" ] && { echo "$f"; head -c 6000 "$f"; } >> "$OUT/crashes.txt"; done
-kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" "$OUT/trace.txt" 2>/dev/null; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
+kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" "$OUT/trace.txt" 2>/dev/null; grep "swim:" "$OUT/requests.log"; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
 python3 "$HERE/note.py" "$OUT/note.txt" "$SUITE"
 exit 0
