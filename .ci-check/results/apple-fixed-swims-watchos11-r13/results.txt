@@ -1,0 +1,21 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:15, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 11 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 18 m | 0:21 | Pace 1:54 /100m | 2 laps · 20 strokes/lap | Avg HR 121 bpm | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  second: Health is stuck, and the app says so
+[watch] info  second, message (4.0, 194.0, 200.0, 18.0), picker ?, title (104.0, 35.5, 89.0, 20.5), screen (208.0, 248.0)
+[watch] info  second, not started: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
+[watch] info  Health: no way on; app: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start // system: 2:52 AM, Disconnected | Disconnected | iphone.slash | 2:52 AM
+[watch] FAIL  third: Health is stuck, and the app says so
+[watch] info  third, message none, picker ?, title (104.0, 35.5, 89.0, 20.5), screen (208.0, 248.0)
+[watch] info  third, not started: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start
+[watch] PASS  plain: Health is stuck, and the app says so
+[watch] info  plain, message (4.0, 194.0, 200.0, 18.0), picker ?, title (104.0, 35.5, 89.0, 20.5), screen (208.0, 248.0)
+[watch] info  plain, not started: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
