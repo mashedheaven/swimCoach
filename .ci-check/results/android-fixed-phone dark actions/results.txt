@@ -1,0 +1,22 @@
+[dark] PASS  the login screen appears
+[dark] PASS  the clock and battery stand out on the login screen (5.7:1)
+[dark] PASS  logging in opens Home
+[dark] PASS  the clock and battery stand out on Home (5.7:1)
+[dark] PASS  Home starts right under the status bar, without an empty band (title at 72 dp)
+[dark] PASS  "Watch swims" takes one line in its tile
+[dark] PASS  an analysis opens
+[dark] PASS  "Yes, correct" fits on one line at 411 dp wide (20 dp high)
+[dark] PASS  "Wrong stroke?" fits on one line at 411 dp wide (20 dp high)
+[dark] PASS  "Breaststroke" fits on one line as a choice (20 dp high)
+[dark] PASS  "Butterfly" fits on one line as a choice (20 dp high)
+[dark] PASS  the Watch tab lists linked watches
+[dark] PASS  tags and paces each stay on one line at 411 dp wide (Fix first, Watch, 2:07 /100m, 2:00 /100m, 3:02 /100m)
+[dark] PASS  logging out returns to login
+[actions] PASS  a wrong password is explained
+[actions] PASS  confirming the stroke shows it as confirmed
+[actions] PASS  Back returns to Home
+[actions] PASS  a wrong watch code is explained
+[actions] PASS  a successful refresh clears the old error
+[actions] PASS  the right code links the watch
+[actions] FAIL  the finished analysis opens by itself
+[end] info  crashes: none

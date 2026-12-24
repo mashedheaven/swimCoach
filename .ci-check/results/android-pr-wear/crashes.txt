@@ -1,0 +1,60 @@
+12-24 00:28:12.836  1157  1157 F DEBUG   : Process uptime: 0s
+12-24 00:28:12.836  1157  1157 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.sensors-service.multihal
+12-24 00:28:12.836  1157  1157 F DEBUG   : pid: 423, tid: 423, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.sensors-service.multihal <<<
+12-24 00:28:12.836  1157  1157 F DEBUG   : uid: 1000
+12-24 00:28:12.836  1157  1157 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 00:28:12.836  1157  1157 F DEBUG   : Abort message: 'activationOnChangeSensorEvent:231: unexpected sensor type: 26'
+12-24 00:28:12.836  1157  1157 F DEBUG   :     rax 0000000000000000  rbx 00000000000001a7  rcx 00007404f1879424  rdx 0000000000000006
+12-24 00:28:12.836  1157  1157 F DEBUG   :     r8  00007ffd030a0720  r9  00007ffd030a0720  r10 00007ffd030a06e0  r11 0000000000000207
+12-24 00:28:12.836  1157  1157 F DEBUG   :     r12 0000000000000010  r13 000074025e17c700  r14 00000000000001a7  r15 000074025e17c7e0
+12-24 00:28:12.836  1157  1157 F DEBUG   :     rdi 00000000000001a7  rsi 00000000000001a7
+12-24 00:28:12.836  1157  1157 F DEBUG   :     rbp 00007ffd030a0780  rsp 00007ffd030a06e0  rip 00007404f1879424
+12-24 00:28:12.836  1157  1157 F DEBUG   : 14 total frames
+12-24 00:28:12.836  1157  1157 F DEBUG   : backtrace:
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #00 pc 000000000006a424  /apex/com.android.runtime/lib64/bionic/libc.so (abort+196) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #01 pc 000000000000c98d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: c87905705866f7a4b762e2c708c635cd)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #02 pc 000000000000cafb  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: c87905705866f7a4b762e2c708c635cd)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #03 pc 000000000000a4e4  /vendor/lib64/hw/android.hardware.sensors@2.1-impl.ranchu.so (goldfish::MultihalSensors::activationOnChangeSensorEvent(int, android::hardware::sensors::V2_1::SensorInfo const&) const+212) (BuildId: f5255c612c8b0eee4ef094d75bec6597)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #04 pc 0000000000009fd8  /vendor/lib64/hw/android.hardware.sensors@2.1-impl.ranchu.so (goldfish::MultihalSensors::activate(int, bool)+152) (BuildId: f5255c612c8b0eee4ef094d75bec6597)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #05 pc 0000000000015ab2  /vendor/bin/hw/android.hardware.sensors-service.multihal (android::hardware::sensors::V2_1::implementation::SubHalWrapperBase<android::hardware::sensors::V2_0::implementation::ISensorsSubHal>::activate(int, bool)+18) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #06 pc 000000000001112d  /vendor/bin/hw/android.hardware.sensors-service.multihal (android::hardware::sensors::V2_1::implementation::HalProxy::activate(int, bool)+77) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #07 pc 0000000000008bfd  /vendor/bin/hw/android.hardware.sensors-service.multihal (non-virtual thunk to aidl::android::hardware::sensors::implementation::HalProxyAidl::activate(int, bool)+45) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #08 pc 000000000000eb80  /vendor/lib64/android.hardware.sensors-V3-ndk.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+208) (BuildId: cb8c8276e1c696733971df6aa106528d)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #09 pc 00000000000102ae  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+190) (BuildId: 539680657566bf34a24aeb6699b7d097)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #10 pc 0000000000044e32  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1362) (BuildId: c09febca3bf6ce00394dbc9ec4a63b7e)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #11 pc 000000000004ebd3  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+355) (BuildId: c09febca3bf6ce00394dbc9ec4a63b7e)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #12 pc 00000000000083d6  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+502) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.836  1157  1157 F DEBUG   :       #13 pc 0000000000064dc5  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+117) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+12-24 00:28:12.925  1161  1161 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1161 (android.hardwar), pid 1161 (android.hardwar)
+12-24 00:28:12.963  1185  1185 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-24 00:28:12.963  1185  1185 F DEBUG   : Build fingerprint: 'google/sdk_gwear_x86_64/emu64xa:16/BP2A.250605.006.E4/13659021:user/release-keys'
+12-24 00:28:12.963  1185  1185 F DEBUG   : Revision: '0'
+12-24 00:28:12.963  1185  1185 F DEBUG   : ABI: 'x86_64'
+12-24 00:28:12.963  1185  1185 F DEBUG   : Timestamp: 2026-12-24 00:28:12.941097387+0000
+12-24 00:28:12.963  1185  1185 F DEBUG   : Process uptime: 0s
+12-24 00:28:12.963  1185  1185 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.sensors-service.multihal
+12-24 00:28:12.963  1185  1185 F DEBUG   : pid: 1161, tid: 1161, name: android.hardwar  >>> /vendor/bin/hw/android.hardware.sensors-service.multihal <<<
+12-24 00:28:12.963  1185  1185 F DEBUG   : uid: 1000
+12-24 00:28:12.963  1185  1185 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 00:28:12.963  1185  1185 F DEBUG   : Abort message: 'activationOnChangeSensorEvent:231: unexpected sensor type: 26'
+12-24 00:28:12.963  1185  1185 F DEBUG   :     rax 0000000000000000  rbx 0000000000000489  rcx 000078596cf08424  rdx 0000000000000006
+12-24 00:28:12.963  1185  1185 F DEBUG   :     r8  00007ffd347561f0  r9  00007ffd347561f0  r10 00007ffd347561b0  r11 0000000000000207
+12-24 00:28:12.963  1185  1185 F DEBUG   :     r12 0000000000000010  r13 00007856db19d700  r14 0000000000000489  r15 00007856db19d7e0
+12-24 00:28:12.963  1185  1185 F DEBUG   :     rdi 0000000000000489  rsi 0000000000000489
+12-24 00:28:12.963  1185  1185 F DEBUG   :     rbp 00007ffd34756250  rsp 00007ffd347561b0  rip 000078596cf08424
+12-24 00:28:12.963  1185  1185 F DEBUG   : 14 total frames
+12-24 00:28:12.963  1185  1185 F DEBUG   : backtrace:
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #00 pc 000000000006a424  /apex/com.android.runtime/lib64/bionic/libc.so (abort+196) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #01 pc 000000000000c98d  /system/lib64/liblog.so (__android_log_default_aborter+13) (BuildId: c87905705866f7a4b762e2c708c635cd)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #02 pc 000000000000cafb  /system/lib64/liblog.so (__android_log_assert+315) (BuildId: c87905705866f7a4b762e2c708c635cd)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #03 pc 000000000000a4e4  /vendor/lib64/hw/android.hardware.sensors@2.1-impl.ranchu.so (goldfish::MultihalSensors::activationOnChangeSensorEvent(int, android::hardware::sensors::V2_1::SensorInfo const&) const+212) (BuildId: f5255c612c8b0eee4ef094d75bec6597)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #04 pc 0000000000009fd8  /vendor/lib64/hw/android.hardware.sensors@2.1-impl.ranchu.so (goldfish::MultihalSensors::activate(int, bool)+152) (BuildId: f5255c612c8b0eee4ef094d75bec6597)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #05 pc 0000000000015ab2  /vendor/bin/hw/android.hardware.sensors-service.multihal (android::hardware::sensors::V2_1::implementation::SubHalWrapperBase<android::hardware::sensors::V2_0::implementation::ISensorsSubHal>::activate(int, bool)+18) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #06 pc 000000000001112d  /vendor/bin/hw/android.hardware.sensors-service.multihal (android::hardware::sensors::V2_1::implementation::HalProxy::activate(int, bool)+77) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #07 pc 0000000000008bfd  /vendor/bin/hw/android.hardware.sensors-service.multihal (non-virtual thunk to aidl::android::hardware::sensors::implementation::HalProxyAidl::activate(int, bool)+45) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #08 pc 000000000000eb80  /vendor/lib64/android.hardware.sensors-V3-ndk.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+208) (BuildId: cb8c8276e1c696733971df6aa106528d)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #09 pc 00000000000102ae  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+190) (BuildId: 539680657566bf34a24aeb6699b7d097)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #10 pc 0000000000044e32  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1362) (BuildId: c09febca3bf6ce00394dbc9ec4a63b7e)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #11 pc 000000000004ebd3  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+355) (BuildId: c09febca3bf6ce00394dbc9ec4a63b7e)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #12 pc 00000000000083d6  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+502) (BuildId: 351069cc2da958bae0e83e2c43d6c5f9)
+12-24 00:28:12.963  1185  1185 F DEBUG   :       #13 pc 0000000000064dc5  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+117) (BuildId: fcb82240218d1473de1e3d2137c0be35)
