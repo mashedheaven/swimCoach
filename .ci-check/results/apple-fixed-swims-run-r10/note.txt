@@ -1,0 +1,102 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+02:11:00 building
+02:11:58 booted
+02:12:34 build exit 0
+** TEST BUILD SUCCEEDED **
+02:12:34 simulator ready
+02:17:29 testF_SwimsInARow exit 0
+02:18:38 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:19)
+[watch] PASS  first: the swim is saved (after 3 s)
+[watch] PASS  first: its time is the swim's own (0:19 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 0 m | 0:21 | 0 laps | Avg HR 114 bpm | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  it pauses
+[watch] PASS  second: the clock beside Pause and End runs (0:20, 4 s later 0:25)
+[watch] PASS  second: the swim is saved (after 3 s)
+[watch] PASS  second: its time is the swim's own (0:25 when tapping End, 0:25 in the summary)
+[watch] info  second, summary: SwimSensei | Swim saved | 0 m | 0:25 | 0 laps | Avg HR 122 bpm | Synced | Done
+[watch] PASS  second: no way back but Done
+[watch] PASS  second: Done returns to Home
+[watch] PASS  it pauses again
+[watch] PASS  third: the clock beside Pause and End stands still while paused (0:16, 4 s later 0:16)
+[watch] PASS  third: the swim is saved (after 1 s)
+[watch] PASS  third: its time is the swim's own (0:16 when tapping End, 0:16 in the summary)
+[watch] info  third, summary: SwimSensei | Swim saved | 0 m | 0:16 | 0 laps | Avg HR 116 bpm | Synced | Done
+[watch] PASS  third: no way back but Done
+[watch] PASS  third: Done returns to Home
+[watch] PASS  plain: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  plain: the swim is saved (after 3 s)
+[watch] PASS  plain: its time is the swim's own (0:20 when tapping End, 0:20 in the summary)
+[watch] info  plain, summary: SwimSensei | Swim saved | 0 m | 0:20 | 0 laps | Avg HR 118 bpm | Synced | Done
+[watch] PASS  plain: no way back but Done
+[watch] PASS  plain: Done returns to Home
+02:13:31.316  start: asking Health
+02:14:01.756  start: Health answered
+02:14:01.767  start: session made, state 1
+02:14:01.777  start: activity started, state 1
+02:14:01.842  start: collecting, state 1
+02:14:01.944  state 1 -> 2
+02:14:22.300  stopping, state 2
+02:14:24.449  state 2 -> 6
+02:14:24.520  waited, state 6
+02:14:24.536  endCollection done
+02:14:24.548  Health is done, error: none
+02:14:24.632  session.end() returned, state 6
+02:14:24.633  saving 20.520850 s, 0 laps
+02:14:24.633  state 6 -> 3
+02:15:20.346  start: asking Health
+02:15:20.358  start: Health answered
+02:15:20.358  start: session made, state 1
+02:15:20.359  start: activity started, state 1
+02:15:20.409  start: collecting, state 1
+02:15:20.439  state 1 -> 2
+02:15:36.766  state 2 -> 4
+02:15:45.199  state 4 -> 2
+02:15:53.729  stopping, state 2
+02:15:55.821  state 2 -> 6
+02:15:55.884  waited, state 6
+02:15:55.908  endCollection done
+02:15:55.917  Health is done, error: none
+02:15:55.997  session.end() returned, state 6
+02:15:55.998  saving 24.936334 s, 0 laps
+02:15:56.000  state 6 -> 3
+02:16:51.828  start: asking Health
+02:16:51.836  start: Health answered
+02:16:51.837  start: session made, state 1
+02:16:51.837  start: activity started, state 1
+02:16:51.870  start: collecting, state 1
+02:16:51.906  state 1 -> 2
+02:17:08.231  state 2 -> 4
+02:17:20.846  stopping, state 4
+02:17:20.856  state 4 -> 6
+02:17:20.954  waited, state 6
+02:17:20.980  endCollection done
+02:17:20.986  Health is done, error: none
+02:17:21.047  session.end() returned, state 6
+02:17:21.048  saving 16.390440 s, 0 laps
+02:17:21.059  state 6 -> 3
+02:18:07.780  start: asking Health
+02:18:07.793  start: Health answered
+02:18:07.795  start: session made, state 1
+02:18:07.796  start: activity started, state 1
+02:18:07.818  start: collecting, state 1
+02:18:07.841  state 1 -> 2
+02:18:28.281  stopping, state 2
+02:18:30.402  state 2 -> 6
+02:18:30.473  waited, state 6
+02:18:30.488  endCollection done
+02:18:30.495  Health is done, error: none
+02:18:30.579  session.end() returned, state 6
+02:18:30.580  saving 20.482709 s, 0 laps
+02:18:30.581  state 6 -> 3
+  swim: {"duration_s": 20.5208500623703, "distance_m": 0, "laps": 0, "strokes": 0, "avg_hr": 113.81818181818181}
+  swim: {"duration_s": 24.936334013938904, "distance_m": 0, "laps": 0, "strokes": 0, "avg_hr": 122.42944751539004}
+  swim: {"duration_s": 16.390439987182617, "distance_m": 0, "laps": 0, "strokes": 0, "avg_hr": 116.27272727272727}
+  swim: {"duration_s": 20.482709050178528, "distance_m": 0, "laps": 0, "strokes": 0, "avg_hr": 118.0909090909091}
