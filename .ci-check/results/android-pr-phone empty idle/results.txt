@@ -1,0 +1,3 @@
+[empty] FAIL  a new user's Analyses card says it's empty
+[idle] FAIL  with the pictures loaded and nobody touching it, the page stops redrawing (85 frames in 4 s)
+[end] info  crashes: none

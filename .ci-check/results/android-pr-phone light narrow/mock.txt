@@ -1,0 +1,105 @@
+replaying on 5001
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46378)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 41, in handle_any
+    with LOCK: code, obj, *t = self.route(m, p, body, raw)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 55, in route
+    if p.startswith("/api/media/"): return 200, open(os.path.join(HERE, "fixtures", "frame.jpg"), "rb").read(), "image/jpeg"
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/swimCoach/swimCoach/.ci-check/fixtures/frame.jpg'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46394)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 41, in handle_any
+    with LOCK: code, obj, *t = self.route(m, p, body, raw)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 55, in route
+    if p.startswith("/api/media/"): return 200, open(os.path.join(HERE, "fixtures", "frame.jpg"), "rb").read(), "image/jpeg"
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/swimCoach/swimCoach/.ci-check/fixtures/frame.jpg'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46488)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 41, in handle_any
+    with LOCK: code, obj, *t = self.route(m, p, body, raw)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 55, in route
+    if p.startswith("/api/media/"): return 200, open(os.path.join(HERE, "fixtures", "frame.jpg"), "rb").read(), "image/jpeg"
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/swimCoach/swimCoach/.ci-check/fixtures/frame.jpg'
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46500)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 41, in handle_any
+    with LOCK: code, obj, *t = self.route(m, p, body, raw)
+                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/swimCoach/swimCoach/.ci-check/mock.py", line 55, in route
+    if p.startswith("/api/media/"): return 200, open(os.path.join(HERE, "fixtures", "frame.jpg"), "rb").read(), "image/jpeg"
+                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/swimCoach/swimCoach/.ci-check/fixtures/frame.jpg'
+----------------------------------------

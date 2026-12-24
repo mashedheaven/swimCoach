@@ -1,0 +1,28 @@
+build exit 0
+BUILD SUCCESSFUL in 2m 29s
+system-images;android-36;google_apis;x86_64 on pixel_7, booted: 1, Physical size: 1080x2400, Physical density: 420
+Performing Streamed Install
+Success
+[light] PASS  the login screen appears
+[light] PASS  the clock and battery stand out on the login screen (5.7:1)
+[light] PASS  logging in opens Home
+[light] PASS  the clock and battery stand out on Home (5.7:1)
+[light] PASS  an analysis opens
+[light] PASS  "Yes, correct" fits on one line at 411 dp wide (20 dp high)
+[light] PASS  "Wrong stroke?" fits on one line at 411 dp wide (20 dp high)
+[light] PASS  "Breaststroke" fits on one line as a choice (20 dp high)
+[light] PASS  "Butterfly" fits on one line as a choice (20 dp high)
+[light] PASS  the Watch tab lists linked watches
+[light] PASS  logging out returns to login
+[narrow] PASS  the login screen appears
+[narrow] PASS  the clock and battery stand out on the login screen (5.7:1)
+[narrow] PASS  logging in opens Home
+[narrow] PASS  the clock and battery stand out on Home (5.7:1)
+[narrow] PASS  an analysis opens
+[narrow] PASS  "Yes, correct" fits on one line at 360 dp wide (20 dp high)
+[narrow] FAIL  "Wrong stroke?" fits on one line at 360 dp wide (40 dp high)
+[narrow] PASS  "Breaststroke" fits on one line as a choice (20 dp high)
+[narrow] PASS  "Butterfly" fits on one line as a choice (20 dp high)
+[narrow] PASS  the Watch tab lists linked watches
+[narrow] PASS  logging out returns to login
+[end] info  crashes: none

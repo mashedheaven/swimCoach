@@ -1,0 +1,8 @@
+build exit 0
+BUILD SUCCESSFUL in 2m 7s
+system-images;android-36;google_apis;x86_64 on pixel_7, booted: 1, Physical size: 1080x2400, Physical density: 420
+Performing Streamed Install
+Success
+[empty] PASS  a new user's Analyses card says it's empty
+[idle] FAIL  with the pictures loaded and nobody touching it, the page stops redrawing (114 frames in 4 s)
+[end] info  crashes: none

@@ -1,0 +1,15 @@
+build exit 0
+BUILD SUCCESSFUL in 2m 39s
+system-images;android-36;android-wear-signed;x86_64 on wearos_large_round, booted: 1, Physical size: 454x454, Physical density: 320
+Performing Streamed Install
+Success
+[wear] PASS  an unlinked watch shows a pairing code
+[wear] PASS  it opens Home once the code is linked
+[wear] PASS  one swim reads "1 swim"
+[wear] info  Pool swim | Laps · strokes · HR | Last video analysis | 76  Freestyle | Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | Unlink watch | 12:03 // Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | Unlink watch | 12:03 // Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 
+[wear] PASS  a pool swim starts
+[wear] PASS  it pauses
+[wear] FAIL  ending shows the summary
+[wear] FAIL  Done returns to Home
+[wear] FAIL  unlinking goes back to the pairing code
+[end] info  crashes: none
