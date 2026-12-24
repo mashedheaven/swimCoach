@@ -8,7 +8,6 @@ final class PhoneUITests: XCTestCase {
     private let out = URL(fileURLWithPath: (ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] ?? NSTemporaryDirectory()) + "/ui-out")
     private var mode = "light", n = 0
     private let tabs = ["Home", "Analyze", "Watch", "Settings"]
-    private let iPad = (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? "").hasPrefix("iPad")
 
     override func setUp() {
         continueAfterFailure = true
@@ -42,6 +41,16 @@ final class PhoneUITests: XCTestCase {
         let w = app.frame.width
         return nodes().filter { $0.elementType == .button && $0.label == name && $0.frame.width < w / 3 }.map(\.frame).max { $0.minY < $1.minY }
     }
+    /// Scrolls a list row clear of the floating bar before tapping it, as a person would.
+    private func openRow(_ part: String) {
+        for _ in 0..<8 {
+            guard let row = nodes().filter({ $0.label.contains(part) && !$0.frame.isEmpty }).map(\.frame).max(by: { $0.width < $1.width }) else { app.swipeUp(velocity: .slow); sleep(1); continue }
+            if row.midY < (tabFrame("Settings")?.minY ?? app.frame.height) - 30 { tap(row); return }
+            let c = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            c.press(forDuration: 0.05, thenDragTo: c.withOffset(CGVector(dx: 0, dy: -160)), withVelocity: .slow, thenHoldForDuration: 0.2); sleep(1)
+        }
+        log("info  no row with \(part) found")
+    }
     private func open(_ name: String) { if let f = tabFrame(name) { tap(f) } else { log("info  no \(name) tab found") }; sleep(3) }
 
     /// Everything in the page with this title.
@@ -65,17 +74,6 @@ final class PhoneUITests: XCTestCase {
         else { return check(false, "\(name): no text found at the end") }
         check(last.frame.maxY <= bar + 1, "\(name): its end scrolls clear of the tab bar (text ends at \(Int(last.frame.maxY)), bar starts at \(Int(bar)): \"\(last.label.prefix(50))\")")
     }
-    /// iOS offers to save the password in a sheet that belongs to another process, so tap where "Not Now" is drawn.
-    private func dismissPasswordPrompt() {
-        let bar = app.buttons.matching(NSPredicate(format: "label == 'Analyze'")).firstMatch, end = Date().addingTimeInterval(12)
-        while Date() < end && bar.isHittable { usleep(400_000) }
-        if bar.isHittable { return }
-        shot("password-prompt")
-        for (x, y) in [(0.315, 0.626), (0.5, 0.93), (0.3, 0.93), (0.5, 0.88), (0.3, 0.58)] where !bar.isHittable {
-            app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap(); sleep(2)
-        }
-        if !bar.isHittable { check(false, "(test setup) the password prompt closes") }
-    }
     private func start(_ m: String, signedIn: Bool) {
         mode = m; XCUIDevice.shared.orientation = .portrait
         app.launchArguments = signedIn ? ["-token.unsignedBuildFallback", "phone-token"] : []
@@ -90,17 +88,17 @@ final class PhoneUITests: XCTestCase {
         let bar = app.tabBars.firstMatch
         check(!(bar.exists && bar.isHittable), "only the app's own tab bar shows \(where_)")
     }
-    private func logIn(_ m: String) {
-        start(m, signedIn: false)
-        check(any("Your AI swim coach").waitForExistence(timeout: 20), "the login screen appears"); shot("login")
+    /// Last, because iOS then offers to save the password in a sheet over the app.
+    private func logIn() {
+        check(any("Your AI swim coach").waitForExistence(timeout: 20), "logging out returns to login"); shot("login")
         let email = app.textFields.element(boundBy: 0), pw = app.secureTextFields.firstMatch
         email.tap(); email.typeText("test@example.com"); pw.tap(); pw.typeText("Test1234\n"); sleep(1)
         if let b = nodes().filter({ $0.elementType == .button && $0.label == "Log in" }).map(\.frame).max(by: { $0.minY < $1.minY }) { tap(b) }
-        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); dismissPasswordPrompt()
+        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); sleep(2); shot("logged-in")
     }
 
     private func walkthrough(_ m: String) {
-        if iPad { start(m, signedIn: true) } else { logIn(m) }     // an iPad draws the password prompt somewhere else
+        start(m, signedIn: true)
         sleep(1); shot("home"); checkOneTabBar("on Home")
         let behind = nodes().filter { ["Choose a video", "Link a watch", "Save and test"].contains($0.label) }.map(\.label)
         check(behind.isEmpty, "VoiceOver on Home doesn't reach the other tabs (found: \(behind.isEmpty ? "nothing" : behind.joined(separator: ", ")))")
@@ -108,7 +106,7 @@ final class PhoneUITests: XCTestCase {
         for _ in 0..<5 { app.swipeDown(velocity: .fast) }
 
         // An analysis, opened from the list (a pushed page).
-        any("freestyle_with_watch").tap()
+        openRow("freestyle_with_watch")
         check(any("Normal postures").waitForExistence(timeout: 15), "an analysis opens"); sleep(4); shot("analysis")
         for i in 2...4 { app.swipeUp(); sleep(1); shot("analysis-\(i)") }
         let title = nodes().first { $0.elementType == .navigationBar && $0.identifier.contains("freestyle") }?.identifier ?? "?"
@@ -128,8 +126,7 @@ final class PhoneUITests: XCTestCase {
         open("Analyze"); shot("analyze"); checkEndClearsBar("Analyse a swim", "analyze")
         open("Settings"); shot("settings"); checkEndClearsBar("Settings", "settings")
         for _ in 0..<3 { app.swipeDown(velocity: .fast) }
-        app.buttons["Log out"].firstMatch.tap()
-        check(any("Your AI swim coach").waitForExistence(timeout: 10), "logging out returns to login")
+        app.buttons["Log out"].firstMatch.tap(); logIn()
     }
 
     func testDark() { walkthrough("dark") }
@@ -154,7 +151,7 @@ final class PhoneUITests: XCTestCase {
     /// Correcting, confirming, linking a watch, and analysing a clip from Photos.
     func testActions() {
         start("actions", signedIn: true)
-        any("freestyle_with_watch").tap(); _ = any("Normal postures").waitForExistence(timeout: 15); sleep(2)
+        openRow("freestyle_with_watch"); _ = any("Normal postures").waitForExistence(timeout: 15); sleep(2)
         any("Wrong stroke?").tap(); sleep(2); shot("which-stroke")
         check(app.buttons["Butterfly"].firstMatch.exists, "\"Wrong stroke?\" offers the other strokes")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.13)).tap(); sleep(2)

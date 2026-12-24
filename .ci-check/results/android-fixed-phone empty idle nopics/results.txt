@@ -1,4 +1,0 @@
-[empty] PASS  a new user's Analyses card says it's empty
-[idle] PASS  with the pictures loaded and nobody touching it, the page stops redrawing (0 frames in 4 s)
-[nopics] PASS  with the pictures missing and nobody touching it, the page stops redrawing (0 frames in 4 s)
-[end] info  crashes: none

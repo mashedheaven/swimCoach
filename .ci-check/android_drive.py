@@ -137,7 +137,7 @@ def actions():
     for q in ("Add", "Done", "Select"):
         if (b := find(q)) and not find("Analyse a swim"): tap(b)
     wait("Analyse a swim"); time.sleep(1); shot("picked")
-    tap(next((x for x in nodes() if x["cls"] == "CheckBox"), None)); swipe()
+    tap(max((x for x in nodes() if x["cls"] == "CheckBox"), key=lambda x: x["box"][1], default=None)); shot("consent"); swipe()
     tap(find("Analyse", lowest=True, exact=True)); time.sleep(2); shot("analysing")
     check(bool(wait("Technique", 45)), "the finished analysis opens by itself"); shot("analysed")
 
