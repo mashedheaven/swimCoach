@@ -1,0 +1,12 @@
+02:50:41.500  start: asking Health
+02:51:19.237  start: Health answered
+02:51:19.261  start: session made, state 1
+02:51:19.284  start: activity started, state 1
+02:51:19.640  start: collecting, state 1
+02:51:19.903  state 1 -> 2
+02:51:40.600  state 2 -> 4
+02:51:44.392  state 4 -> 2
+02:51:47.004  stopping, state 2
+02:51:52.455  waited, state 2
+02:51:52.517  endCollection done
+02:51:57.803  saving 23.918797 s, 2 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
