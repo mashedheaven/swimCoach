@@ -1,0 +1,25 @@
+    t =    32.56s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    32.56s     Find the Any (First Match)
+    t =    32.58s     Check for interrupting elements affecting "Done" Button
+    t =    32.59s         Wait for com.apple.Carousel to idle
+    t =    32.61s     Synthesize event
+    t =    32.90s     Wait for com.swimsensei.app.watchkitapp to idle
+    t =    37.15s Checking existence of `Any (First Match)`
+    t =    37.20s Tear Down
+Test Case '-[WatchUITests.WatchUITests testC_PlainSwim]' passed (37.412 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 03:08:29.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.412 (37.413) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 03:08:29.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.412 (37.414) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 03:08:29.871.
+	 Executed 1 test, with 0 failures (0 unexpected) in 37.412 (37.416) seconds
+2026-12-24 03:08:30.362 xcodebuild[20859:57454] [MT] IDETestOperationsObserverDebug: 42.950 elapsed -- Testing started completed.
+2026-12-24 03:08:30.362 xcodebuild[20859:57454] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:08:30.362 xcodebuild[20859:57454] [MT] IDETestOperationsObserverDebug: 42.950 sec, +42.950 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testC_PlainSwim.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
