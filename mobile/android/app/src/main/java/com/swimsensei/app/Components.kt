@@ -141,7 +141,7 @@ fun StatRow(tiles: @Composable RowScope.() -> Unit) {
 @Composable
 fun RowScope.StatTile(title: String, value: String, hint: String? = null) {
     Column(
-        Modifier.weight(1f).fillMaxHeight().background(Tonal, RoundedCornerShape(20.dp)).padding(14.dp),
+        Modifier.weight(1f).fillMaxHeight().background(Tonal, RoundedCornerShape(20.dp)).padding(horizontal = 12.dp, vertical = 14.dp),
     ) {
         Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = Ink, maxLines = 1)
         Text(title, style = MaterialTheme.typography.labelMedium, color = Color(0xFF22404C))
