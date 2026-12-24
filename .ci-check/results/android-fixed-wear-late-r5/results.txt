@@ -1,0 +1,15 @@
+[wear] PASS  an unlinked watch shows a pairing code
+[wear] PASS  it opens Home once the code is linked
+[wear] PASS  one swim reads "1 swim"
+[wear] info  SwimSensei | Pool swim | Laps · strokes · HR | Last video analysis | 77  Freestyle | Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | 1:08 // 77  Freestyle | Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | Unlink watch | 1:08 // Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push 
+[wear] PASS  first swim: starts
+[wear] PASS  first swim: pauses
+[wear] PASS  first swim: ending shows the summary, and it stays
+[wear] PASS  first swim: Done returns to Home
+[wear] PASS  second swim: starts
+[wear] PASS  second swim: pauses
+[wear] PASS  second swim: ending shows the summary, and it stays
+[wear] PASS  second swim: Done returns to Home
+[wear] info  state changes: update 'USER_STARTING' while STARTING / update 'ACTIVE' while ACTIVE / update 'USER_PAUSING' while ACTIVE / update 'USER_PAUSED' while ACTIVE / update 'USER_PAUSED' while PAUSED / update 'USER_RESUMING' while PAUSED / update 'ACTIVE' while ACTIVE / update 'ENDING' while ENDING / update 'ENDED' while ENDING / end() finished: ENDED / update 'ENDING' while ENDED / update 'ENDED' while ENDED / after the late updates: ENDED / update 'USER_STARTING' while ACTIVE / update 'ACTIVE' while ACTIVE / update 'USER_PAUSING' while ACTIVE / update 'USER_PAUSED' while ACTIVE / update 'USER_PAUSED' while PAUSED / end() finished: ENDED / update 'ENDING' while ENDED / update 'ENDED' while ENDED / update 'ENDING' while ENDED / update 'ENDED' while ENDED / after the late updates: ENDED
+[wear] PASS  unlinking goes back to the pairing code
+[end] info  crashes: none
