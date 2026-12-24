@@ -8,6 +8,7 @@ final class PhoneUITests: XCTestCase {
     private let out = URL(fileURLWithPath: (ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] ?? NSTemporaryDirectory()) + "/ui-out")
     private var mode = "light", n = 0
     private let tabs = ["Home", "Analyze", "Watch", "Settings"]
+    private let iPad = (ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? "").hasPrefix("iPad")
 
     override func setUp() {
         continueAfterFailure = true
@@ -43,7 +44,7 @@ final class PhoneUITests: XCTestCase {
     }
     private func open(_ name: String) { if let f = tabFrame(name) { tap(f) } else { log("info  no \(name) tab found") }; sleep(3) }
 
-    /// Everything in the page with this title. Each tab keeps its own navigation stack alive behind the one on screen.
+    /// Everything in the page with this title.
     private func page(_ title: String) -> [Snap] {
         guard let root = try? app.snapshot() else { return [] }
         var found: [Snap] = []
@@ -85,13 +86,22 @@ final class PhoneUITests: XCTestCase {
 
     // MARK: tests
 
-    private func walkthrough(_ m: String) {
+    private func checkOneTabBar(_ where_: String) {
+        let bar = app.tabBars.firstMatch
+        check(!(bar.exists && bar.isHittable), "only the app's own tab bar shows \(where_)")
+    }
+    private func logIn(_ m: String) {
         start(m, signedIn: false)
         check(any("Your AI swim coach").waitForExistence(timeout: 20), "the login screen appears"); shot("login")
         let email = app.textFields.element(boundBy: 0), pw = app.secureTextFields.firstMatch
         email.tap(); email.typeText("test@example.com"); pw.tap(); pw.typeText("Test1234\n"); sleep(1)
         if let b = nodes().filter({ $0.elementType == .button && $0.label == "Log in" }).map(\.frame).max(by: { $0.minY < $1.minY }) { tap(b) }
-        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); dismissPasswordPrompt(); sleep(1); shot("home")
+        check(any("Hi Alex").waitForExistence(timeout: 20), "logging in opens Home"); dismissPasswordPrompt()
+    }
+
+    private func walkthrough(_ m: String) {
+        if iPad { start(m, signedIn: true) } else { logIn(m) }     // an iPad draws the password prompt somewhere else
+        sleep(1); shot("home"); checkOneTabBar("on Home")
         let behind = nodes().filter { ["Choose a video", "Link a watch", "Save and test"].contains($0.label) }.map(\.label)
         check(behind.isEmpty, "VoiceOver on Home doesn't reach the other tabs (found: \(behind.isEmpty ? "nothing" : behind.joined(separator: ", ")))")
         checkEndClearsBar("SwimSensei", "home")
@@ -102,7 +112,9 @@ final class PhoneUITests: XCTestCase {
         check(any("Normal postures").waitForExistence(timeout: 15), "an analysis opens"); sleep(4); shot("analysis")
         for i in 2...4 { app.swipeUp(); sleep(1); shot("analysis-\(i)") }
         let title = nodes().first { $0.elementType == .navigationBar && $0.identifier.contains("freestyle") }?.identifier ?? "?"
-        checkEndClearsBar(title, "analysis")
+        checkEndClearsBar(title, "analysis"); checkOneTabBar("on an analysis")
+        open("Settings"); open("Home")
+        check(nodes().contains { $0.elementType == .navigationBar && $0.identifier == title }, "Home still shows the open analysis after a look at another tab"); shot("analysis-kept")
         app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(3)
 
         // Coming back to a tab reloads it, as the system tab bar did.

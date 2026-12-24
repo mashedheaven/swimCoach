@@ -58,6 +58,11 @@ def swipe(up=True, frac=0.45):
 def to_end(k=9):
     for _ in range(k): swipe(frac=0.55)
 def lum(c): f = lambda v: v / 12.92 if (v := v / 255) <= .04045 else ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+SEEN = {}
+def remember():
+    """Keeps the greatest height seen for the short labels that must stay on one line."""
+    for x in nodes() or []:
+        if re.fullmatch(r"Fix first|Watch|On target|\d+:\d\d /100m", x["label"]): SEEN[x["label"]] = max(SEEN.get(x["label"], 0), (x["box"][3] - x["box"][1]) / density())
 def one_line(label, where):
     x = find(label); h = (x["box"][3] - x["box"][1]) / density() if x else 0
     check(bool(x) and h < 30, f"\"{label}\" fits on one line {where} ({h:.0f} dp high)")
@@ -79,9 +84,13 @@ def status_bar(img, where):
 
 
 def walkthrough(name, dark=False):
-    global part; part = name
+    global part; part = name; SEEN.clear()
     check(bool(phone_start(dark)), "the login screen appears"); status_bar(shot("login"), "on the login screen"); phone_login()
     check(bool(wait("Hi Alex")), "logging in opens Home"); time.sleep(1); status_bar(shot("home"), "on Home")
+    t = find("SwimSensei"); top = t["box"][1] / density() if t else 999
+    check(top < 100, f"Home starts right under the status bar, without an empty band (title at {top:.0f} dp)")
+    tiles = [find(q) for q in ("Sessions", "Average", "Watch swims")]
+    check(all(tiles) and tiles[2]["box"][3] - tiles[2]["box"][1] < 24 * density(), "\"Watch swims\" takes one line in its tile")
     to_end(); shot("home-end"); [swipe(False) for _ in range(6)]
     for _ in range(4):
         if (row := find("freestyle_with_watch")): break
@@ -90,10 +99,12 @@ def walkthrough(name, dark=False):
     for q in ("Yes, correct", "Wrong stroke?"): one_line(q, f"at {size()[0] / density():.0f} dp wide")
     tap(find("Wrong stroke?")); shot("which-stroke")
     for q in ("Breaststroke", "Butterfly"): one_line(q, "as a choice")
-    for i in range(2, 6): swipe(); shot(f"analysis-{i}")
+    for i in range(2, 6): swipe(); shot(f"analysis-{i}"); remember()
     to_end(6); shot("analysis-end")
     tap(find("Home", lowest=True)); wait("Hi Alex"); tap(find("Watch", lowest=True, exact=True))
-    check(bool(wait("Linked devices")), "the Watch tab lists linked watches"); shot("watch"); swipe(); shot("watch-2"); to_end(5); shot("watch-end")
+    check(bool(wait("Linked devices")), "the Watch tab lists linked watches"); shot("watch"); swipe(); shot("watch-2"); remember(); swipe(); remember(); to_end(5); shot("watch-end"); remember()
+    tall = {k: round(v) for k, v in SEEN.items() if v >= 30}
+    check(not tall and len(SEEN) > 2, f"tags and paces each stay on one line at {size()[0] / density():.0f} dp wide ({'too tall: ' + str(tall) if tall else ', '.join(SEEN)})")
     tap(find("Analyze", lowest=True, exact=True)); wait("Analyse a swim"); shot("analyze")
     tap(find("Settings", lowest=True, exact=True)); wait("Account"); shot("settings")
     tap(find("Log out")); check(bool(wait("Your AI swim coach")), "logging out returns to login")
@@ -137,10 +148,10 @@ def empty():
     check(find("Nothing here yet") is not None, "a new user's Analyses card says it's empty")
 
 
-def idle():
-    """Does the analysis page come to rest once its pictures have loaded? If not, it keeps redrawing and costs battery."""
-    global part; part = "idle"
-    phone_start(); phone_login(); wait("Hi Alex"); time.sleep(1)
+def idle(pictures=True):
+    """Does the analysis page come to rest once its pictures have loaded (or failed)? If not, it keeps redrawing and costs battery."""
+    global part; part = "idle" if pictures else "nopics"
+    phone_start(); None if pictures else mock("nopics"); phone_login(); wait("Hi Alex"); time.sleep(1)
     for _ in range(4):
         if (row := find("freestyle_with_watch")): break
         swipe()
@@ -151,7 +162,7 @@ def idle():
         swipe(frac=0.3)
     time.sleep(3); shot("frames"); sh(f"dumpsys gfxinfo {PKG} reset"); time.sleep(4)
     k = int((re.search(r"Total frames rendered: (\d+)", sh(f"dumpsys gfxinfo {PKG}")) or [0, -1])[1])
-    check(0 <= k < 30, f"with the pictures loaded and nobody touching it, the page stops redrawing ({k} frames in 4 s)")
+    check(0 <= k < 30, f"with the pictures {'loaded' if pictures else 'missing'} and nobody touching it, the page stops redrawing ({k} frames in 4 s)")
 
 
 def wear():
@@ -164,19 +175,25 @@ def wear():
     for i in range(2, 6): swipe(frac=0.35); shot(f"home-{i}"); seen += " | ".join(x["label"] for x in nodes() or [] if x["label"]) + "\n"
     check("1 swim ·" in seen, "one swim reads \"1 swim\""); log("info  " + seen.replace("\n", " // ")[:600])
     for _ in range(6): swipe(False, 0.4)
-    tap(find("Pool swim")); wait("Pool length"); shot("pool-length")
     sh("am broadcast -a whs.USE_SYNTHETIC_PROVIDERS com.google.android.wearable.healthservices")
-    tap(find("25 m")); time.sleep(6); sh("am broadcast -a whs.synthetic.user.START_SWIMMING com.google.android.wearable.healthservices"); shot("after-start")
-    if wait("bpm", 30):
-        time.sleep(15); shot("live"); check(True, "a pool swim starts")
-        tap(find("Pause")); check(bool(wait("Paused", 15)), "it pauses"); shot("paused"); tap(find("Resume")); time.sleep(2)
-        tap(find("End swim")); check(bool(wait("Swim saved", 40)), "ending shows the summary"); time.sleep(3); shot("summary")
+    for swim in ("first", "second"):       # the second is ended while paused
+        tap(find("Pool swim")); wait("Pool length"); shot("pool-length")
+        tap(find("25 m")); time.sleep(6); sh("am broadcast -a whs.synthetic.user.START_SWIMMING com.google.android.wearable.healthservices"); shot("after-start")
+        if not wait("bpm", 30): check(False, f"{swim} swim: starts"); break
+        time.sleep(15 if swim == "first" else 4); shot("live"); check(True, f"{swim} swim: starts")
+        tap(find("Pause")); check(bool(wait("Paused", 15)), f"{swim} swim: pauses"); shot("paused")
+        if swim == "first": tap(find("Resume")); time.sleep(2)
+        tap(find("End swim")); time.sleep(1); ok = bool(wait("Swim saved", 25)); time.sleep(8)
+        check(ok and bool(find("Swim saved")), f"{swim} swim: ending shows the summary, and it stays"); shot("summary")
         for i in range(2, 4): swipe(frac=0.35); shot(f"summary-{i}")
+        d = None
         for _ in range(4):
             if (d := find("Done")): break
             swipe(frac=0.35)
-        tap(d); check(bool(wait("Pool swim", 20)), "Done returns to Home")
-    else: log("info  the swim didn't start in this emulator")
+        tap(d); check(bool(wait("Pool swim", 20)), f"{swim} swim: Done returns to Home")
+        if not d: break
+    trace = [l.split("SwimPhase:")[-1].strip() for l in adb("logcat", "-d", "-s", "SwimPhase").decode(errors="replace").splitlines() if "SwimPhase:" in l]
+    log("info  state changes: " + " / ".join(a for a, b in zip(trace, [None] + trace) if a != b)[:900])
     for _ in range(8):
         if (u := find("Unlink watch")) and u["box"][3] < size()[1] * 0.85: break
         swipe(frac=0.35)
@@ -194,7 +211,7 @@ else:
     for p in PARTS:
         if p == "narrow": sh("wm density 480")      # 360 dp wide, a common Android width
         {"light": lambda: run(walkthrough, "light"), "dark": lambda: run(walkthrough, "dark", dark=True), "narrow": lambda: run(walkthrough, "narrow"),
-         "actions": lambda: run(actions), "empty": lambda: run(empty), "idle": lambda: run(idle)}[p]()
+         "actions": lambda: run(actions), "empty": lambda: run(empty), "idle": lambda: run(idle), "nopics": lambda: run(idle, False)}[p]()
         if p == "narrow": sh("wm density reset")
 crash = adb("logcat", "-d", "-b", "crash").decode(errors="replace").splitlines()
 part = "end"; log("info  crashes: " + (" / ".join(l for l in crash if "FATAL" in l or "Exception" in l)[:800] or "none"))

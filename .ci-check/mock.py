@@ -13,7 +13,7 @@ WATCH = "watch-token"   # the phone signs in with the recorded token, a linked w
 
 def reset(empty=False):
     S.clear()
-    S.update(summary=0, polls=0, link_after=3, revoked=False, down=False, job=0, confirmed={},
+    S.update(summary=0, polls=0, link_after=3, revoked=False, down=False, nopics=False, job=0, confirmed={},
              videos=[] if empty else fx("videos")["videos"], swims=[] if empty else fx("swim_sessions")["sessions"],
              devices=[] if empty else fx("devices")["devices"])
 
@@ -47,11 +47,13 @@ class H(BaseHTTPRequestHandler):
             if p == "/__empty": reset(empty=True); return 200, {}
             if p == "/__down": S["down"] = True; return 200, {}
             if p == "/__up": S["down"] = False; return 200, {}
+            if p == "/__nopics": S["nopics"] = True; return 200, {}
             if p == "/__state": return 200, {k: S[k] for k in ("summary", "polls", "revoked")}
         if S["down"]: return 503, {"error": "The server is having a rest"}
         if p == "/api/login":
             ok = body.get("email") == "test@example.com" and body.get("password") == "Test1234"
             return (200, fx("login")) if ok else (401, {"error": "Wrong email or password"})
+        if p.startswith("/api/media/") and S["nopics"]: return 404, {"error": "Not found"}
         if p.startswith("/api/media/"): return 200, open(os.path.join(HERE, "fixtures", "frame.jpg"), "rb").read(), "image/jpeg"
         if p == "/api/device/code": S.update(polls=0, revoked=False); return 200, fx("device_code")
         if p == "/api/device/token":

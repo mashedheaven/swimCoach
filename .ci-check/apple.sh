@@ -11,10 +11,10 @@ case $SUITE in
 esac
 xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
-[ -z "$UDID" ] && { cat "$OUT/pick.txt"; xcrun simctl list runtimes > "$OUT/runtimes.txt"; exit 0; }
+[ -z "$UDID" ] && { { cat "$OUT/pick.txt" | tail -3; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPhone" | head -20; } >> "$OUT/machine.txt" 2>&1; python3 "$HERE/note.py" "$OUT/machine.txt" "$SUITE: no simulator"; exit 0; }
 python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
 (xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b) > "$OUT/boot.txt" 2>&1 & BOOT=$!
-xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build > "$TMP/build.log" 2>&1
+xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
 echo "build exit $?" | tee -a "$OUT/machine.txt"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
 wait $BOOT
 [ $KIND = iOS ] && { xcrun simctl ui "$UDID" appearance $LOOK; xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; }

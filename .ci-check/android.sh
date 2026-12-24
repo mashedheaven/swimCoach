@@ -9,6 +9,7 @@ case $SUITE in
   phone) MOD=app;  IMG="system-images;android-36;google_apis;x86_64";  DEV=pixel_7;;
   wear)  MOD=wear; IMG="system-images;android-36;android-wear-signed;x86_64"; DEV=wearos_large_round;;
 esac
+[ $SUITE = wear ] && python3 "$HERE/trace_phase.py" mobile/android/wear/src/main/java/com/swimsensei/wear/SwimTracker.kt | tee -a "$OUT/machine.txt"
 (cd mobile/android && ./gradlew --no-daemon :$MOD:assembleDebug > "$TMP/build.log" 2>&1; echo "build exit $?" >> "$OUT/machine.txt") & BUILD=$!
 BT=$SDK/cmdline-tools/latest/bin; (yes 2>/dev/null | $BT/sdkmanager --install "$IMG" emulator platform-tools) > "$TMP/sdk.log" 2>&1; tail -c 600 "$TMP/sdk.log" > "$OUT/sdk.txt"
 echo no | $BT/avdmanager create avd -n t -k "$IMG" -d $DEV --force >> "$OUT/sdk.txt" 2>&1
