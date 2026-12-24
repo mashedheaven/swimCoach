@@ -1,0 +1,6 @@
+phase log and late updates added, and the first start fails halfway
+build exit 0
+BUILD SUCCESSFUL in 2m 31s
+system-images;android-36;android-wear-signed;x86_64 on wearos_large_round, booted: 1, Physical size: 454x454, Physical density: 320
+Performing Streamed Install
+Success
