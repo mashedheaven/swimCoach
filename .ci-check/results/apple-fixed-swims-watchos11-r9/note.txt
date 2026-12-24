@@ -1,0 +1,65 @@
+Xcode 16.4 Build version 16F6 Apple Watch Series 10 (46mm), watchOS 11.5, SDK 11.5, 756462CB-FDBE-42EE-9166-3087C208F5D3
+01:45:35 building
+01:46:28 booted
+01:47:31 build exit 0
+** TEST BUILD SUCCEEDED **
+01:47:31 simulator ready
+01:53:11 testF_SwimsInARow exit 0
+01:55:14 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the swim is saved (after 3 s)
+[watch] PASS  first: its time is the swim's own (0:15 when tapping End, 0:16 in the summary)
+[watch] info  first, summary: Swim saved | 10 m | 0:16 | Pace 2:44 /100m | 1 lap · 26 strokes/lap | Avg HR 118 bpm | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  it pauses
+[watch] PASS  second: the swim is saved (after 10 s)
+[watch] FAIL  second: its time is the swim's own (0:16 when tapping End, 0:21 in the summary)
+[watch] info  second, summary: Swim saved | 0 m | 0:21 | 0 laps | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  second: no way back but Done
+[watch] PASS  second: Done returns to Home
+[watch] info  Health: no way on; app: Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:52 AM | 1:52 AM
+[watch] FAIL  third: the swim starts
+[watch] info  Health: no way on; app: Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:54 AM, Water Lock | Water Lock | 1:54 AM | Water drop
+[watch] FAIL  plain: the swim starts
+01:48:31.914  start: asking Health
+01:48:58.886  start: Health answered
+01:48:58.905  start: session made, state 1
+01:48:58.915  start: activity started, state 1
+01:48:59.133  start: collecting, state 1
+01:48:59.236  state 1 -> 2
+01:49:15.299  stopping, state 2
+01:49:17.425  state 2 -> 6
+01:49:17.563  waited, state 6
+01:49:17.584  endCollection done
+01:49:17.652  Health is done, error: none
+01:49:17.668  session.end() returned, state 6
+01:49:17.669  saving 16.392444 s, 1 laps
+01:49:17.708  state 6 -> 3
+01:50:14.563  start: asking Health
+01:50:14.585  start: Health answered
+01:50:14.589  start: session made, state 1
+01:50:14.589  start: activity started, state 1
+01:50:14.648  start: collecting, state 1
+01:50:14.680  state 1 -> 2
+01:50:30.938  state 2 -> 4
+01:50:39.534  state 4 -> 2
+01:50:44.033  stopping, state 2
+01:50:49.127  waited, state 2
+01:50:49.141  endCollection done
+01:50:54.112  session.end() returned, state 2
+01:50:54.115  saving 20.851410 s, 0 laps
+01:51:49.645  start: asking Health
+01:51:49.659  start: Health answered
+01:51:49.660  start: session made, state 1
+01:51:49.661  start: activity started, state 1
+01:53:52.614  start: asking Health
+01:53:52.629  start: Health answered
+01:53:52.632  start: session made, state 1
+01:53:52.633  start: activity started, state 1
+  swim: {"duration_s": 16.392444014549255, "distance_m": 10, "laps": 1, "strokes": 26, "avg_hr": 118.00000000000001}
+  swim: {"duration_s": 20.851410150527954, "distance_m": 0, "laps": 0, "strokes": 0, "avg_hr": null}
