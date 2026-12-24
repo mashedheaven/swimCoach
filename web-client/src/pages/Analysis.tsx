@@ -18,7 +18,7 @@ function RangeBar({ f }: { f: Finding }) {
       <div className="absolute top-[14px] h-2 rounded-full" style={{ ...band(f.user.p25, f.user.p75), background: SERIES[0], opacity: 0.85 }} title="Your typical range" />
       <div className="absolute top-[6px] w-0.5 h-6 bg-ink" style={{ left: pct(f.reference.median) }} />
       <div className="absolute top-[8px] w-3 h-5 -ml-1.5 rounded-sm border-2 border-white" style={{ left: pct(f.user.median), background: SERIES[0] }} />
-      <div className="absolute inset-x-0 top-[26px] flex justify-between text-[10px] text-[#7E96A0]"><span>0°</span><span>{max / 2}°</span><span>{max}°</span></div>
+      <div className="absolute inset-x-0 top-[26px] flex justify-between text-[10px] text-muted"><span>0°</span><span>{max / 2}°</span><span>{max}°</span></div>
     </div>
   );
 }
@@ -154,12 +154,12 @@ export default function Analysis() {
             </div>
             <div className="mt-3.5 max-w-[520px]"><ProbBar probs={c.probabilities} /></div>
           </div>
-          <div className="flex md:flex-col gap-2.5">
+          <div className="flex flex-wrap md:flex-col gap-2.5">
             <Link to="/upload" className={btn.primary}>Analyze another</Link>
             {confirmDelete ? (
               <div className="flex gap-1">
-                <button onClick={remove} className={`${btn.primary} !bg-[#BB3328] hover:!bg-[#9E2A21] px-3.5`}>Delete forever</button>
-                <button onClick={() => setConfirmDelete(false)} className={`${btn.ghost} px-3.5`}>Cancel</button>
+                <button onClick={remove} className={`${btn.primary} !bg-[#BB3328] hover:!bg-[#9E2A21] !px-3.5`}>Delete forever</button>
+                <button onClick={() => setConfirmDelete(false)} className={`${btn.ghost} !px-3.5`}>Cancel</button>
               </div>
             ) : (
               <button onClick={() => setConfirmDelete(true)} className={btn.danger}>Delete</button>
@@ -178,7 +178,7 @@ export default function Analysis() {
               <span className="font-semibold text-ink">Which stroke is it?</span>
               {STROKES.map((s) => (
                 <button key={s} onClick={() => chooseStroke(s)}
-                  className={`${s === a.stroke ? btn.primary : btn.ghost} min-h-10 capitalize`}>{s}</button>
+                  className={`${s === a.stroke ? btn.primary : btn.ghost} !min-h-10 capitalize`}>{s}</button>
               ))}
               <button onClick={() => setFixing(false)} className="text-muted hover:underline">Cancel</button>
             </>
@@ -186,9 +186,9 @@ export default function Analysis() {
             <>
               <span>Is <b>{a.stroke}</b> right?</span>
               {a.confirmed_stroke !== a.stroke && (
-                <button onClick={() => chooseStroke(a.stroke)} className={`${btn.ghost} min-h-10 !text-[#10774F]`}>Yes, correct</button>
+                <button onClick={() => chooseStroke(a.stroke)} className={`${btn.ghost} !min-h-10 !text-[#10774F]`}>Yes, correct</button>
               )}
-              <button onClick={() => setFixing(true)} className={`${btn.ghost} min-h-10`}>Wrong stroke?</button>
+              <button onClick={() => setFixing(true)} className={`${btn.ghost} !min-h-10`}>Wrong stroke?</button>
               <span className="text-[13px] text-muted">Your answer improves the classifier on its next retrain.</span>
             </>
           )}
@@ -282,7 +282,7 @@ export default function Analysis() {
       {/* ---------- Biomechanics ---------- */}
       {a.biomechanics.length > 0 && (
         <Card title="Joint angles vs expert swimmers" subtitle={`Measured on the camera-facing side across ${a.pose.detected} frames, compared with the ${a.stroke} reference built from the training videos`}
-          action={<button onClick={() => setShowTable(!showTable)} className={`${btn.ghost} min-h-10`}>{showTable ? "Show chart" : "Show table"}</button>}>
+          action={<button onClick={() => setShowTable(!showTable)} className={`${btn.ghost} !min-h-10 whitespace-nowrap`}>{showTable ? "Show chart" : "Show table"}</button>}>
           <div className="flex flex-wrap gap-4 text-xs text-muted mb-3">
             <span className="flex items-center gap-1.5"><span className="w-5 h-3 rounded bg-[#C3D6DD]" />Expert typical range (25–75%)</span>
             <span className="flex items-center gap-1.5"><span className="w-5 h-2 rounded" style={{ background: SERIES[0] }} />Your typical range</span>
@@ -414,7 +414,7 @@ export default function Analysis() {
                       <td className="py-2 font-medium text-ink">{m.name}</td>
                       <td>{m.available ? (
                         <span className="inline-flex items-center gap-1.5 capitalize"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: STROKE_COLOUR[m.prediction!] }} />{m.prediction}</span>
-                      ) : <span className="text-[#7E96A0]">unavailable</span>}</td>
+                      ) : <span className="text-muted">unavailable</span>}</td>
                       <td className="text-right num">{m.confidence != null ? `${Math.round(m.confidence * 100)}%` : "–"}</td>
                       <td className="text-right num">{m.weight != null ? `${Math.round(m.weight * 100)}%` : "–"}</td>
                     </tr>

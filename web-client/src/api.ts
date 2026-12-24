@@ -239,6 +239,9 @@ export interface HistoryRow {
   confirmed_stroke: Stroke | null;
 }
 
+/** The stroke to show, filter and label by: what the swimmer confirmed, else what the analysis recognised. */
+export const strokeOf = (v: HistoryRow): Stroke => v.confirmed_stroke || v.stroke;
+
 export interface Job {
   status: "running" | "done" | "error";
   stage: string;
@@ -361,10 +364,9 @@ export const fmt = {
     const m = Math.round(s / 60);
     return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
   },
+  /** Time per 100 m. Put the unit in the label: "2:07/100 m" is too wide for a column of the swim card. */
   pace(secPer100?: number | null) {
-    if (!secPer100 || secPer100 <= 0) return "–";
-    const t = Math.round(secPer100);
-    return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}/100 m`;
+    return !secPer100 || secPer100 <= 0 ? "–" : fmt.duration(secPer100);
   },
   distance(m?: number | null) {
     if (m == null) return "–";
