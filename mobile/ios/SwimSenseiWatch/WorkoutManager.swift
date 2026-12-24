@@ -84,6 +84,7 @@ final class WorkoutManager: NSObject, ObservableObject {
         // Health doesn't always answer. Give it ten seconds, then save the swim here with the numbers so far.
         Task { await saveToHealth(session, builder, endDate) }
         await wait(atMost: 10) { self.savedToHealth === builder }
+        if savedToHealth !== builder { error = "Saved to SwimSensei, but Health didn't answer. It may be missing there." }
         session.end()
         let result = makeSession(endDate)
         lastResult = result

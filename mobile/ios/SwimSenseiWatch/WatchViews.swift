@@ -234,7 +234,7 @@ struct LiveWorkoutView: View {
                 .tabViewStyle(.verticalPage)
             }
         }
-        .navigationBarBackButtonHidden(workout.phase == .running || workout.phase == .paused)
+        .navigationBarBackButtonHidden()   // End and Done lead out; leaving while it's being saved would allow a second swim
     }
 
     private var metrics: some View {
@@ -247,6 +247,7 @@ struct LiveWorkoutView: View {
                     if let style = workout.laps.last?.style { Text(style.capitalized) }
                 }
                 .font(.caption2.weight(.bold)).foregroundStyle(Deck.cyan)
+                .padding(.trailing, 12)   // clear of the page dots
                 Text(Fmt.duration(workout.elapsed)).font(.system(size: 40, weight: .semibold, design: .monospaced)).foregroundStyle(Deck.yellow)
                     .minimumScaleFactor(0.6).lineLimit(1)
                 Text(Fmt.distance(workout.distance)).font(.system(.title3, design: .monospaced).weight(.semibold))
@@ -331,6 +332,7 @@ struct SwimSummaryView: View {
                 } else if let st = session.strokeStyle {
                     Text("Stroke: \(st.capitalized)").font(.caption2).foregroundStyle(Deck.grey)
                 }
+                if let e = workout.error { Text(e).font(.caption2).foregroundStyle(Deck.amber) }
                 HStack {
                     Label(model.pending > 0 ? "Uploads when online" : "Synced", systemImage: model.pending > 0 ? "arrow.up.circle" : "checkmark")
                         .font(.caption2).foregroundStyle(model.pending > 0 ? Deck.amber : Deck.green)
@@ -340,6 +342,5 @@ struct SwimSummaryView: View {
                 .padding(.top, 4)
             }
         }
-        .navigationBarBackButtonHidden()
     }
 }
