@@ -1,0 +1,44 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-24 02:18:02.398 F  healthd[2575:2df7] [com.apple.HealthKit:default] **** IMPROPER LOADING OF UIKIT BY HEALTHD PLUGIN *** (/Library/Developer/CoreSimulator/Volumes/watchOS_22T572/Library/Developer/CoreSimulator/Profiles/Runtimes/watchOS 11.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Health/Plugins/HealthBal
+2026-12-24 02:18:02.879 E  healthd[2575:2df7] [com.apple.NanoRegistry:framework] Active device is nil, there is likely something wrong with this pairing
+2026-12-24 02:18:02.934 E  healthd[2575:2e0b] (IOKit) Event handler is called Connection invalid
+2026-12-24 02:18:06.407 E  Carousel[2562:2940] [com.apple.HealthKit:workouts] Seymour Availability Provider failed with error: The operation couldn’t be completed. (SeymourCore.TransportError error 9.)
+2026-12-24 02:18:06.792 E  healthd[2575:2e14] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2026-12-24 02:18:07.127 E  healthd[2575:2e0b] [AudioDataAnalysisFramework(ADAF):ADAM] nano settings not available
+2026-12-24 02:18:07.568 E  healthd[2575:2e0b] [AudioDataAnalysisFramework(ADAF):ADAM] feature mandatory flag is not set, default to mandatory
+2026-12-24 02:18:07.579 E  healthd[2575:2df9] [com.apple.coreaudio.haenotifications:ADAM] Connection to HAENotifications.framework invalidated
+2026-12-24 02:18:09.845 E  healthd[2575:2e0b] [com.apple.HealthKit:deep_breathing] Error creating application record Error Domain=NSOSStatusErrorDomain Code=-10814 "(null)" UserInfo={_LSLine=1796, _LSFunction=runEvaluator}
+2026-12-24 02:18:10.413 E  healthd[2575:2e0b] [com.apple.HealthKit:workouts] No activity mode user default. Defaulting to HKActivityMoveModeActiveEnergy.
+2026-12-24 02:18:10.941 E  healthd[2575:2ef3] [com.apple.HealthKit:medications] [HDMedicationsWidgetSchedulingManager] error invalidating relevances: Error Domain=ChronoCoreErrorDomain Code=2 "(null)"
+2026-12-24 02:18:12.341 E  healthd[2575:2ef3] [com.apple.HealthKit:coaching] Activity Move Mode Coaching Submanager failed to get date of birth: (null)
+2026-12-24 02:18:12.411 E  healthd[2575:2df9] [com.apple.locationd.Motion:Workout] Workout, ERROR, 109, (null)
+2026-12-24 02:18:14.809 E  healthd[2575:2ee3] [com.apple.HealthKit:balance] [BalanceWidgetTimelineReloader] error invalidating relevance Error Domain=ChronoCoreErrorDomain Code=2 "(null)" for widget of kind BalanceOneDayWidgetKind
+2026-12-24 02:18:14.814 E  healthd[2575:2ee9] [com.apple.HealthKit:balance] [BalanceWidgetTimelineReloader] error invalidating relevance Error Domain=ChronoCoreErrorDomain Code=2 "(null)" for widget of kind BalanceWidgetKind
+2026-12-24 02:18:15.243 E  healthd[2575:2ee1] [com.apple.HealthKit:data_collection] NLAppleExerciseTimeDataCollector: Error fetching historical sensor data: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:18:24.703 E  BundleComplicationMigrationService[2759:2f13] [com.apple.HealthKit:workouts] [NLWorkoutComplicationDataSource] mainStrongSelf is nil. Returning without updating workout snapshot.
+2026-12-24 02:18:33.155 E  healthd[2575:2ec6] [com.apple.HealthKit:cinnamon] [HRAFNM] UNUserNotificationCenter authorization request not granted for 'com.apple.HeartRate', error: Error Domain=UNErrorDomain Code=1 "Notifications are not allowed for this application" UserInfo={NSLocalizedDescription=Notifications are not allowed f
+2026-12-24 02:18:37.173 E  healthd[2575:2eeb] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:18:36 2026 in 0.54s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:18:37.871 E  healthd[2575:2ee7] [com.apple.HealthKit:mental_health] [HDMHSOMNotificationManager] Error removing all scheduled notifications: (null)
+2026-12-24 02:18:37.882 E  healthd[2575:2ee7] [com.apple.HealthKit:mental_health] [HDMHAssessmentsNotificationManager] Error removing all scheduled notifications: (null)
+2026-12-24 02:18:38.046 E  healthd[2575:2e0b] [com.apple.HealthKit:mental_health] [HDMHAssessmentsNotificationManager] Error scheduling new events: (null)
+2026-12-24 02:19:58.900 E  healthd[2575:2ef4] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:19:58 2026 in 0.05s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:19:58.901 E  healthd[2575:2ef4] [com.apple.HealthKit:data_collection] Failed to complete inclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:19:58 2026 in 0.00s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:19:59.088 E  healthd[2575:4896] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:19:59 2026 in 0.06s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:19:59.092 E  healthd[2575:2ee1] [com.apple.HealthKit:data_collection] Failed to complete inclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:19:59 2026 in 0.00s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:19:59.192 E  healthd[2575:2ee7] [com.apple.HealthKit:mental_health] [HDMHSOMNotificationManager] Error scheduling new events: (null)
+2026-12-24 02:21:09.827 E  healthd[2575:6187] [com.apple.HealthKit:heart_rate] [HDHeartRateWidgetDataManager] error while trying to invalidate widget relevances: Error Domain=ChronoCoreErrorDomain Code=2 "(null)"
+2026-12-24 02:22:37.280 E  healthd[2575:6187] [com.apple.locationd.Motion:Workout] Workout, Error, 104, CMSwimWorkout, <sessionId 94409D95-BD91-4659-95F7-CCADF74E61D4, type, kCMWorkoutTypeSwimming, location, Pool, poolLength, 25.000000>
+2026-12-24 02:22:37.282 E  healthd[2575:8202] [com.apple.HealthKit:workouts] <HDWorkoutSessionServer-61D4 [running] [Primary]>: Failed to persist workout event: Error Domain=com.apple.healthd.SQLite Code=2 "SQLite error: A SQLite error occurred: (1299) NOT NULL constraint failed: workout_session_events.date (failing statement: "
+2026-12-24 02:22:57.356 E  healthd[2575:81f6] [com.apple.locationd.Motion:Workout] Workout, Error, 104, (null)
+2026-12-24 02:22:59.476 E  healthd[2575:8202] [com.apple.HealthKit:workouts] Failed to sync after heart rate recovery: no active paired device
+2026-12-24 02:22:59.477 E  healthd[2575:81f6] [com.apple.HealthKit:sync] <HDCloudSyncCoordinator: 0x102b20980>: Incoming sync request with reason: User request is disabled because no iPad is present in context
+2026-12-24 02:22:59.477 E  healthd[2575:81f6] [com.apple.HealthKit:workouts] Failed to cloud sync after heart rate recovery: Sync requests disabled because no iPad is present in context
+2026-12-24 02:22:59.481 E  healthd[2575:81f6] [com.apple.Carousel:owd] connection invalidated <NSXPCConnection: 0x102afb0f0> connection to service with pid 2562 named com.apple.Carousel.wristmonitor
+2026-12-24 02:22:59.579 F  healthd[2575:8981] [com.apple.HealthKit:workouts] <HDWorkoutBuilderServer_61D4 Saving(5)>: Did update with invalid metadata {
+    "_HKPrivateMetadataKeySessionUUID" = "94409D95-BD91-4659-95F7-CCADF74E61D4";
+}: Error Domain=com.apple.healthkit Code=3 "Invalid metadata key: _HKPrivateMetadataKeySessionUUID" UserInfo={NSLocalizedDescription=Invalid metadata key: _HKPrivateMetadataKeySessionUUID, HKErrorSelector=hk_validateMetadataKeysAndValuesAllowingPrivateMetadataKeys:applicationSDKVersionToken:error:, HKErrorParameter=@"", HKErrorC
+2026-12-24 02:22:59.611 E  healthd[2575:89c5] [com.apple.HealthKit:activity] NLComplicationReloadManager failed to request relevance reload for Activity complications, error: Error Domain=ChronoCoreErrorDomain Code=2 "(null)"
+2026-12-24 02:22:59.612 E  healthd[2575:89c5] [com.apple.HealthKit:activity] NLComplicationReloadManager failed to request relevance reload for Workout Distance complications, error: Error Domain=ChronoCoreErrorDomain Code=2 "(null)"
+2026-12-24 02:22:59.646 E  healthd[2575:8981] [com.apple.HealthKit:workouts] Failed to cloud sync after workout samples associated: Sync requests disabled because no iPad is present in context
+2026-12-24 02:23:40.561 E  healthd[2575:8202] [com.apple.ActivityAchievements:default] Unable to convert from ACHSyncIdentity to HDSyncIdentity
+2026-12-24 02:27:39.928 E  healthd[2575:c011] [com.apple.HealthKit:workouts] Invalidating activity alert supression for wrong bundle identifier. received: com.swimsensei.app.watchkitapp
