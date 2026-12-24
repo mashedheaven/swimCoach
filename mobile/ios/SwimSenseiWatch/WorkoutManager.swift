@@ -63,7 +63,7 @@ final class WorkoutManager: NSObject, ObservableObject {
             startDate = Date()
             s.startActivity(with: startDate)
             guard try await answered({ try await b.beginCollection(at: self.startDate) }) else {
-                throw APIError.server("Health isn't answering. Restart the watch and try again.")
+                throw APIError.server("Health isn't answering. Restart the watch.")
             }
             motion.start()   // runs in the background with the workout session
             phase = .running

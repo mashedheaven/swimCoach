@@ -200,14 +200,14 @@ struct PoolSetupView: View {
             }
             .labelsHidden()
             .font(.system(.title3, design: .monospaced))
-            .frame(minHeight: 50, maxHeight: 80)   // makes room for an error message on the small watches
+            .frame(minHeight: 44, maxHeight: 80)   // makes room for an error message
             Button {
                 Task { await workout.start(poolLength: poolLength); started = workout.phase == .running }
             } label: {
                 Label("Start", systemImage: "play.fill").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
             }
             .tint(Deck.green)
-            if let e = workout.error { Text(e).font(.caption2).foregroundStyle(Deck.red) }
+            if let e = workout.error { Text(e).font(.caption2).foregroundStyle(Deck.red).multilineTextAlignment(.center).layoutPriority(1) }
         }
         .navigationTitle("Pool length")
         .navigationDestination(isPresented: $started) { LiveWorkoutView() }
