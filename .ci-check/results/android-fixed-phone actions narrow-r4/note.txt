@@ -1,0 +1,27 @@
+build exit 0
+BUILD SUCCESSFUL in 2m 54s
+system-images;android-36;google_apis;x86_64 on pixel_7, booted: 1, Physical size: 1080x2400, Physical density: 420
+Performing Streamed Install
+Success
+[actions] PASS  a wrong password is explained
+[actions] PASS  confirming the stroke shows it as confirmed
+[actions] PASS  Back returns to Home
+[actions] PASS  a wrong watch code is explained
+[actions] PASS  a successful refresh clears the old error
+[actions] PASS  the right code links the watch
+[actions] PASS  the finished analysis opens by itself
+[narrow] PASS  the login screen appears
+[narrow] PASS  the clock and battery stand out on the login screen (5.7:1)
+[narrow] PASS  logging in opens Home
+[narrow] PASS  the clock and battery stand out on Home (5.7:1)
+[narrow] PASS  Home starts right under the status bar, without an empty band (title at 65 dp)
+[narrow] PASS  "Watch swims" takes one line in its tile
+[narrow] PASS  an analysis opens
+[narrow] PASS  "Yes, correct" fits on one line at 360 dp wide (20 dp high)
+[narrow] PASS  "Wrong stroke?" fits on one line at 360 dp wide (20 dp high)
+[narrow] PASS  "Breaststroke" fits on one line as a choice (20 dp high)
+[narrow] PASS  "Butterfly" fits on one line as a choice (20 dp high)
+[narrow] PASS  the Watch tab lists linked watches
+[narrow] PASS  tags and paces each stay on one line at 360 dp wide (Watch, Fix first, 2:07 /100m, 2:00 /100m, 3:02 /100m)
+[narrow] PASS  logging out returns to login
+[end] info  crashes: none
