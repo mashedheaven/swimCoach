@@ -1,0 +1,2 @@
+Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' passed (296.389 seconds).
+Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' started.

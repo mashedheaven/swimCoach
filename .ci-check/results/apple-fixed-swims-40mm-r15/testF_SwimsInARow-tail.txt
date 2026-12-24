@@ -1,0 +1,25 @@
+    t =   295.77s Checking existence of `"Health isn't answering. Restart the watch." StaticText`
+    t =   295.81s Find the "Health isn't answering. Restart the watch." StaticText
+    t =   295.85s Checking existence of `Picker (First Match)`
+    t =   295.92s Checking existence of `"Pool length" StaticText`
+    t =   295.95s Find the "Pool length" StaticText
+    t =   295.98s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =   296.01s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =   296.05s Tear Down
+Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' passed (296.389 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 03:06:04.477.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.393) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 03:06:04.477.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.394) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 03:06:04.478.
+	 Executed 1 test, with 0 failures (0 unexpected) in 296.389 (296.397) seconds
+2026-12-24 03:06:05.883 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 322.937 elapsed -- Testing started completed.
+2026-12-24 03:06:05.895 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:06:05.895 xcodebuild[4428:17865] [MT] IDETestOperationsObserverDebug: 322.937 sec, +322.937 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testF_SwimsInARow.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
