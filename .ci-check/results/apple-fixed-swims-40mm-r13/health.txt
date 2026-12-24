@@ -1,0 +1,42 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-24 02:44:50.855 F  healthd[1479:25f0] [com.apple.HealthKit:plugin_loading] **** IMPROPER LOADING OF UIKIT BY HEALTHD PLUGIN *** (/Library/Developer/CoreSimulator/Volumes/watchOS_23T570/Library/Developer/CoreSimulator/Profiles/Runtimes/watchOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/Health/Plugins/He
+2026-12-24 02:44:51.135 E  healthd[1479:25f0] [com.apple.NanoRegistry:framework] Active device is nil, there is likely something wrong with this pairing
+2026-12-24 02:44:51.162 E  healthd[1479:25fe] (IOKit) Event handler is called Connection invalid
+2026-12-24 02:44:51.283 E  Carousel[1467:1ea2] [com.apple.HealthKit:workouts] Seymour Availability Provider failed with error: The operation couldn’t be completed. (SeymourCore.TransportError error 9.)
+2026-12-24 02:44:51.292 E  Carousel[1467:1ea2] [com.apple.HealthKit:workouts] Seymour Subscription Provider failed with error: The operation couldn’t be completed. (SeymourCore.TransportError error 9.)
+2026-12-24 02:44:51.528 E  healthd[1479:2604] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2026-12-24 02:44:52.020 E  healthd[1479:25f3] [AudioDataAnalysisFramework(ADAF):ADAM] nano settings not available
+2026-12-24 02:44:52.309 E  healthd[1479:25f3] [AudioDataAnalysisFramework(ADAF):ADAM] feature mandatory flag is not set, default to mandatory
+2026-12-24 02:44:52.354 E  healthd[1479:2605] [com.apple.coreaudio.haenotifications:ADAM] Connection to HAENotifications.framework invalidated
+2026-12-24 02:44:54.471 E  healthd[1479:25f3] [com.apple.HealthKit:deep_breathing] Error creating application record Error Domain=NSOSStatusErrorDomain Code=-10814 "(null)" UserInfo={_LSFile=LSBindingEvaluator.mm, _LSLine=1973, _LSFunction=runEvaluator}
+2026-12-24 02:44:54.869 E  healthd[1479:25f3] [com.apple.HealthKit:workouts] No activity mode user default. Defaulting to HKActivityMoveModeActiveEnergy.
+2026-12-24 02:44:55.921 E  healthd[1479:268b] [com.apple.Sleep:widgets] [HKSPSleepWidgetManager] failed to reload com.apple.health.SleepStageWidget timeline (error: Error Domain=ChronoCoreErrorDomain Code=25 "Invalid extension identity" UserInfo={NSLocalizedDescription=Invalid extension identity})
+2026-12-24 02:44:55.921 E  healthd[1479:268b] [com.apple.Sleep:widgets] [HKSPSleepWidgetManager] failed to reload com.apple.health.SleepWidget timeline (error: Error Domain=ChronoCoreErrorDomain Code=25 "Invalid extension identity" UserInfo={NSLocalizedDescription=Invalid extension identity})
+2026-12-24 02:44:55.922 E  healthd[1479:268b] [com.apple.Sleep:widgets] [HKSPSleepWidgetManager] failed to reload com.apple.health.SleepScoreWidget timeline (error: Error Domain=ChronoCoreErrorDomain Code=25 "Invalid extension identity" UserInfo={NSLocalizedDescription=Invalid extension identity})
+2026-12-24 02:44:56.403 E  healthd[1479:2689] [com.apple.HealthKit:coaching] Activity Move Mode Coaching Submanager failed to get date of birth: (null)
+2026-12-24 02:44:56.822 E  healthd[1479:266e] [com.apple.locationd.Motion:Workout] Workout, ERROR, 109, (null)
+2026-12-24 02:44:57.297 E  healthd[1479:26bb] [com.apple.HealthKit:balance] [BalanceWidgetTimelineReloader] error invalidating relevance Error Domain=ChronoCoreErrorDomain Code=2 "(null)" for widget of kind BalanceOneDayWidgetKind
+2026-12-24 02:44:57.323 E  healthd[1479:2604] [com.apple.HealthKit:balance] [BalanceWidgetTimelineReloader] error invalidating relevance Error Domain=ChronoCoreErrorDomain Code=2 "(null)" for widget of kind BalanceWidgetKind
+2026-12-24 02:44:57.327 E  BundleComplicationMigrationService[1784:256b] [com.apple.HealthKit:workouts] [NLWorkoutComplicationDataSource] mainStrongSelf is nil. Returning without updating workout snapshot.
+2026-12-24 02:44:57.534 E  healthd[1479:2699] [com.apple.HealthKit:data_collection] NLAppleExerciseTimeDataCollector: Error fetching historical sensor data: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:45:10.051 E  healthd[1479:268d] [com.apple.HealthKit:cinnamon] [HRAFNM] UNUserNotificationCenter authorization request not granted for 'com.apple.HeartRate', error: Error Domain=UNErrorDomain Code=1 "Notifications are not allowed for this application" UserInfo={NSLocalizedDescription=Notifications are not allowed f
+2026-12-24 02:45:16.614 F  healthd[1479:2698] [com.apple.HealthKit:daemon_initialization] <HDPrimaryProfile:0x101414780> End notification of profile ready observers in 20.6 seconds for healthd
+2026-12-24 02:45:17.051 E  healthd[1479:268d] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:45:16 2026 in 0.43s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:45:45.879 E  healthd[1479:25ff] [com.apple.HealthKit:heart_rate] [HDHeartRateWidgetDataManager] error while trying to reload heart rate widget: Error Domain=ChronoCoreErrorDomain Code=25 "Invalid extension identity" UserInfo={NSLocalizedDescription=Invalid extension identity}
+2026-12-24 02:45:48.685 E  healthd[1479:2600] [com.apple.HealthKit:mental_health] [HDMHAssessmentsNotificationManager] Error scheduling new events: (null)
+2026-12-24 02:46:30.724 E  healthd[1479:364f] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:46:30 2026 in 0.01s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:46:30.725 E  healthd[1479:364f] [com.apple.HealthKit:data_collection] Failed to complete inclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:46:30 2026 in 0.01s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:46:32.601 E  healthd[1479:25ff] [com.apple.HealthKit:mental_health] [HDMHAssessmentsNotificationManager] Error removing all scheduled notifications: (null)
+2026-12-24 02:46:33.234 E  healthd[1479:25ff] [com.apple.HealthKit:mental_health] [HDMHSOMNotificationManager] Error removing all scheduled notifications: (null)
+2026-12-24 02:47:02.322 E  healthd[1479:364f] [com.apple.HealthKit:mental_health] [HDMHSOMNotificationManager] error while trying to invalidate widget relevances: Error Domain=ChronoCoreErrorDomain Code=2 "(null)"
+2026-12-24 02:47:12.758 E  healthd[1479:4a83] [com.apple.Health:menstrual_cycles] [HDMCWidgetTimelineReloader] error invalidating relevance Error Domain=ChronoCoreErrorDomain Code=2 "(null)" for widget of kind NanoMenstrualCyclesWidgetExtension in bundleIdentifier: com.apple.NanoMenstrualCycles
+2026-12-24 02:47:29.745 E  healthd[1479:547b] [com.apple.HealthKit:data_collection] Failed to complete exclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:47:29 2026 in 0.01s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:47:29.746 E  healthd[1479:547b] [com.apple.HealthKit:data_collection] Failed to complete inclusive aggregation of type HKQuantityTypeIdentifierAppleExerciseTime through Thu Dec 24 02:47:29 2026 in 0.00s: Error Domain=CMErrorDomain Code=104 "(null)"
+2026-12-24 02:48:14.805 E  healthd[1479:6882] [com.apple.HealthKit:auth] Client com.swimsensei.app is not read authorized for data type(s).
+2026-12-24 02:48:14.934 E  healthd[1479:547a] [com.apple.HealthKit:workouts] <HDWorkoutBuilderServer_7FFE Ready(0)>: Trying to remove non linked data source 2E222F02-9DD4-473C-ABD6-D8BFC31D4F63 from workout builder
+2026-12-24 02:48:15.321 E  healthd[1479:6892] [com.apple.locationd.Motion:Workout] Workout, Error, 104, CMSwimWorkout, <sessionId 5E63AD46-EA3C-4F2F-AB8A-DA19424F7FFE, type, kCMWorkoutTypeSwimming, location, Pool, poolLength, 25.000000>
+2026-12-24 02:48:15.325 E  healthd[1479:6892] [com.apple.HealthKit:workouts] <HDWorkoutSessionServer-7FFE [running] [Primary]>: Failed to persist workout event: Error Domain=com.apple.healthd.SQLite Code=2 "SQLite error: A SQLite error occurred: (1299) NOT NULL constraint failed: workout_session_events.date (failing statement: "
+2026-12-24 02:48:15.561 E  healthd[1479:688f] [com.apple.HealthKit:auth] Process "gizmoappd" (1510) has nil source bundle identifier without auth bypass. Client entitlements: {
+2026-12-24 02:48:16.818 E  healthd[1479:688f] [com.apple.HealthKit:auth] Process "NowExercising" (7709) has nil source bundle identifier without auth bypass. Client entitlements: {
+    "com.apple.developer.healthkit.background-delivery" = 1;
+2026-12-24 02:48:35.455 E  healthd[1479:6e2b] [com.apple.locationd.Motion:Workout] Workout, Error, 104, (null)

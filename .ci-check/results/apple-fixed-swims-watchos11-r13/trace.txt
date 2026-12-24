@@ -1,0 +1,29 @@
+02:47:59.532  start: asking Health
+02:48:28.272  start: Health answered
+02:48:28.279  start: session made, state 1
+02:48:28.283  start: activity started, state 1
+02:48:28.489  state 1 -> 2
+02:48:28.493  start: collecting, state 2
+02:48:48.786  stopping, state 2
+02:48:50.895  state 2 -> 6
+02:48:50.995  waited, state 6
+02:48:51.118  endCollection done
+02:48:59.596  saving 20.501957 s, 2 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
+02:48:59.618  state 6 -> 3
+02:49:57.698  start: asking Health
+02:49:57.735  start: Health answered
+02:49:57.742  start: session made, state 1
+02:49:57.750  start: activity started, state 1
+02:50:08.429  start failed: Health isn't answering. Restart the watch.
+02:51:43.265  start: asking Health
+02:52:11.665  start: asking Health
+02:52:13.663  start: asking Health
+02:52:15.646  start: asking Health
+02:52:17.663  start: asking Health
+02:52:19.713  start: asking Health
+02:52:21.713  start: asking Health
+02:54:01.814  start: asking Health
+02:54:01.827  start: Health answered
+02:54:01.829  start: session made, state 1
+02:54:01.830  start: activity started, state 1
+02:54:12.533  start failed: Health isn't answering. Restart the watch.

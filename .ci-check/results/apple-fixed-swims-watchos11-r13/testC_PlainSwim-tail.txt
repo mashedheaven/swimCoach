@@ -1,0 +1,25 @@
+    t =    60.61s Checking existence of `StaticText (First Match)`
+    t =    60.63s Find the StaticText (First Match)
+    t =    60.68s Checking existence of `Picker (First Match)`
+    t =    60.70s Checking existence of `"Pool length" StaticText`
+    t =    60.73s Find the "Pool length" StaticText
+    t =    60.74s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    60.75s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    60.78s Tear Down
+Test Case '-[WatchUITests.WatchUITests testC_PlainSwim]' passed (61.002 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 02:54:54.262.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.002 (61.003) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 02:54:54.263.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.002 (61.003) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 02:54:54.263.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.002 (61.004) seconds
+2026-12-24 02:54:54.909 xcodebuild[24366:66127] [MT] IDETestOperationsObserverDebug: 71.992 elapsed -- Testing started completed.
+2026-12-24 02:54:54.909 xcodebuild[24366:66127] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:54:54.909 xcodebuild[24366:66127] [MT] IDETestOperationsObserverDebug: 71.992 sec, +71.992 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testC_PlainSwim.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
