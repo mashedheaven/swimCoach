@@ -35,12 +35,13 @@ struct Glass: ViewModifier {
 extension View {
     func glass(cornerRadius: CGFloat = 22, dark: Bool = false) -> some View { modifier(Glass(cornerRadius: cornerRadius, dark: dark)) }
 
-    /// Lists and forms sit on the tiles, each group on frosted glass.
+    /// Lists and forms sit on the tiles, each group on frosted glass, and scroll clear of the tab bar.
+    /// Don't set a text colour here: it reaches the buttons too (dark text on blue, "Log out" no longer red).
     func poolDeck(deep: Bool = false) -> some View {
         self
+            .safeAreaPadding(.bottom, DeckTabs.barHeight)
             .scrollContentBackground(.hidden)
             .background { PoolTiles(deep: deep).ignoresSafeArea() }
-            .foregroundStyle(deep ? Color.white : Theme.ink)
     }
 }
 
@@ -119,7 +120,7 @@ struct ScoreRing: View {
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(value.map { "Score \(Int($0)) out of 100" } ?? "No technique score")
+        .accessibilityLabel(value.map { "Score \(pct($0)) out of 100" } ?? "No technique score")
     }
 }
 
@@ -135,7 +136,7 @@ struct StatTile: View {
                 .lineLimit(1).minimumScaleFactor(0.7)
             if let hint { Text(hint).font(.caption2).foregroundStyle(Theme.muted) }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)   // as tall as its neighbours
         .padding(12)
         .glass(cornerRadius: 18)
     }

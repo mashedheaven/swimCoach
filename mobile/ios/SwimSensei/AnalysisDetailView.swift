@@ -19,8 +19,7 @@ struct AnalysisDetailView: View {
             }
             .padding()
         }
-        .background { PoolTiles().ignoresSafeArea() }
-        .foregroundStyle(Theme.ink)
+        .poolDeck()
         .navigationTitle(a?.filename ?? "Analysis")
         .navigationBarTitleDisplayMode(.inline)
         .task { if a == nil { a = preloaded }; await load() }
@@ -129,7 +128,7 @@ struct AnalysisDetailView: View {
             } else if let c = a.confirmedStroke {
                 Label("You confirmed \(c.capitalized)", systemImage: "checkmark.seal").font(.callout.weight(.semibold)).foregroundStyle(Theme.good)
             } else {
-                Text("Is **\(a.stroke.capitalized)** right? (\(Int(a.classification.confidence * 100))% confidence)").font(.callout)
+                Text("Is **\(a.stroke.capitalized)** right? (\(pct(a.classification.confidence * 100))% confidence)").font(.callout)
                 HStack(spacing: 8) {
                     Button { Task { await confirm(a.stroke) } } label: { Text("Yes, correct").frame(maxWidth: .infinity, minHeight: 36) }
                         .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))

@@ -1,4 +1,5 @@
 import SwiftUI
+import WatchKit
 
 /// Watch palette: true black for OLED, cyan for SwimSensei, lane yellow for the clock, red for heart rate.
 /// Stroke colours match the phone app's Theme.stroke, so a stroke looks the same on the wrist and the phone.
@@ -64,7 +65,7 @@ private struct MiniRing: View {
         }
         .frame(width: 52, height: 52)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(value.map { "Score \(Int($0)) out of 100" } ?? "No score")
+        .accessibilityLabel(value.map { "Score \(Int($0.rounded())) out of 100" } ?? "No score")
     }
 }
 
@@ -94,6 +95,7 @@ struct HomeView: View {
                                 Text((a.stroke ?? "").capitalized).font(.headline)
                                 Text(a.skillLevel ?? "").font(.footnote).foregroundStyle(Deck.grey)
                             }
+                            .lineLimit(1).minimumScaleFactor(0.6)   // "Breaststroke" beside the ring on a 40 mm watch
                         }
                     }
                     if a.topCue != nil || a.drill != nil {
@@ -111,7 +113,7 @@ struct HomeView: View {
                         HStack {
                             Text("This week").font(.footnote.weight(.bold))
                             Spacer()
-                            Text("\(model.summary?.week.sessions ?? 0) swims").font(.footnote.monospacedDigit()).foregroundStyle(Deck.grey)
+                            Text(model.summary.map { Fmt.count($0.week.sessions, "swim") } ?? "–").font(.footnote.monospacedDigit()).foregroundStyle(Deck.grey)
                             Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Deck.grey)
                         }
                     }
@@ -135,16 +137,23 @@ struct HomeView: View {
 /// The week's totals, uploads still waiting, and unlinking.
 struct WeekView: View {
     @EnvironmentObject var model: WatchModel
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
                 if let w = model.summary?.week {
+                    let seconds = Int(w.durationS.rounded())
                     HStack(spacing: 6) {
-                        tile("\(w.sessions)", "swims")
+                        tile("\(w.sessions)", w.sessions == 1 ? "swim" : "swims")
                         tile(String(format: "%.2f", w.distanceM / 1000), "km")
-                        tile(Fmt.duration(w.durationS), "time")
+                        if seconds >= 3600 {   // without the seconds, or it's cut off on the small watches
+                            tile(String(format: "%d:%02d", seconds / 3600, seconds % 3600 / 60), "hours")
+                        } else {
+                            tile(Fmt.duration(w.durationS), "min")
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)   // all as tall as the tallest
                 }
                 if model.pending > 0 {
                     Label("\(Fmt.count(model.pending, "swim")) waiting to upload", systemImage: "arrow.up.circle")
@@ -160,14 +169,17 @@ struct WeekView: View {
         }
         .navigationTitle("This week")
         .refreshable { await model.refresh() }
+        // Unlinked, here or from the phone: go back, where the pairing code now is.
+        .onChange(of: model.paired) { _, paired in if !paired { dismiss() } }
     }
 
     private func tile(_ v: String, _ unit: String) -> some View {
         VStack(spacing: 2) {
-            Text(v).font(.system(.title3, design: .monospaced).weight(.semibold)).minimumScaleFactor(0.6).lineLimit(1)
+            Text(v).font(.system(.title3, design: .monospaced).weight(.semibold)).minimumScaleFactor(0.5).lineLimit(1)
             Text(unit).font(.caption2).foregroundStyle(Deck.grey)
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 10)
+        .padding(.horizontal, 4).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Deck.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
@@ -230,7 +242,7 @@ struct LiveWorkoutView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     // Water lock is switched on when the swim starts (WorkoutManager.start); turn the crown to unlock.
-                    if workout.phase == .running { Label("Water lock", systemImage: "drop.fill").labelStyle(.titleAndIcon) }
+                    if WKInterfaceDevice.current().isWaterLockEnabled { Label("Water lock", systemImage: "drop.fill").labelStyle(.titleAndIcon) }
                     Spacer()
                     if let style = workout.laps.last?.style { Text(style.capitalized) }
                 }
@@ -283,6 +295,23 @@ struct SwimSummaryView: View {
     @EnvironmentObject var workout: WorkoutManager
     @Environment(\.dismiss) private var dismiss
 
+    // Built outside `body`: inline, these were too much for Xcode 16's type checker.
+    /// "24 laps · 18 strokes/lap"
+    private var lapsLine: String {
+        let laps = session.laps ?? 0
+        guard laps > 0, let strokes = session.strokes else { return Fmt.count(laps, "lap") }
+        let perLap = Int((Double(strokes) / Double(laps)).rounded())
+        return "\(Fmt.count(laps, "lap")) · \(perLap) strokes/lap"
+    }
+
+    /// "Stroke: Freestyle · 31/min"
+    private func strokeLine(_ m: MotionSummary) -> String {
+        var parts: [String] = []
+        if let style = m.style ?? session.strokeStyle { parts.append("Stroke: \(style.capitalized)") }
+        if let rate = m.strokeRate { parts.append("\(Int(rate.rounded()))/min") }
+        return parts.joined(separator: " · ")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
@@ -291,17 +320,14 @@ struct SwimSummaryView: View {
                 Text(Fmt.duration(session.durationS)).font(.system(.headline, design: .monospaced)).foregroundStyle(Deck.grey)
                 VStack(alignment: .leading, spacing: 2) {
                     if let d = session.distanceM, d > 0 { Text("Pace \(Fmt.pace(session.durationS / d * 100))") }
-                    Text("\(Fmt.count(session.laps ?? 0, "lap"))"
-                         + ((session.strokes).flatMap { s in session.laps.flatMap { $0 > 0 ? " · \(Int((Double(s) / Double($0)).rounded())) strokes/lap" : nil } } ?? ""))
+                    Text(lapsLine)
                     if let hr = session.avgHr { Text("Avg HR \(Int(hr.rounded())) bpm").foregroundStyle(Deck.red) }
                 }
                 .font(.footnote)
                 // read from the wrist's accelerometer + gyroscope on the server (sensing/wrist_motion.py)
                 if let m = workout.uploaded?.motion {
                     if let segs = m.segments, !segs.isEmpty { StrokeBar(segments: segs).padding(.top, 4) }
-                    let style = (m.style ?? session.strokeStyle)?.capitalized
-                    Text([style.map { "Stroke: \($0)" }, m.strokeRate.map { "\(Int($0.rounded()))/min" }].compactMap { $0 }.joined(separator: " · "))
-                        .font(.caption2).foregroundStyle(Deck.grey)
+                    Text(strokeLine(m)).font(.caption2).foregroundStyle(Deck.grey)
                 } else if let st = session.strokeStyle {
                     Text("Stroke: \(st.capitalized)").font(.caption2).foregroundStyle(Deck.grey)
                 }

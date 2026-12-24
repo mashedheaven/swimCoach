@@ -53,40 +53,47 @@ struct RootView: View {
     @EnvironmentObject var session: Session
 
     var body: some View {
-        if session.restoring {
-            ProgressView("Loading…").frame(maxWidth: .infinity, maxHeight: .infinity).background(PoolTiles().ignoresSafeArea())
-        } else if session.user == nil {
-            LoginView()
-        } else {
-            DeckTabs()
+        Group {
+            if session.restoring {
+                ProgressView("Loading…").frame(maxWidth: .infinity, maxHeight: .infinity).background(PoolTiles().ignoresSafeArea())
+            } else if session.user == nil {
+                LoginView()
+            } else {
+                DeckTabs()
+            }
         }
+        // The deck is drawn light and the login screen deep blue whatever the phone is set to. Without this,
+        // dark mode puts white titles on the light tiles.
+        .preferredColorScheme(session.restoring || session.user != nil ? .light : .dark)
     }
 }
 
-/// The four tabs under a floating frosted-glass bar. Each tab keeps its own navigation stack alive,
-/// so switching tabs doesn't lose your place (same as TabView).
+/// The four tabs under a floating frosted-glass bar. The system TabView still does the switching: each tab keeps its
+/// place, runs its `.task` again when you come back, and is out of VoiceOver's reach while another tab is open.
 struct DeckTabs: View {
     enum Tab: String, CaseIterable { case home = "Home", analyze = "Analyze", watch = "Watch", settings = "Settings" }
     @State private var tab: Tab = .home
 
+    /// Space the bar covers. Every scrolling page leaves this much room at its end (see poolDeck).
+    static let barHeight: CGFloat = 76
+
     var body: some View {
-        ZStack(alignment: .bottom) {
-            ZStack {
+        ZStack {
+            TabView(selection: $tab) {
                 page(.home) { DashboardView() }
                 page(.analyze) { AnalyzeView() }
                 page(.watch) { WatchSwimsView() }
                 page(.settings) { SettingsView() }
             }
-            FloatingTabBar(selection: $tab)
+            // Only the bar stays behind the keyboard; the pages still move the field being typed in into view.
+            VStack { Spacer(); FloatingTabBar(selection: $tab) }.ignoresSafeArea(.keyboard)
         }
-        .ignoresSafeArea(.keyboard)
     }
 
     private func page<Content: View>(_ t: Tab, @ViewBuilder _ content: () -> Content) -> some View {
-        NavigationStack { content().safeAreaPadding(.bottom, 76) }
-            .opacity(tab == t ? 1 : 0)
-            .allowsHitTesting(tab == t)
-            .accessibilityHidden(tab != t)
+        NavigationStack { content() }
+            .toolbar(.hidden, for: .tabBar)   // FloatingTabBar takes its place
+            .tag(t)
     }
 }
 
