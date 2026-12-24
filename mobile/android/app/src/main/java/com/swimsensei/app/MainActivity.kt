@@ -3,8 +3,10 @@ package com.swimsensei.app
 import android.app.Application
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -84,7 +86,9 @@ val STROKE_ORDER = listOf("freestyle", "breaststroke", "backstroke", "butterfly"
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The palette is light only, so the clock and battery stay dark even when the phone is in dark mode.
+        val bars = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         val app = application as SwimSenseiApp
         setContent {
             // The navigation bar's active pill is secondaryContainer: lane-rope yellow, as in the design.
@@ -141,7 +145,8 @@ fun MainScaffold(app: SwimSenseiApp) {
             }
         }
     }) { pad ->
-        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
+        // consume: the pages add the status bar's height themselves, so without it they'd leave the gap twice
+        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
             composable("home") { DashboardScreen(app, analyze = { nav.navigate("analyze") { popUpTo("home"); launchSingleTop = true } }) { id -> nav.navigate("analysis/$id") } }
             composable("analyze") { AnalyzeScreen(app) { id -> nav.navigate("analysis/$id") { popUpTo("home") } } }
             composable("watch") { WatchScreen(app) }

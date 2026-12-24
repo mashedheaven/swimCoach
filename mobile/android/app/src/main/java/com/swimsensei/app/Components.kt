@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,8 +68,8 @@ fun StrokeTimeline(segments: List<MotionSegment>, timeByStyle: Map<String, Doubl
         Text(buildAnnotatedString {
             legend.forEachIndexed { i, (s, t) ->
                 if (i > 0) append("   ")
-                withStyle(SpanStyle(color = strokeColor(s))) { append("● ") }
-                append("${s.replaceFirstChar { it.uppercase() }} ${Fmt.duration(t)}")
+                withStyle(SpanStyle(color = strokeColor(s))) { append("●\u00A0") }   // no-break: the dot stays with its label
+                append("${s.replaceFirstChar { it.uppercase() }}\u00A0${Fmt.duration(t)}")
             }
         }, style = MaterialTheme.typography.bodySmall, color = Muted)
     }
@@ -114,7 +115,7 @@ fun Skeleton(modifier: Modifier = Modifier) {
 @Composable
 fun ScoreRing(value: Double?, size: Dp = 110.dp, track: Color = PoolLight, ink: Color = Ink, ring: Color? = null) {
     Box(
-        Modifier.size(size).semantics { contentDescription = value?.let { "Score ${it.toInt()} out of 100" } ?: "No technique score" },
+        Modifier.size(size).semantics { contentDescription = value?.let { "Score ${pct(it)} out of 100" } ?: "No technique score" },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.size(size)) {
@@ -124,17 +125,23 @@ fun ScoreRing(value: Double?, size: Dp = 110.dp, track: Color = PoolLight, ink: 
         }
         if (value != null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${value.toInt()}", fontSize = (size.value * 0.3).sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = ink)
+                Text(pct(value), fontSize = (size.value * 0.3).sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = ink)
                 Text("out of 100", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
             }
         } else Text("No score", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
     }
 }
 
+/** Side-by-side tiles, all as tall as the tallest: on a narrow phone some labels take two lines. */
+@Composable
+fun StatRow(tiles: @Composable RowScope.() -> Unit) {
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp), content = tiles)
+}
+
 @Composable
 fun RowScope.StatTile(title: String, value: String, hint: String? = null) {
     Column(
-        Modifier.weight(1f).background(Tonal, RoundedCornerShape(20.dp)).padding(14.dp),
+        Modifier.weight(1f).fillMaxHeight().background(Tonal, RoundedCornerShape(20.dp)).padding(horizontal = 12.dp, vertical = 14.dp),
     ) {
         Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, color = Ink, maxLines = 1)
         Text(title, style = MaterialTheme.typography.labelMedium, color = Color(0xFF22404C))
@@ -164,7 +171,7 @@ fun LevelChip(level: String) {
 @Composable
 fun SeverityChip(severity: String?) {
     val (c, t) = when (severity) { "fix" -> Bad to "Fix first"; "watch" -> Warn to "Watch"; else -> Good to "On target" }
-    Text(t, color = c, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+    Text(t, color = c, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
         modifier = Modifier.background(c.copy(alpha = 0.12f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 4.dp))
 }
 
