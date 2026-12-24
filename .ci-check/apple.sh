@@ -6,6 +6,7 @@ cp -R "$HERE/ios/PhoneUITests" "$HERE/ios/WatchUITests" "$HERE/ios/SwimSenseiCI.
 SCHEME=PhoneUITests; KIND=iOS; LOOK=light
 at() { echo "$(date +%T) $*" | tee -a "$OUT/machine.txt"; }
 limit() { local s=$1; shift; "$@" & local p=$!; (sleep "$s"; kill "$p" 2>/dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2>/dev/null; }) > /dev/null 2>&1 & local w=$!; wait "$p"; local r=$?; kill "$w" 2>/dev/null; return $r; }
+early() { [ -n "${SEQ:-}" ] && { at "interim report: $1"; bash "$HERE/publish.sh" > /dev/null 2>&1 & }; true; }   # in case the machine freezes
 case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
@@ -20,11 +21,12 @@ xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
 [ -z "$UDID" ] && { { cat "$OUT/pick.txt" | tail -3; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPhone" | head -20; } >> "$OUT/machine.txt" 2>&1; python3 "$HERE/note.py" "$OUT/machine.txt" "$SUITE: no simulator"; exit 0; }
 python3 "$HERE/mock.py" "$UI/requests.log" 5001 > "$OUT/mock.txt" 2>&1 & MOCK=$!
-(limit 200 xcrun simctl boot "$UDID"; limit 400 xcrun simctl bootstatus "$UDID" -b; at "booted") > "$OUT/boot.txt" 2>&1 & BOOT=$!
+([ -n "${SEQ:-}" ] && until [ -f "$TMP/built" ]; do sleep 2; done; limit 200 xcrun simctl boot "$UDID"; limit 400 xcrun simctl bootstatus "$UDID" -b; at "booted") > "$OUT/boot.txt" 2>&1 & BOOT=$!
 at "building"; limit 780 xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES > "$TMP/build.log" 2>&1
-at "build exit $?"; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
+at "build exit $?"; touch "$TMP/built"; early built; grep -E "error:|BUILD|\.swift:[0-9]+:[0-9]+: warning:" "$TMP/build.log" | sort -u | sed "s#$ROOT/##" | head -30 | tee -a "$OUT/machine.txt"; tail -30 "$TMP/build.log" > "$OUT/build-tail.txt"
 wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
-[ $KIND = iOS ] && { limit 60 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
+[ -n "${SEQ:-}" ] && { sleep 60; uptime | tee -a "$OUT/machine.txt"; early booted; }
+[ $KIND = iOS ] && { limit 60 xcrun simctl ui "$UDID" appearance $LOOK; at "appearance set"; [ "$SUITE" = actions ] && limit 90 xcrun simctl addmedia "$UDID" "$HERE/fixtures/clip.mp4"; at "clip added"; }
 [ $KIND = iOS ] && (while sleep 45; do xcrun simctl io "$UDID" screenshot "$OUT/progress-$(date +%H%M%S).png"; done) > /dev/null 2>&1 & PROGRESS=$!
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null

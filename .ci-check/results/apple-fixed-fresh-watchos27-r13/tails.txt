@@ -1,4 +1,0 @@
-== /Users/runner/work/_temp/build.log
-Command line invocation:
-    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project mobile/ios/SwimSenseiCI.xcodeproj -scheme WatchUITests -destination id=24EFF48A-4BC4-43AC-880B-BCC4BFA6320C -derivedDataPath build -IDEBuildingContinueBuildingAfterErrors=YES
-
