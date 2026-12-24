@@ -44,9 +44,10 @@ final class WorkoutManager: NSObject, ObservableObject {
     }
 
     func start(poolLength: Double) async {
-        error = nil
+        session = nil
         do {
             try await requestAuthorization()
+            error = nil
             let cfg = HKWorkoutConfiguration()
             cfg.activityType = .swimming
             cfg.swimmingLocationType = .pool
@@ -62,11 +63,14 @@ final class WorkoutManager: NSObject, ObservableObject {
             reset()
             startDate = Date()
             s.startActivity(with: startDate)
-            try await b.beginCollection(at: startDate)
+            guard try await answered({ try await b.beginCollection(at: self.startDate) }) else {
+                throw APIError.server("Health isn't answering. Restart the watch.")
+            }
             motion.start()   // runs in the background with the workout session
             phase = .running
             WKInterfaceDevice.current().enableWaterLock()   // touchscreen off in the water; turn the crown to unlock
         } catch {
+            session?.end()   // or a workout nobody sees would go on, and drain the battery
             self.error = error.localizedDescription
             phase = .idle
         }
@@ -76,31 +80,49 @@ final class WorkoutManager: NSObject, ObservableObject {
     func resume() { session?.resume() }
 
     func end() async {
-        guard let session, let builder else { return }
+        guard let session, let builder, phase == .running || phase == .paused else { return }
         phase = .saving
+        let endDate = Date()
         let recording = motion.stop()
-        session.end()
         do {
-            try await builder.endCollection(at: Date())
-            _ = try await builder.finishWorkout()   // saved to the Health app too
+            // In the order Apple asks for: stop, wait until the session has stopped (five seconds at most), finish the
+            // workout, and only then end the session.
+            let saved = try await answered {
+                session.stopActivity(with: endDate)
+                for _ in 0..<50 where session.state != .stopped { try await Task.sleep(for: .milliseconds(100)) }
+                try await builder.endCollection(at: endDate)
+                _ = try await builder.finishWorkout()   // saved to the Health app too
+            }
+            if !saved { error = "Saved to SwimSensei, but Health didn't answer. It may be missing there." }
         } catch {
             self.error = "Saved to SwimSensei, but not to Health: \(error.localizedDescription)"
         }
-        let result = makeSession()
+        session.end()
+        let result = makeSession(endDate)
         lastResult = result
         phase = .finished
         uploaded = await PendingUploads.shared.add(result, motion: recording)
     }
+
+    /// Health doesn't always answer. Waits ten seconds for the call at most, so a swim never gets stuck; false if it's busy by then.
+    private func answered(_ call: @escaping @MainActor () async throws -> Void) async throws -> Bool {
+        let answer = Answer()
+        Task { do { try await call(); answer.result = .success(()) } catch { answer.result = .failure(error) } }
+        for _ in 0..<100 where answer.result == nil { try? await Task.sleep(for: .milliseconds(100)) }
+        try answer.result?.get()
+        return answer.result != nil
+    }
+    private final class Answer { var result: Result<Void, Error>? }
 
     private func reset() {
         distance = 0; strokes = 0; heartRate = 0; avgHeartRate = 0; maxHeartRate = 0; energy = 0; laps = []
         lastResult = nil; uploaded = nil
     }
 
-    private func makeSession() -> SwimSession {
+    private func makeSession(_ endDate: Date) -> SwimSession {
         let styles = laps.compactMap(\.style).filter { $0 != "mixed" && $0 != "kickboard" }
         let dominant = Dictionary(grouping: styles, by: { $0 }).max { $0.value.count < $1.value.count }?.key
-        let duration = builder?.elapsedTime ?? Date().timeIntervalSince(startDate)
+        let duration = builder?.elapsedTime(at: endDate) ?? endDate.timeIntervalSince(startDate)
         return SwimSession(
             clientId: UUID().uuidString, source: "apple_watch",
             startedAt: ISO8601DateFormatter().string(from: startDate), durationS: duration,
@@ -140,7 +162,7 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
         Task { @MainActor in
             switch to {
             case .running: if self.phase == .paused { self.phase = .running }
-            case .paused: self.phase = .paused
+            case .paused: if self.phase == .running { self.phase = .paused }   // not while it's being saved
             default: break
             }
         }

@@ -1,12 +1,18 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
+import { Icon, LaneRope, btn } from "./ui";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
-const input = "w-full px-4 py-3 bg-white border border-pool-200 rounded-xl focus:ring-2 focus:ring-pool-400 focus:border-pool-400 focus:outline-none text-pool-900 placeholder:text-slate-400";
+const input = "w-full h-12 px-3.5 bg-white border border-pool-200 rounded-[14px] focus:ring-2 focus:ring-pool-400 focus:border-pool-400 focus:outline-none text-ink text-base read-only:bg-pool-50";
+const FEATURES = ["Stroke recognition: freestyle, breaststroke, butterfly", "Frame-by-frame posture feedback", "Progress tracking and personalised drills", "Pool swims from your Apple Watch or Wear OS watch"];
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return <label className="flex flex-col gap-1.5"><span className="text-sm font-bold text-deep">{label}</span>{children}</label>;
+}
 
 export default function AuthForm() {
   const { signIn } = useAuth();
@@ -54,54 +60,62 @@ export default function AuthForm() {
   };
 
   return (
-    <div className="grid lg:grid-cols-2 gap-10 items-center min-h-[70vh]">
-      <div className="text-white hidden lg:block">
-        <h1 className="text-5xl font-bold leading-tight drop-shadow-lg">Your AI-powered<br />personal swimming coach</h1>
-        <p className="mt-5 text-lg text-pool-100 max-w-lg">
-          Upload a short clip of your swim. SwimSensei tracks your body with computer vision, recognises your stroke with a
-          five-model ensemble, compares your joint angles with expert swimmers and recommends drills.
+    <div className="grid lg:grid-cols-[1fr_460px] gap-12 items-center min-h-[70vh] lg:py-6">
+      <div className="hidden lg:block">
+        <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-bold bg-lane/15 text-lane">
+          <Icon name="sparkle" size={14} /> AI swim coach
+        </span>
+        <h1 className="mt-[18px] text-[64px] leading-[1.02] font-extrabold text-white">Every length,<br />read like a coach would.</h1>
+        <p className="mt-5 text-[19px] leading-relaxed text-[#BFDCE8] max-w-[560px]">
+          Upload a short side-on clip. SwimSensei tracks your body, recognises your stroke, compares your joint angles with
+          expert swimmers and picks the drills that fix the biggest gap first.
         </p>
-        <ul className="mt-6 space-y-2 text-pool-50">
-          {["Stroke recognition: freestyle, breaststroke, butterfly", "Frame-by-frame posture feedback", "Progress tracking & personalised drills"].map((t) => (
-            <li key={t} className="flex items-center gap-2"><span className="w-5 h-5 rounded-full bg-accent-yellow text-pool-900 text-xs font-bold flex items-center justify-center">✓</span>{t}</li>
+        <ul className="mt-7 flex flex-col gap-3.5">
+          {FEATURES.map((t) => (
+            <li key={t} className="flex items-center gap-3 text-[17px] text-[#E6F4F8]">
+              <span className="w-[26px] h-[26px] rounded-full bg-lane text-ink flex items-center justify-center shrink-0"><Icon name="check" size={15} strokeWidth={2.6} /></span>{t}
+            </li>
           ))}
         </ul>
+        <LaneRope floats={28} height={7} className="mt-8 max-w-[420px]" />
       </div>
 
-      <div className="glass-panel w-full max-w-md mx-auto p-8 sm:p-10 rounded-2xl">
-        <h2 className="text-3xl font-bold text-pool-900 mb-1">{titles[mode]}</h2>
-        <p className="text-slate-600 mb-6 text-sm">
+      <div className="glass-panel !bg-white/92 w-full max-w-[460px] mx-auto p-7 sm:p-9 rounded-[28px]">
+        <h2 className="text-[32px] font-extrabold text-ink mb-1.5">{titles[mode]}</h2>
+        <p className="text-muted mb-6 text-[15px]">
           {mode === "login" ? "Log in to analyse your swims." : mode === "signup" ? "Start tracking your technique in minutes." : "We'll help you get back in the water."}
         </p>
 
-        {message && <div className="bg-green-50 border border-green-200 text-green-800 p-3 rounded-lg mb-4 text-sm">{message}</div>}
-        {error && <div className="bg-red-50 border border-red-200 text-red-800 p-3 rounded-lg mb-4 text-sm" role="alert">{error}</div>}
+        {message && <div className="bg-[#E2F4EC] text-[#10774F] font-bold px-3.5 py-3 rounded-xl mb-4 text-sm">{message}</div>}
+        {error && <div className="bg-[#FBE9E7] text-[#8E2219] font-bold px-3.5 py-3 rounded-xl mb-4 text-sm" role="alert">{error}</div>}
 
         <form onSubmit={submit} className="space-y-4">
           {mode === "signup" && (
-            <input className={input} placeholder="Full name" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
+            <Field label="Full name"><input className={input} value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" /></Field>
           )}
-          <input className={input} type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" readOnly={mode === "reset"} />
+          <Field label="Email address"><input className={input} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" readOnly={mode === "reset"} /></Field>
           {mode !== "forgot" && (
-            <input className={input} type="password" placeholder={mode === "reset" ? "New password" : "Password"} value={password}
-              onChange={(e) => setPassword(e.target.value)} required minLength={mode === "login" ? undefined : 6}
-              autoComplete={mode === "login" ? "current-password" : "new-password"} />
+            <Field label={mode === "reset" ? "New password" : "Password"}>
+              <input className={input} type="password" value={password}
+                onChange={(e) => setPassword(e.target.value)} required minLength={mode === "login" ? undefined : 6}
+                autoComplete={mode === "login" ? "current-password" : "new-password"} />
+            </Field>
           )}
           {mode === "reset" && (
-            <input className={input} type="password" placeholder="Confirm new password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required autoComplete="new-password" />
+            <Field label="Confirm new password"><input className={input} type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required autoComplete="new-password" /></Field>
           )}
           {mode === "login" && (
             <div className="text-right -mt-1">
-              <button type="button" onClick={() => switchMode("forgot")} className="text-sm font-medium text-pool-600 hover:text-pool-800">Forgot password?</button>
+              <button type="button" onClick={() => switchMode("forgot")} className="text-sm font-bold text-pool-600 hover:text-pool-800">Forgot password?</button>
             </div>
           )}
           <button type="submit" disabled={busy}
-            className="w-full bg-pool-600 text-white py-3 rounded-xl hover:bg-pool-700 shadow-md font-bold text-lg disabled:opacity-60">
+            className={`${btn.primary} w-full min-h-[54px] text-[17px] mt-1`}>
             {busy ? "Please wait…" : mode === "login" ? "Log in" : mode === "signup" ? "Sign up" : mode === "forgot" ? "Continue" : "Reset password"}
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-pool-200/60 text-center text-sm text-slate-600">
+        <div className="mt-6 pt-[18px] border-t border-pool-200 text-center text-[15px] text-muted">
           {mode === "login" ? (
             <>New to SwimSensei? <button onClick={() => switchMode("signup")} className="text-pool-700 font-bold hover:underline">Create an account</button></>
           ) : (

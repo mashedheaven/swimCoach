@@ -31,54 +31,58 @@ struct AnalyzeView: View {
 
     var body: some View {
         Form {
-            Section {
-                PhotosPicker(selection: $pickerItem, matching: .videos) {
-                    Label("Choose a video", systemImage: "photo.on.rectangle")
-                }
-                if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button { showCamera = true } label: { Label("Record a swim", systemImage: "video") }
-                }
-                if let movie {
-                    Label(movie.lastPathComponent, systemImage: "film").font(.callout).foregroundStyle(.secondary)
-                }
-            } header: { Text("Video") } footer: {
-                Text("Side-on, whole body in frame, steady camera, 10–60 s of continuous swimming. Only the first 60 s are analysed.")
-            }
-
-            Section("Stroke (optional)") {
-                Picker("Stroke", selection: $strokeHint) {
-                    Text("Detect automatically").tag("")
-                    Text("Freestyle").tag("freestyle")
-                    Text("Breaststroke").tag("breaststroke")
-                    Text("Butterfly").tag("butterfly")
-                }
-            }
-
-            Section {
-                Toggle("I have consent from everyone in this video", isOn: $consent)
-            }
-
-            if let error {
+            Group {
                 Section {
-                    ErrorBanner(message: error)
-                    ForEach(tips, id: \.self) { Text("• \($0)").font(.caption) }
+                    PhotosPicker(selection: $pickerItem, matching: .videos) {
+                        Label("Choose a video", systemImage: "photo.on.rectangle")
+                    }
+                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                        Button { showCamera = true } label: { Label("Record a swim", systemImage: "video") }
+                    }
+                    if let movie {
+                        Label(movie.lastPathComponent, systemImage: "film").font(.callout).foregroundStyle(.secondary)
+                    }
+                } header: { Text("Video") } footer: {
+                    Text("Side-on, whole body in frame, steady camera, 10–60 s of continuous swimming. Only the first 60 s are analysed.")
                 }
-            }
 
-            Section {
-                if let stage {
-                    VStack(alignment: .leading) {
-                        Text(stage).font(.callout)
-                        ProgressView(value: progress)
+                Section("Stroke (optional)") {
+                    Picker("Stroke", selection: $strokeHint) {
+                        Text("Detect automatically").tag("")
+                        Text("Freestyle").tag("freestyle")
+                        Text("Breaststroke").tag("breaststroke")
+                        Text("Butterfly").tag("butterfly")
                     }
-                } else {
-                    Button { Task { await analyze() } } label: {
-                        HStack { Spacer(); Text("Analyse").bold(); Spacer() }
+                }
+
+                Section {
+                    Toggle("I have consent from everyone in this video", isOn: $consent)
+                }
+
+                if let error {
+                    Section {
+                        ErrorBanner(message: error)
+                        ForEach(tips, id: \.self) { Text("• \($0)").font(.caption) }
                     }
-                    .disabled(movie == nil || !consent)
+                }
+
+                Section {
+                    if let stage {
+                        VStack(alignment: .leading) {
+                            Text(stage).font(.callout)
+                            ProgressView(value: progress)
+                        }
+                    } else {
+                        Button { Task { await analyze() } } label: {
+                            HStack { Spacer(); Text("Analyse").bold(); Spacer() }
+                        }
+                        .disabled(movie == nil || !consent)
+                    }
                 }
             }
+            .listRowBackground(GlassRow())
         }
+        .poolDeck()
         .navigationTitle("Analyse a swim")
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }

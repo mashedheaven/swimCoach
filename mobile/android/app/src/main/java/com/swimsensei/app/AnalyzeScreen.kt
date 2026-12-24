@@ -95,7 +95,7 @@ fun AnalyzeScreen(app: SwimSenseiApp, done: (Int) -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(Color(0xFFF5F7FA)).statusBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+    Column(Modifier.fillMaxSize().background(Surface).statusBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Analyse a swim", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         SectionCard("Video") {
@@ -110,7 +110,7 @@ fun AnalyzeScreen(app: SwimSenseiApp, done: (Int) -> Unit) {
             }
             video?.let { Text("🎞 ${it.name.substringAfter('-').substringAfter('-')}", color = Color.DarkGray) }
             Text("Side-on, whole body in frame, steady camera, 10–60 s of continuous swimming. Only the first 60 s are analysed.",
-                style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                style = MaterialTheme.typography.bodySmall, color = Muted)
         }
         SectionCard("Stroke (optional)") {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

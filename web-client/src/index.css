@@ -1,34 +1,72 @@
 @import "tailwindcss";
 
+/* SwimSensei look: pool tiles under frosted glass, lane ropes between sections.
+   The pool-* scale is re-pointed at the deck palette so every existing utility follows it. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  
-  --color-pool-100: #E0F2FE;
-  --color-pool-200: #BAE6FD;
-  --color-pool-300: #7DD3FC;
-  --color-pool-400: #38BDF8;
-  --color-pool-500: #0EA5E9;
-  --color-pool-600: #0284C7;
-  --color-pool-700: #0369A1;
-  --color-pool-800: #075985;
-  --color-pool-900: #0C4A6E;
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-accent-yellow: #FFD166;
-  --color-accent-yellow-hover: #FCA311;
+  --color-pool-50: #F4FAFC;
+  --color-pool-100: #DDEFF6;
+  --color-pool-200: #C9DFE6;
+  --color-pool-300: #9CCBDD;
+  --color-pool-400: #4C9CC8;
+  --color-pool-500: #1E7DB4;
+  --color-pool-600: #0B6BA3;
+  --color-pool-700: #095A8A;
+  --color-pool-800: #0A3A52;
+  --color-pool-900: #08202B;
+
+  --color-ink: #08202B;
+  --color-deep: #0A3A52;
+  --color-tile: #E4F2F6;
+  --color-lane: #FFD23F;
+  --color-muted: #456270;
+  --color-rule: #D3E6EC;
+
+  --color-accent-yellow: #FFD23F;
+  --color-accent-yellow-hover: #F5C211;
 }
 
 @layer base {
   body {
-    @apply font-sans text-slate-800 bg-slate-50 antialiased;
+    @apply font-sans text-ink bg-tile antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .tiles {
+    background-color: var(--color-tile);
+    background-image: linear-gradient(rgb(11 107 163 / .075) 1px, transparent 1px), linear-gradient(90deg, rgb(11 107 163 / .075) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .tiles-deep {
+    background-color: #06283A;
+    background-image: linear-gradient(rgb(140 210 240 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(140 210 240 / .07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .glass-panel {
+    background: rgb(255 255 255 / .66);
+    backdrop-filter: blur(20px) saturate(1.5);
+    border: 1px solid rgb(255 255 255 / .85);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 14px 34px -16px rgb(8 32 43 / .28);
+  }
+  .glass-panel-dark {
+    background: rgb(8 32 43 / .62);
+    backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / .14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 14px 34px -14px rgb(0 0 0 / .45);
+  }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+  .skeleton {
+    background: linear-gradient(90deg, #E3EEF2 0%, #F1F7F9 50%, #E3EEF2 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
   }
 }
 
-/* Custom utilities */
-@layer utilities {
-  .glass-panel {
-    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-xl;
-  }
-  .glass-panel-dark {
-    @apply bg-pool-900/80 backdrop-blur-md border border-pool-700/50 shadow-xl;
-  }
-}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

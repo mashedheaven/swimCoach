@@ -239,6 +239,9 @@ export interface HistoryRow {
   confirmed_stroke: Stroke | null;
 }
 
+/** The stroke to show, filter and label by: what the swimmer confirmed, else what the analysis recognised. */
+export const strokeOf = (v: HistoryRow): Stroke => v.confirmed_stroke || v.stroke;
+
 export interface Job {
   status: "running" | "done" | "error";
   stage: string;
@@ -257,6 +260,51 @@ export interface ModelsInfo {
   clip: ({ mode: string } & ClipResult["probe_info"]) | null;
   video?: VideoProbeInfo | null;
   reference_strokes: Record<string, { frames: number; rhythm?: { stroke_rate_median: number; consistency_median: number; videos: number } }>;
+}
+
+/** One stretch of a watch swim in a single style, from the wrist motion (sensing/wrist_motion.py). */
+export interface MotionSegment { start: number; end: number; style: string; confidence?: number | null; stroke_rate?: number | null }
+
+export interface MotionSummary {
+  style?: string | null;
+  probabilities?: Record<string, number> | null;
+  time_s?: Record<string, number> | null;
+  swim_time_s?: number | null;
+  stroke_rate?: number | null;
+  segments?: MotionSegment[] | null;
+}
+
+/** A pool swim recorded on a linked watch (backend/api/devices._session_dict). */
+export interface SwimSession {
+  id: number;
+  client_id: string | null;
+  source: string;
+  started_at: string;
+  duration_s: number;
+  distance_m: number | null;
+  pool_length_m: number | null;
+  laps: number | null;
+  strokes: number | null;
+  avg_hr: number | null;
+  max_hr: number | null;
+  calories: number | null;
+  stroke_style: string | null;
+  pace_per_100m_s: number | null;
+  strokes_per_lap: number | null;
+  motion: MotionSummary | null;
+  motion_style: string | null;
+}
+
+export interface LinkedDevice { id: number; name: string | null; platform: "apple_watch" | "wear_os" | "ios" | "android" | string; linked_at: string | null; last_seen: string | null }
+
+export interface WatchSummary {
+  user: { name: string };
+  latest_analysis: {
+    video_id: number; stroke: Stroke; score: number | null; skill_level: string | null; date: string | null;
+    stroke_rate: number | null; top_cue: string | null; drill: { name: string; reps: string; focus: string } | null;
+  } | null;
+  week: { sessions: number; distance_m: number; duration_s: number };
+  last_swim: SwimSession | null;
 }
 
 // ---------- Endpoints ----------
@@ -293,6 +341,37 @@ export const api = {
   completeDrill: (drillId: number, completed: boolean, videoId?: number) =>
     request<{ status: string }>("/complete_drill", { method: "POST", body: JSON.stringify({ drill_id: drillId, completed, video_id: videoId }) }),
   models: () => request<ModelsInfo>("/models"),
+
+  // Watches: pool swims, linking by the 6-character code the watch shows, and the weekly summary.
+  swimSessions: () => request<{ sessions: SwimSession[] }>("/swim_sessions").then((d) => d.sessions),
+  deleteSwim: (id: number) => request<{ status: string }>(`/swim_sessions/${id}`, { method: "DELETE" }),
+  devices: () => request<{ devices: LinkedDevice[] }>("/devices").then((d) => d.devices),
+  linkDevice: (code: string) =>
+    request<{ status: string; device: { id: number; name: string; platform: string } }>("/device/link", { method: "POST", body: JSON.stringify({ code }) }),
+  unlinkDevice: (id: number) => request<{ status: string }>(`/devices/${id}`, { method: "DELETE" }),
+  watchSummary: () => request<WatchSummary>("/watch/summary"),
+};
+
+// Same formats as the phone apps (mobile/ios/Shared/Models.swift · Fmt).
+export const fmt = {
+  duration(s?: number | null) {
+    if (s == null) return "–";
+    const t = Math.round(s), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+    return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
+  },
+  hours(s?: number | null) {
+    if (!s) return "0:00";
+    const m = Math.round(s / 60);
+    return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  },
+  /** Time per 100 m. Put the unit in the label: "2:07/100 m" is too wide for a column of the swim card. */
+  pace(secPer100?: number | null) {
+    return !secPer100 || secPer100 <= 0 ? "–" : fmt.duration(secPer100);
+  },
+  distance(m?: number | null) {
+    if (m == null) return "–";
+    return m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`;
+  },
 };
 
 export const titleCase = (s?: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");

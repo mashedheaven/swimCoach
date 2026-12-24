@@ -103,7 +103,7 @@ The watch app is embedded in the iPhone app. To run it in the Apple Watch simula
 xcrun simctl install <watch-udid> build/Build/Products/Debug-watchsimulator/SwimSenseiWatch.app
 xcrun simctl launch <watch-udid> com.swimsensei.app.watchkitapp
 ```
-During a workout the watchOS simulator generates fake data (distance, strokes, heart rate, energy and lap events), so you can test a pool swim from start to upload. It labels every lap's stroke style "mixed". Real swim detection, per-lap stroke styles and water lock need a real Apple Watch and a signing team.
+During a workout the watchOS simulator generates fake data (distance, strokes, heart rate, energy and lap events), so you can test a pool swim from start to upload. It labels every lap's stroke style "mixed". After a swim, the simulator's Health often stops answering, and the app says so: restart the simulator before the next one. Real swim detection, per-lap stroke styles and water lock need a real Apple Watch and a signing team.
 
 ### Android + Wear OS
 Requires JDK 17 and the Android SDK (`ANDROID_HOME`).

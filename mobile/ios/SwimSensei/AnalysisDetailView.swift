@@ -19,6 +19,7 @@ struct AnalysisDetailView: View {
             }
             .padding()
         }
+        .poolDeck()
         .navigationTitle(a?.filename ?? "Analysis")
         .navigationBarTitleDisplayMode(.inline)
         .task { if a == nil { a = preloaded }; await load() }
@@ -26,14 +27,22 @@ struct AnalysisDetailView: View {
     }
 
     @ViewBuilder private func content(_ a: Analysis) -> some View {
-        HStack(spacing: 16) {
-            ScoreRing(value: a.scores.overall)
-            VStack(alignment: .leading, spacing: 6) {
-                StrokeBadge(stroke: a.stroke)
-                if let s = a.skillLevel { Text(s).font(.headline) }
-                Text(a.feedback?.message ?? "").font(.caption).foregroundStyle(.secondary)
+        // Score card: ring, the stroke as the headline, level and how sure the classifier is.
+        VStack(spacing: 10) {
+            ScoreRing(value: a.scores.overall, size: 150)
+            Text(a.stroke.capitalized).font(.system(size: 30, weight: .heavy, design: .rounded))
+            HStack(spacing: 8) {
+                if let s = a.skillLevel { LevelBadge(level: s) }
+                Text("\(Int((a.classification.confidence * 100).rounded()))%\(a.watch?.fused != nil ? " · video + watch" : "")")
+                    .font(.footnote).foregroundStyle(Theme.muted)
+            }
+            if let m = a.feedback?.message, !m.isEmpty {
+                Text(m).font(.subheadline).foregroundStyle(Color(hex: 0x22404C)).multilineTextAlignment(.center)
             }
         }
+        .padding(20)
+        .frame(maxWidth: .infinity)
+        .glass(cornerRadius: 28)
 
         strokeCheck(a)
 
@@ -49,13 +58,17 @@ struct AnalysisDetailView: View {
         if let w = a.watch, let probs = w.probabilities { watchSection(w, probs, a) }
 
         if let cues = a.feedback?.cues, !cues.isEmpty {
-            section("What to work on") {
-                ForEach(cues) { c in
-                    HStack(alignment: .top, spacing: 10) {
-                        Circle().fill(Theme.severity(c.severity)).frame(width: 10, height: 10).padding(.top, 5)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(c.label ?? "Tip").font(.subheadline.weight(.semibold))
-                            Text(c.message ?? "").font(.callout).foregroundStyle(.secondary)
+            section("Coaching") {
+                ForEach(Array(cues.enumerated()), id: \.element.id) { i, c in
+                    HStack(alignment: .top, spacing: 12) {
+                        Text("\(i + 1)").font(.system(.caption, design: .monospaced).weight(.semibold)).foregroundStyle(.white)
+                            .frame(width: 28, height: 28).background(Theme.pool, in: Circle())
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 8) {
+                                Text(c.label ?? "Tip").font(.subheadline.weight(.bold))
+                                SeverityChip(severity: c.severity)
+                            }
+                            Text(c.message ?? "").font(.callout).foregroundStyle(Color(hex: 0x22404C))
                         }
                     }
                 }
@@ -72,12 +85,16 @@ struct AnalysisDetailView: View {
                             Button { zoomed = f } label: {
                                 VStack(alignment: .leading, spacing: 4) {
                                     AsyncImage(url: APIClient.shared.mediaURL(f.url)) { img in img.resizable().scaledToFill() }
-                                        placeholder: { Color(.secondarySystemBackground) }
-                                        .frame(width: 160, height: 100).clipShape(RoundedRectangle(cornerRadius: 10))
+                                        placeholder: { SkeletonBlock(cornerRadius: 0) }
+                                        .frame(width: 200, height: 112).clipped()
                                     Text(String(format: "%.1f s%@", f.time, f.anomaly == true ? " · unusual" : ""))
-                                        .font(.caption).foregroundStyle(f.anomaly == true ? Theme.watch : .secondary)
+                                        .font(.system(.caption, design: .monospaced).weight(.semibold))
+                                        .foregroundStyle(f.anomaly == true ? Theme.watch : Theme.ink)
+                                        .padding(.horizontal, 10).padding(.bottom, 8)
                                 }
                             }
+                            .background(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .buttonStyle(.plain)
                         }
                     }
@@ -88,17 +105,19 @@ struct AnalysisDetailView: View {
         if let drills = a.drills, !drills.isEmpty {
             section("Drills for you") {
                 ForEach(drills) { d in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(d.name).font(.subheadline.weight(.semibold))
-                        if let f = d.focus { Text(f).font(.callout) }
-                        if let r = d.reps { Text(r).font(.caption).foregroundStyle(.secondary) }
+                    HStack(spacing: 12) {
+                        Image(systemName: "figure.pool.swim").foregroundStyle(Theme.pool).accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(d.name).font(.subheadline.weight(.bold))
+                            Text([d.focus, d.reps].compactMap { $0 }.joined(separator: " · ")).font(.footnote).foregroundStyle(Theme.muted)
+                        }
                     }
                 }
             }
         }
 
         if let w = a.warnings, !w.isEmpty {
-            section("Notes") { ForEach(w, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) } }
+            section("Notes") { ForEach(w, id: \.self) { Text($0).font(.footnote).foregroundStyle(Theme.muted) } }
         }
     }
 
@@ -107,18 +126,20 @@ struct AnalysisDetailView: View {
             if let r = reanalysing {
                 HStack { ProgressView(); Text(r).font(.callout) }
             } else if let c = a.confirmedStroke {
-                Label("You confirmed \(c.capitalized)", systemImage: "checkmark.seal").font(.callout).foregroundStyle(Theme.good)
+                Label("You confirmed \(c.capitalized)", systemImage: "checkmark.seal").font(.callout.weight(.semibold)).foregroundStyle(Theme.good)
             } else {
-                Text("Is \(a.stroke.capitalized) right? (\(Int(a.classification.confidence * 100))% confidence)").font(.callout)
-                HStack {
-                    Button("Yes, correct") { Task { await confirm(a.stroke) } }.buttonStyle(.borderedProminent)
-                    Button("Wrong stroke?") { showCorrection = true }.buttonStyle(.bordered)
+                Text("Is **\(a.stroke.capitalized)** right? (\(pct(a.classification.confidence * 100))% confidence)").font(.callout)
+                HStack(spacing: 8) {
+                    Button { Task { await confirm(a.stroke) } } label: { Text("Yes, correct").frame(maxWidth: .infinity, minHeight: 36) }
+                        .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+                    Button { showCorrection = true } label: { Text("Wrong stroke?").frame(maxWidth: .infinity, minHeight: 36) }
+                        .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14)).tint(Theme.ink)
                 }
             }
         }
-        .padding(12)
+        .padding(.horizontal, 16).padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.poolLight, in: RoundedRectangle(cornerRadius: 12))
+        .glass(cornerRadius: 22)
         .confirmationDialog("Which stroke is it?", isPresented: $showCorrection) {
             ForEach(["freestyle", "breaststroke", "butterfly"].filter { $0 != a.stroke }, id: \.self) { s in
                 Button(s.capitalized) { Task { await confirm(s) } }
@@ -151,14 +172,15 @@ struct AnalysisDetailView: View {
         }
     }
 
+    /// Small caps label over a glass group, like the grouped lists on the other tabs.
     private func section<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.headline)
-            c()
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title.uppercased()).font(.caption.weight(.bold)).tracking(0.7).foregroundStyle(Theme.muted).padding(.horizontal, 6)
+            VStack(alignment: .leading, spacing: 12) { c() }
+                .padding(.horizontal, 16).padding(.vertical, 14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glass(cornerRadius: 22)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func load() async {
