@@ -1,0 +1,51 @@
+Xcode 26.6 Build version 17F113 Apple Watch SE 3 (40mm), watchOS 26.5, SDK 26.5, 79708234-3D6E-400F-A679-B1E818A7B138
+02:44:11 building
+02:45:35 booted
+02:46:20 build exit 0
+** TEST BUILD SUCCEEDED **
+02:46:20 simulator ready
+02:53:06 testF_SwimsInARow exit 0
+02:54:40 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 11 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 12 m | 0:21 | Pace 2:52 /100m | 2 laps · 11 strokes/lap | Avg HR 133 bpm | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  second: Health is stuck, and the app says so
+[watch] info  second, message (5.75, 161.0, 150.5, 17.0), picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  second, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
+[watch] info  Health: no way on; app: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start // system: 2:52 AM, Water Lock | Water Lock | Water drop | 2:52 AM
+[watch] FAIL  third: Health is stuck, and the app says so
+[watch] info  third, message none, picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  third, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start
+[watch] PASS  plain: Health is stuck, and the app says so
+[watch] info  plain, message (5.75, 161.0, 150.5, 17.0), picker ?, title (45.5, 25.0, 107.0, 19.5), screen (162.0, 197.0)
+[watch] info  plain, not started: SwimSensei | Back | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch.
+02:47:36.284  start: asking Health
+02:48:14.749  start: Health answered
+02:48:14.768  start: session made, state 1
+02:48:14.784  start: activity started, state 1
+02:48:15.049  state 1 -> 2
+02:48:15.124  start: collecting, state 2
+02:48:35.442  stopping, state 2
+02:48:40.687  waited, state 2
+02:48:40.786  endCollection done
+02:48:45.991  saving 20.655957 s, 2 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
+02:49:44.067  start: asking Health
+02:49:44.106  start: Health answered
+02:49:44.107  start: session made, state 1
+02:49:44.108  start: activity started, state 1
+02:49:54.778  start failed: Health isn't answering. Restart the watch.
+02:51:29.600  start: asking Health
+02:53:48.083  start: asking Health
+02:53:48.097  start: Health answered
+02:53:48.098  start: session made, state 1
+02:53:48.099  start: activity started, state 1
+02:53:58.677  start failed: Health isn't answering. Restart the watch.
+  swim: {"duration_s": 20.655956983566284, "distance_m": 12, "laps": 2, "strokes": 21, "avg_hr": 133}
