@@ -1,0 +1,3 @@
+Xcode 26.6 Build version 17F113 Apple Watch SE 3 (40mm), watchOS 26.5, SDK 26.5, 79708234-3D6E-400F-A679-B1E818A7B138
+02:41:00 building
+02:42:19 booted
