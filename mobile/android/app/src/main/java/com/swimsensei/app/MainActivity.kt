@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -144,7 +145,8 @@ fun MainScaffold(app: SwimSenseiApp) {
             }
         }
     }) { pad ->
-        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad)) {
+        // consume: the pages add the status bar's height themselves, so without it they'd leave the gap twice
+        NavHost(nav, startDestination = "home", modifier = Modifier.padding(pad).consumeWindowInsets(pad)) {
             composable("home") { DashboardScreen(app, analyze = { nav.navigate("analyze") { popUpTo("home"); launchSingleTop = true } }) { id -> nav.navigate("analysis/$id") } }
             composable("analyze") { AnalyzeScreen(app) { id -> nav.navigate("analysis/$id") { popUpTo("home") } } }
             composable("watch") { WatchScreen(app) }
