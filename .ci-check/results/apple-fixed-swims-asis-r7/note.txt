@@ -1,0 +1,18 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+build exit 0
+** TEST BUILD SUCCEEDED **
+testC_Swims exit 65
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  swim 1 is saved (waited 1 s)
+[watch] PASS  swim 1: Done returns to Home
+01:26:16.965  state 1 -> 2
+01:26:34.260  end(): state 2
+01:26:34.260  session.end() returned, state 2
+01:26:34.290  endCollection done
+01:26:34.311  finishWorkout done
+01:26:34.311  making the session, error: none
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:107: error: -[WatchUITests.WatchUITests testC_Swims] : Failed to tap Any (First Match): No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate 'label CONTAINS "Resume"'`, given input App element pid: 3937
