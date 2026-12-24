@@ -1,0 +1,28 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+01:33:11 building
+01:34:22 booted
+01:35:06 build exit 0
+** TEST BUILD SUCCEEDED **
+01:35:06 simulator ready
+01:36:59 testC_PlainSwim exit 0
+01:38:58 testD_PausedSwim exit 0
+01:40:56 testE_EndWhilePaused exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  plain: the swim is saved (after 1 s)
+[watch] PASS  plain: its time is the swim's own (0:16 when tapping End, 0:16 in the summary)
+[watch] PASS  plain: Done returns to Home
+[watch] info  Health: no way on; app: Back | Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:38 AM, Disconnected | Disconnected | 1:38 AM | iphone.slash
+[watch] FAIL  paused and resumed: the swim starts
+[watch] info  Health: no way on; app: Back | Pool length | Pool length | Start | 25 m | 50 m | Play | Start // system: 1:40 AM, Disconnected | Disconnected | 1:40 AM | iphone.slash
+[watch] FAIL  ended while paused: the swim starts
+01:36:35.490  state 1 -> 2
+01:36:51.576  end(): state 2
+01:36:51.576  session.end() returned, state 2
+01:36:51.603  endCollection done
+01:36:51.622  finishWorkout done
+01:36:51.622  making the session, error: none
+  swim: {"duration_s": 16.384691953659058, "distance_m": 17, "laps": 1, "strokes": 33, "avg_hr": 119.8181818181818}
