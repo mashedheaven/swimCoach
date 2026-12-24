@@ -1,0 +1,2 @@
+Test Case '-[WatchUITests.WatchUITests testE_EndWhilePaused]' passed (89.833 seconds).
+Test Case '-[WatchUITests.WatchUITests testE_EndWhilePaused]' started.
