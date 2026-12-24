@@ -55,8 +55,12 @@ object SwimTracker {
 
     private val callback = object : ExerciseUpdateCallback {
         override fun onExerciseUpdateReceived(update: ExerciseUpdate) {
-            val m = update.latestMetrics
             var s = _state.value
+            // Health Services can deliver a last update or two after end() is done. The swim is saved by then; letting them
+            // through turned the summary back into the "ending" spinner, for good. (Idle with an error is different: start()
+            // failed halfway, but the swim is running, and its next update brings it back on screen.)
+            if (s.phase == LiveSwim.Phase.ENDED || (s.phase == LiveSwim.Phase.IDLE && s.error == null)) return
+            val m = update.latestMetrics
             m.getData(DataType.DISTANCE_TOTAL)?.let { s = s.copy(distanceM = it.total) }
             m.getData(DataType.CALORIES_TOTAL)?.let { s = s.copy(calories = it.total) }
             val strokes = m.getData(DataType.SWIMMING_STROKES).sumOf { it.value }
@@ -70,9 +74,9 @@ object SwimTracker {
             update.activeDurationCheckpoint?.let { s = s.copy(activeDuration = it.activeDuration, durationCheckpointAt = it.time) }
             val st = update.exerciseStateInfo.state
             s = s.copy(phase = when {
-                st.isEnded -> s.phase.takeIf { it == LiveSwim.Phase.ENDED } ?: LiveSwim.Phase.ENDING
+                st.isEnded || s.phase == LiveSwim.Phase.ENDING -> LiveSwim.Phase.ENDING   // end() moves it on to ENDED
                 st.isPaused -> LiveSwim.Phase.PAUSED
-                else -> if (s.phase == LiveSwim.Phase.ENDING) s.phase else LiveSwim.Phase.ACTIVE
+                else -> LiveSwim.Phase.ACTIVE
             })
             _state.value = s
         }
