@@ -1,0 +1,6 @@
+[watch] PASS  an unlinked watch shows a pairing code
+[watch] PASS  it opens Home once the code is linked
+[watch] PASS  Home links to this week's totals
+[watch] info  the row reads "This week, 1 swim"
+[watch] PASS  one swim reads "1 swim"
+[watch] PASS  unlinking goes back to the pairing code
