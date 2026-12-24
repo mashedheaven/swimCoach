@@ -1,0 +1,6 @@
+Monitoring boot status for iPhone 17 (67A19394-84B0-410F-B0E3-A58B4380B622).
+Device already booted, nothing to do.
+
+.ci-check/apple.sh: line 8:  3057 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2> /dev/null; } ) > /dev/null 2>&1
+02:56:50 booted
+.ci-check/apple.sh: line 7:  3155 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && { at "stopped after $s s: $1 $2 $3"; sleep 8; kill -9 "$p" 2> /dev/null; } ) > /dev/null 2>&1
