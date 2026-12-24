@@ -1,5 +1,0 @@
-    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
-} (error = Error Domain=FBSOpenApplicationServiceErrorDomain Code=4 "Simulator device failed to launch com.swimsensei.app.watchkitapp." UserInfo={BSErrorCodeDescription=InvalidRequest, NSUnderlyingError=0xc4ccab7e0 {Error Domain=FBSOpenApplicationServiceErrorDomain Code=4 "The request to open "com.swimsensei.app.watchkitapp" failed." UserInfo={NSLocalizedDescription=The request to open "com.swimse
-2026-12-24 00:54:26.318 xcodebuild[8995:35240] [MT] IDELaunchReport: f00f76ad59649a00:f00f76ad59649a00: Finished with error: Simulator device failed to launch com.swimsensei.app.watchkitapp.
-Test Case '-[WatchUITests.WatchUITests testB_Swim]' passed (422.477 seconds).
-Test Case '-[WatchUITests.WatchUITests testB_Swim]' started.

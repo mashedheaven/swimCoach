@@ -1,4 +1,0 @@
-Xcode 26.6 Build version 17F113 Apple Watch SE (40mm) (2nd generation) (created), watchOS 26.5, SDK 26.5, 89B0EE19-C523-43AA-8418-6AFE92B30360
-build exit 0
-** TEST BUILD SUCCEEDED **
-testA_PairLookUnlink exit 0

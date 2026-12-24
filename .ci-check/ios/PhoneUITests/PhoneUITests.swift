@@ -137,8 +137,9 @@ final class PhoneUITests: XCTestCase {
         start("keyboard", signedIn: true)
         open("Settings"); XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
         let field = app.textFields.firstMatch
-        for _ in 0..<5 where !field.isHittable { app.swipeUp(velocity: .slow); sleep(1) }
-        shot("before"); check(field.isHittable, "the server field can be reached on its side"); tap(field.frame); sleep(3); shot("typing")
+        func clear() -> Bool { field.exists && field.frame.minY > 30 && field.frame.maxY < (tabFrame("Settings")?.minY ?? 0) - 6 }
+        for _ in 0..<8 where !clear() { app.swipeUp(velocity: .slow); sleep(1) }
+        shot("before"); check(clear(), "on its side, the server field can be scrolled clear of the bar"); tap(field.frame); sleep(3); shot("typing")
         let kb = app.keyboards.firstMatch
         if kb.exists {
             let f = field.frame, k = kb.frame
@@ -165,11 +166,14 @@ final class PhoneUITests: XCTestCase {
         check(any("Watch linked").waitForExistence(timeout: 8), "the right code links the watch"); shot("linked")
         code.typeText("\n"); sleep(2)      // puts the keyboard away
 
-        open("Analyze"); any("Choose a video").tap(); sleep(6); shot("picker")
-        let clip = app.images.matching(NSPredicate(format: "label CONTAINS[c] 'video'")).firstMatch
-        if clip.exists { log("info  picking \"\(clip.label)\""); tap(clip.frame) } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.42)).tap() }
-        sleep(5); shot("picked")
-        check(nodes().contains { $0.label.lowercased().contains(".mp4") || $0.label.lowercased().contains(".mov") }, "the picked video is listed")
+        // The system's picker belongs to another process: tap where the only clip is drawn, until the picker closes.
+        open("Analyze"); any("Choose a video").tap()
+        func listed() -> Bool { nodes().contains { $0.label.lowercased().contains(".mp4") || $0.label.lowercased().contains(".mov") } }
+        for i in 0..<6 where !listed() {
+            sleep(6); shot("picker-\(i)")
+            if !any("Choose a video").isHittable { app.coordinate(withNormalizedOffset: CGVector(dx: 0.16, dy: 0.43)).tap(); sleep(3) }
+        }
+        shot("picked"); check(listed(), "the picked video is listed")
         let s = app.switches.firstMatch.frame; tap(CGRect(x: s.maxX - 40, y: s.minY, width: 24, height: s.height)); sleep(1); shot("consent")
         for _ in 0..<2 { app.swipeUp() }
         let go = app.buttons["Analyse"].firstMatch; check(go.exists && go.isEnabled, "\"Analyse\" is enabled with a video and consent"); shot("ready"); go.tap(); sleep(3); shot("analysing")

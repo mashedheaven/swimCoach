@@ -1,3 +1,0 @@
-/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:118: error: -[PhoneUITests.PhoneUITests testLight] : Failed to tap Button (Element at index 0): No matches found for Descendants matching type Button from input {(
-Test Case '-[PhoneUITests.PhoneUITests testLight]' failed (118.184 seconds).
-Test Case '-[PhoneUITests.PhoneUITests testLight]' started.

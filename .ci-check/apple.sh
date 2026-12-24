@@ -26,6 +26,8 @@ for t in $TESTS; do
   grep -E "error:|Test Case|crashed|Restarting|Assertion" "$TMP/$t.log" | cut -c1-400 | sort -u | head -30 > "$OUT/$t.txt"; grep -m1 -A12 "crashed" "$TMP/$t.log" >> "$OUT/$t.txt"
 done
 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1
+[ $KIND = watchOS ] && xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'process IN {"runningboardd", "launchd_sim", "ReportCrash", "carousel"} AND eventMessage CONTAINS[c] "swimsensei"' 2>/dev/null \
+  | grep -iE "exit|terminat|jetsam|crash|kill" | cut -c1-420 | tail -40 > "$OUT/exits.txt"
 cp -R "$UI/." "$OUT/"; for f in ~/Library/Logs/DiagnosticReports/SwimSensei*; do [ -f "$f" ] && { echo "$f"; head -c 6000 "$f"; } >> "$OUT/crashes.txt"; done
 kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" 2>/dev/null; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
 python3 "$HERE/note.py" "$OUT/note.txt" "$SUITE"

@@ -1,4 +1,0 @@
-Xcode 26.6 Build version 17F113 iPad (A16), iOS 26.5, SDK 26.5, B162E23C-3E15-4C71-AEEE-BEE2161DE1D6
-build exit 0
-** TEST BUILD SUCCEEDED **
-testLight exit 0

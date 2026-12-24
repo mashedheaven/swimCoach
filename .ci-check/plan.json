@@ -2,43 +2,33 @@
  "apple": [
   {
    "variant": "fixed",
-   "suite": "light",
-   "os": "macos-15",
-   "device": "iPhone SE (3rd generation)",
-   "tag": "-se-ios18-r4"
-  },
-  {
-   "variant": "fixed",
-   "suite": "dark",
-   "os": "xcode-27",
-   "osv": "27.0",
-   "tag": "-ios27-r4"
-  },
-  {
-   "variant": "fixed",
-   "suite": "week",
+   "suite": "actions",
    "os": "macos-latest",
-   "device": "Apple Watch SE (40mm) (2nd generation)",
-   "tag": "-40mm-r4"
+   "tag": "-r5"
   },
   {
    "variant": "fixed",
-   "suite": "week",
-   "os": "xcode-27",
-   "osv": "27.0",
-   "tag": "-watchos27-r4"
+   "suite": "watch",
+   "os": "macos-latest",
+   "tag": "-r5"
+  },
+  {
+   "variant": "fixed",
+   "suite": "light",
+   "os": "macos-latest",
+   "tag": "-ios26-r5"
   }
  ],
  "android": [
   {
    "variant": "fixed",
    "suite": "wear",
-   "tag": "-r4"
+   "tag": "-late-r5"
   },
   {
-   "variant": "fixed",
-   "suite": "phone actions narrow",
-   "tag": "-r4"
+   "variant": "pr",
+   "suite": "wear",
+   "tag": "-late-r5"
   }
  ]
 }

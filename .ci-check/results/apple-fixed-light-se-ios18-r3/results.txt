@@ -1,9 +1,0 @@
-[light] PASS  the login screen appears
-[light] PASS  logging in opens Home
-[light] PASS  only the app's own tab bar shows on Home
-[light] PASS  VoiceOver on Home doesn't reach the other tabs (found: nothing)
-[light] PASS  home: its end scrolls clear of the tab bar (text ends at 571, bar starts at 597: "butterfly_first_try.mp4, Butterfly, Oct 26, 2026 a")
-[light] FAIL  an analysis opens
-[light] FAIL  analysis: no text found at the end
-[light] PASS  only the app's own tab bar shows on an analysis
-[light] FAIL  Home still shows the open analysis after a look at another tab

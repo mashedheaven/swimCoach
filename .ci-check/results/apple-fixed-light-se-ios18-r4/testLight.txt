@@ -1,2 +1,0 @@
-Test Case '-[PhoneUITests.PhoneUITests testLight]' passed (143.793 seconds).
-Test Case '-[PhoneUITests.PhoneUITests testLight]' started.

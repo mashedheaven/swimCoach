@@ -1,3 +1,0 @@
-/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:35: error: -[WatchUITests.WatchUITests testA_PairLookUnlink] : Failed to application com.swimsensei.app.watchkitapp is not running
-Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' failed (129.205 seconds).
-Test Case '-[WatchUITests.WatchUITests testA_PairLookUnlink]' started.

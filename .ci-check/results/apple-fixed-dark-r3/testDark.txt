@@ -1,3 +1,0 @@
-/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:111: error: -[PhoneUITests.PhoneUITests testDark] : Failed to not hittable: Button, {{16.0, 515.3}, {370.0, 76.7}}, label: 'freestyle_with_watch_long_file_name_from_phone.mp4, Freestyle, Dec 23, 2026 at 2:38 PM, 77'
-Test Case '-[PhoneUITests.PhoneUITests testDark]' failed (99.320 seconds).
-Test Case '-[PhoneUITests.PhoneUITests testDark]' started.

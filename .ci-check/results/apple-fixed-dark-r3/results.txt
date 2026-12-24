@@ -1,5 +1,0 @@
-[dark] PASS  the login screen appears
-[dark] PASS  logging in opens Home
-[dark] PASS  only the app's own tab bar shows on Home
-[dark] PASS  VoiceOver on Home doesn't reach the other tabs (found: nothing)
-[dark] FAIL  home: the tab bar is on screen

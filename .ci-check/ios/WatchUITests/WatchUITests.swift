@@ -39,25 +39,41 @@ final class WatchUITests: XCTestCase {
         check(any("Enter this code").exists || any("Getting a code").exists, "unlinking goes back to the pairing code")
     }
 
-    /// Health asks on the first swim: an intro with "Review", then a page of switches to write and one to read.
+    /// Health asks on the first swim: an intro with "Review", then switches for writing ("Next") and for reading ("Done").
+    /// Those pages belong to another process and aren't typed as buttons, so look for their text, in the app and in the system.
+    private let system = XCUIApplication(bundleIdentifier: "com.apple.Carousel")
+    private func find(_ label: String, exact: Bool = false) -> XCUIElement? {
+        let p = NSPredicate(format: exact ? "label ==[c] %@" : "label CONTAINS[c] %@", label)
+        for a in [app, system] {
+            let e = a.descendants(matching: .any).matching(p).firstMatch
+            if e.exists && e.isHittable { return e }
+        }
+        return nil
+    }
     private func allowHealth() {
-        for step in 0..<6 {
+        let end = Date().addingTimeInterval(20)
+        while Date() < end && !any("bpm").exists && find("Health Access") == nil && find("Review") == nil { sleep(1) }
+        for _ in 0..<4 {
+            if let b = find("Review") { b.tap(); log("info  Health: Review"); sleep(4); break }
+            app.swipeUp()
+        }
+        for page in 1...3 {
             if any("bpm").exists { return }
-            let review = app.buttons["Review"].firstMatch
-            if review.exists { if !review.isHittable { app.swipeUp() }; review.tap(); log("info  Health: Review"); sleep(3); shot("health-\(step)"); continue }
-            let all = app.switches.firstMatch
-            if all.exists, "\(all.value ?? "")" == "0" { all.tap(); sleep(1) }
+            shot("health-\(page)")
+            if let all = find("All Requested Data") { all.tap(); log("info  Health: all on, page \(page)"); sleep(1); shot("health-\(page)-on") }
             var pressed = false
-            for _ in 0..<14 where !pressed {
-                for name in ["Next", "Done", "Allow"] where !pressed {
-                    let b = app.buttons[name].firstMatch
-                    if b.exists && b.isHittable { shot("health-\(step)-\(name)"); b.tap(); pressed = true; log("info  Health: \(name)") }
+            for _ in 0..<10 where !pressed {
+                for name in ["Next", "Done", "Allow", "Continue"] where !pressed {
+                    if let b = find(name, exact: true) { b.tap(); pressed = true; log("info  Health: \(name)") }
                 }
                 if !pressed { app.swipeUp() }
             }
-            if !pressed { shot("health-\(step)-stuck"); log("info  Health: no button found; on screen: " + app.buttons.allElementsBoundByIndex.map(\.label).joined(separator: " | ")) }
             sleep(4)
+            if !pressed { shot("health-\(page)-stuck"); log("info  Health: no way on; app: \(texts(app)) // system: \(texts(system))"); return }
         }
+    }
+    private func texts(_ a: XCUIApplication) -> String {
+        a.descendants(matching: .any).allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }.prefix(25).joined(separator: " | ")
     }
 
     func testB_Swim() {
