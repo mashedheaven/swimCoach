@@ -1,0 +1,33 @@
+02:32:35.326  start: asking Health
+02:33:07.743  start: Health answered
+02:33:07.766  start: session made, state 1
+02:33:07.797  start: activity started, state 1
+02:33:08.038  start: collecting, state 1
+02:33:08.204  state 1 -> 2
+02:33:29.538  stopping, state 2
+02:33:34.805  waited, state 2
+02:33:34.845  endCollection done
+02:33:40.106  saving 21.692867 s, 2 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
+02:35:44.423  start: asking Health
+02:35:44.442  start: Health answered
+02:35:44.446  start: session made, state 1
+02:35:44.448  start: activity started, state 1
+02:35:44.565  start: collecting, state 1
+02:35:44.643  state 1 -> 2
+02:36:02.576  state 2 -> 4
+02:36:12.221  state 4 -> 2
+02:36:21.044  stopping, state 2
+02:36:26.539  waited, state 2
+02:36:26.563  endCollection done
+02:36:31.822  saving 26.925710 s, 3 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
+02:38:06.942  start: asking Health
+02:38:06.957  start: Health answered
+02:38:06.960  start: session made, state 1
+02:38:06.961  start: activity started, state 1
+02:38:07.050  state 1 -> 2
+02:38:07.069  start: collecting, state 2
+02:38:23.612  state 2 -> 4
+02:38:36.261  stopping, state 4
+02:38:41.590  waited, state 4
+02:38:41.605  endCollection done
+02:38:46.888  saving 16.645142 s, 2 laps, error: Saved to SwimSensei, but Health didn't answer. It may be missing there.
