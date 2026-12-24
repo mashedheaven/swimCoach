@@ -1,0 +1,3 @@
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:107: error: -[WatchUITests.WatchUITests testC_Swims] : Failed to tap Any (First Match): No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate 'label CONTAINS "Resume"'`, given input App element pid: 3937
+Test Case '-[WatchUITests.WatchUITests testC_Swims]' failed (108.141 seconds).
+Test Case '-[WatchUITests.WatchUITests testC_Swims]' started.

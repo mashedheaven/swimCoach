@@ -1,0 +1,40 @@
+	LaunchTAL=InvalidateAndTerminateProcess
+	NonUserInteractive=InvalidateAndTerminateProcess
+	Background=InvalidateAndTerminateProcess
+	BackgroundUI> intransientState:<RBAssertionIntransientState| strt:Fixed end:InvalidateAndTerminateProcess nvld:0.00 warn:0.00drel prevSus runningReason:0 legRes:7 doms:(null) invOnConds:{
+	SupportsBackgroundAudio> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00suspdreldom prevSus runningReason:10000 legRes:0 doms:com.apple.frontboard:SuspendableLPRunReason-Resume,com.apple.frontboard:SuspendableJetsamLimit-ActiveUI,com.apple.frontboard:SuspendableRole-Utility,com.apple.frontboard:Visibility,com.apple.frontboard:SuspendableRole-UIFocal,com.apple.frontboa
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-Foreground" sourceEnvironment:"(null)">
+			com.apple.runningboard.terminateprocess
+			com.apple.multitasking.termination,
+			com.apple.runningboard.terminateprocess,
+			com.apple.multitasking.termination,
+			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:1644-1640-214 target:[app<com.swimsensei.watchuitests.xctrunner((null))>:4490] explanation:"com.apple.frontboard.after-life.interrupted" originator:[osservice<com.apple.Carousel>:1640] intransientState:<RBAssertionIntransientState| strt:After-Originator-Exit end:Invalidate nvld:30.00 warn:0.00dom prevSus runningReason:10001 legRes:0 doms
+			com.apple.runningboard.terminateprocess,
+	LaunchTAL=InvalidateAndTerminateProcess
+	NonUserInteractive=InvalidateAndTerminateProcess
+	Background=InvalidateAndTerminateProcess
+	BackgroundUI> intransientState:<RBAssertionIntransientState| strt:Fixed end:InvalidateAndTerminateProcess nvld:0.00 warn:0.00drel prevSus runningReason:0 legRes:7 doms:(null) invOnConds:{
+			com.apple.multitasking.termination,
+			com.apple.multitasking.termination
+	SupportsBackgroundAudio> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00suspdreldom prevSus runningReason:10000 legRes:0 doms:com.apple.frontboard:SuspendableLPRunReason-Resume,com.apple.frontboard:SuspendableJetsamLimit-ActiveUI,com.apple.frontboard:SuspendableRole-Utility,com.apple.frontboard:Visibility,com.apple.frontboard:SuspendableRole-UIFocal,com.apple.frontboa
+	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"SuspendableJetsamPriority-Foreground" sourceEnvironment:"(null)">
+			com.apple.runningboard.terminateprocess,
+	}><RBAssertion| identifier:1644-1640-227 target:[app<com.swimsensei.app.watchkitapp((null))>:4936] explanation:"com.apple.frontboard.after-life.interrupted" originator:[osservice<com.apple.Carousel>:1640] intransientState:<RBAssertionIntransientState| strt:After-Originator-Exit end:Invalidate nvld:30.00 warn:0.00dom prevSus runningReason:10001 legRes:0 doms:com.apple.frontboard:AfterLife-Interrupted invOnConds:(null
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+2026-12-24 01:25:58.992 Df runningboardd[1644:4c1a] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.swimsensei.app.watchkitapp((null))>:4936] from originator [osservice<com.apple.Carousel>:1640] with description <RBSAssertionDescriptor| "Termination Resistance (forestall upgrade)" ID:1644-1640-291 target:4936 attributes:[
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+2026-12-24 01:25:59.316 Df runningboardd[1644:4c1b] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<com.swimsensei.app.watchkitapp((null))>:4936] from originator [osservice<com.apple.Carousel>:1640] with description <RBSAssertionDescriptor| "Termination Resistance (forestall upgrade)" ID:1644-1640-303 target:4936 attributes:[
+	<RBSResistTerminationGrant| terminationResistance:Interactive>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+	<RBSJetsamPriorityGrant| band:100>,
+	<RBSDurationAttribute| invalidationDuration:10.00 warningDuration:0.00 startPolicy:Fixed endPolicy:InvalidateAndTerminateProcess>
+2026-12-24 01:27:14.935 Df runningboardd[1644:79ba] [com.apple.runningboard:ttl] [app<com.swimsensei.app.watchkitapp((null))>:4936] termination reported by launchd (2, 15, 15)
+2026-12-24 01:27:14.941 Df runningboardd[1644:79ba] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.app.watchkitapp((null))>:4936]
+2026-12-24 01:27:14.943 Df runningboardd[1644:7bbd] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1640] that process [app<com.swimsensei.app.watchkitapp((null))>:4936] exited with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:signal(2) code:SIGTERM(15)>>
+2026-12-24 01:27:15.409 Df runningboardd[1644:79ba] [com.apple.runningboard:ttl] [app<com.swimsensei.watchuitests.xctrunner((null))>:4490] termination reported by launchd (0, 0, 0)
+2026-12-24 01:27:15.410 Df runningboardd[1644:79ba] [com.apple.runningboard:process] Removing assertions for terminated process: [app<com.swimsensei.watchuitests.xctrunner((null))>:4490]
+2026-12-24 01:27:15.411 Df runningboardd[1644:7bbd] [com.apple.runningboard:process] Notifying connection [osservice<com.apple.Carousel>:1640] that process [app<com.swimsensei.watchuitests.xctrunner((null))>:4490] exited with context <RBSProcessExitContext| voluntary>

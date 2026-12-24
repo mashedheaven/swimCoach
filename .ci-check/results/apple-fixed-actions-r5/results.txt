@@ -1,0 +1,12 @@
+[keyboard] PASS  it opens signed in
+[keyboard] FAIL  on its side, the server field can be scrolled clear of the bar
+[keyboard] info  no on-screen keyboard here
+[actions] PASS  it opens signed in
+[actions] PASS  "Wrong stroke?" offers the other strokes
+[actions] PASS  confirming the stroke shows it as confirmed
+[actions] PASS  a wrong watch code is explained
+[actions] PASS  the right code links the watch
+[actions] PASS  the picked video is listed
+[actions] PASS  "Analyse" is enabled with a video and consent
+[actions] PASS  the finished analysis opens by itself
+[actions] PASS  with a way back
