@@ -1,0 +1,3 @@
+Monitoring boot status for Apple Watch Series 12 (46mm) (24EFF48A-4BC4-43AC-880B-BCC4BFA6320C).
+Device already booted, nothing to do.
+
