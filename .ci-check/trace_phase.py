@@ -18,4 +18,7 @@ put("_state.value = s.copy(phase = LiveSwim.Phase.ENDED, result = result)", '''
             seen.clear(); android.util.Log.i("SwimPhase", "after the late updates: ${_state.value.phase}")
         }''')
 put("import java.util.UUID\n", "import kotlinx.coroutines.launch\n", before=True)
-open(p, "w").write(s); print("phase log and late updates added")
+if "failstart" in sys.argv:     # the first swim: Android refuses the background service after Health Services has started the exercise
+    put("            context.startForegroundService(Intent(context, ExerciseService::class.java))", """            if (!refused) { refused = true; android.util.Log.i("SwimPhase", "start() failed halfway"); throw IllegalStateException("Not allowed in the background") }\n""", before=True)
+    put("    private val callback = object : ExerciseUpdateCallback {", "    private var refused = false\n", before=True)
+open(p, "w").write(s); print("phase log and late updates added" + (", and the first start fails halfway" if "failstart" in sys.argv else ""))

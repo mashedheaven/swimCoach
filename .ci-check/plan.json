@@ -1,34 +1,15 @@
 {
- "apple": [
-  {
-   "variant": "fixed",
-   "suite": "actions",
-   "os": "macos-latest",
-   "tag": "-r5"
-  },
-  {
-   "variant": "fixed",
-   "suite": "watch",
-   "os": "macos-latest",
-   "tag": "-r5"
-  },
-  {
-   "variant": "fixed",
-   "suite": "light",
-   "os": "macos-latest",
-   "tag": "-ios26-r5"
-  }
- ],
+ "apple": [],
  "android": [
   {
    "variant": "fixed",
-   "suite": "wear",
-   "tag": "-late-r5"
+   "suite": "wear failstart",
+   "tag": "-r6"
   },
   {
    "variant": "pr",
-   "suite": "wear",
-   "tag": "-late-r5"
+   "suite": "wear failstart",
+   "tag": "-r6"
   }
  ]
 }
