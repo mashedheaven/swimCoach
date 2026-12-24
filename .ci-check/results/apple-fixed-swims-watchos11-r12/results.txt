@@ -1,0 +1,16 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 11 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 4 m | 0:21 | Pace 8:38 /100m | 1 lap · 13 strokes/lap | Saved to SwimSensei, but Health didn't answer. It may be missing there. | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  second: Health is stuck, and the app says so
+[watch] info  second, not started: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch and try again.
+[watch] FAIL  third: Home opens
+[watch] PASS  plain: Health is stuck, and the app says so
+[watch] info  plain, not started: SwimSensei | Pool length | Pool length | 25 m | 50 m | Start | Play | Start | Health isn't answering. Restart the watch and try again.

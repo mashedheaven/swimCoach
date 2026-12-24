@@ -1,0 +1,12 @@
+1798079476.55 GET /__reset 200
+1798079540.63 POST /api/device/code 200
+1798079543.68 POST /api/device/token 202
+1798079546.69 POST /api/device/token 202
+1798079549.87 POST /api/device/token 200
+1798079550.02 GET /api/watch/summary 200
+  swim: {"duration_s": 20.73819100856781, "distance_m": 4, "laps": 1, "strokes": 13, "avg_hr": null}
+1798079614.60 POST /api/swim_sessions 201
+1798079614.63 GET /api/watch/summary 200
+1798079618.42 GET /api/watch/summary 200
+1798079862.08 GET /__reset 200
+1798079905.64 GET /api/watch/summary 200

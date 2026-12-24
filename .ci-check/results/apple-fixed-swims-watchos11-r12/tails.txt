@@ -1,0 +1,107 @@
+== /Users/runner/work/_temp/build.log
+/work/swimCoach/swimCoach/mobile/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+CodeSign /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app
+/Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+Touch /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest (in target 'WatchUITests' from project 'SwimSenseiCI')
+    cd /Users/runner/work/swimCoach/swimCoach/mobile/ios
+    /usr/bin/touch -c /Users/runner/work/swimCoach/swimCoach/build/Build/Products/Debug-watchsimulator/WatchUITests-Runner.app/PlugIns/WatchUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+
+== /Users/runner/work/_temp/testC_PlainSwim.log
+ == 1` for object Any (First Match)`
+    t =    57.03s         Checking existence of `Any (First Match)`
+    t =    57.10s         Capturing element debug description
+    t =    58.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.03s         Checking existence of `Any (First Match)`
+    t =    58.11s         Capturing element debug description
+    t =    59.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.03s         Checking existence of `Any (First Match)`
+    t =    59.10s         Capturing element debug description
+    t =    60.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    60.03s         Checking existence of `Any (First Match)`
+    t =    60.08s         Capturing element debug description
+    t =    61.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.02s         Checking existence of `Any (First Match)`
+    t =    61.06s         Capturing element debug description
+    t =    61.07s     Checking existence of `Any (First Match)`
+    t =    61.11s Collecting debug information to assist test failure triage
+    t =    61.11s     Requesting snapshot of accessibility hierarchy for app with pid 23535
+    t =    61.21s Checking existence of `Any (First Match)`
+    t =    61.25s Find the Target Application 'com.swimsensei.app.watchkitapp'
+    t =    61.27s Tear Down
+Test Case '-[WatchUITests.WatchUITests testC_PlainSwim]' passed (61.501 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 02:39:22.633.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.501 (61.502) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 02:39:22.634.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.501 (61.502) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 02:39:22.634.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.501 (61.504) seconds
+2026-12-24 02:39:23.308 xcodebuild[22636:61994] [MT] IDETestOperationsObserverDebug: 73.440 elapsed -- Testing started completed.
+2026-12-24 02:39:23.308 xcodebuild[22636:61994] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:39:23.308 xcodebuild[22636:61994] [MT] IDETestOperationsObserverDebug: 73.440 sec, +73.440 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testC_PlainSwim.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+== /Users/runner/work/_temp/testF_SwimsInARow.log
+h)`
+    t =   318.50s         Capturing element debug description
+    t =   319.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   319.33s         Checking existence of `Any (First Match)`
+    t =   319.52s         Capturing element debug description
+    t =   320.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   320.33s         Checking existence of `Any (First Match)`
+    t =   320.37s         Capturing element debug description
+    t =   321.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   321.41s         Checking existence of `Any (First Match)`
+    t =   321.45s         Capturing element debug description
+    t =   322.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   322.38s         Checking existence of `Any (First Match)`
+    t =   322.41s         Capturing element debug description
+    t =   323.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   323.34s         Checking existence of `Any (First Match)`
+    t =   323.38s         Capturing element debug description
+    t =   323.39s     Checking existence of `Any (First Match)`
+    t =   323.43s Collecting debug information to assist test failure triage
+    t =   323.43s     Requesting snapshot of accessibility hierarchy for app with pid 7202
+    t =   323.54s Tear Down
+Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' passed (323.836 seconds).
+Test Suite 'WatchUITests' passed at 2026-12-24 02:37:39.627.
+	 Executed 1 test, with 0 failures (0 unexpected) in 323.836 (323.836) seconds
+Test Suite 'WatchUITests.xctest' passed at 2026-12-24 02:37:39.628.
+	 Executed 1 test, with 0 failures (0 unexpected) in 323.836 (323.837) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 02:37:39.628.
+	 Executed 1 test, with 0 failures (0 unexpected) in 323.836 (323.837) seconds
+2026-12-24 02:37:41.136 xcodebuild[6125:20974] [MT] IDETestOperationsObserverDebug: 357.115 elapsed -- Testing started completed.
+2026-12-24 02:37:41.138 xcodebuild[6125:20974] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 02:37:41.138 xcodebuild[6125:20974] [MT] IDETestOperationsObserverDebug: 357.115 sec, +357.115 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/testF_SwimsInARow.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
