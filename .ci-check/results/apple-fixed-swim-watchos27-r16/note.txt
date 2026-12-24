@@ -1,0 +1,36 @@
+Xcode 27.1 Build version 27A9275 Apple Watch Series 12 (46mm), watchOS 27.0, SDK 27.0, 24EFF48A-4BC4-43AC-880B-BCC4BFA6320C
+03:14:49 building
+03:15:18 build exit 0
+03:15:18 interim report: built
+** TEST BUILD SUCCEEDED **
+03:16:26 booted
+03:16:27 simulator ready
+03:25:19 load 6
+03:25:19 interim report: booted
+03:27:35 testC_PlainSwim exit 0
+03:27:35 interim report: testC_PlainSwim
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Continue
+[watch] info  Health: full history
+[watch] info  Health: Done
+[watch] PASS  plain: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  plain: the swim is saved (after 6 s)
+[watch] PASS  plain: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  plain, summary: SwimSensei | Swim saved | 15 m | 0:21 | Pace 2:18 /100m | 2 laps · 18 strokes/lap | Avg HR 115 bpm | Synced | Done
+[watch] PASS  plain: no way back but Done
+[watch] PASS  plain: Done returns to Home
+03:26:18.302  start: asking Health
+03:27:00.260  start: Health answered
+03:27:00.323  start: session made, state 1
+03:27:00.333  start: activity started, state 1
+03:27:00.735  state 1 -> 2
+03:27:00.756  start: collecting, state 2
+03:27:21.072  stopping, state 2
+03:27:26.570  waited, state 2
+03:27:26.638  endCollection done
+03:27:26.691  finishWorkout done
+03:27:26.784  saving 20.748513 s, 2 laps, error: none
+  swim: {"duration_s": 20.748512983322144, "distance_m": 15, "laps": 2, "strokes": 35, "avg_hr": 115.36363636363637}
