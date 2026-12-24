@@ -1,0 +1,22 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+build exit 0
+** TEST BUILD SUCCEEDED **
+testA_PairLookUnlink exit 0
+testB_Swim exit 65
+[watch] PASS  an unlinked watch shows a pairing code
+[watch] PASS  it opens Home once the code is linked
+[watch] PASS  Home links to this week's totals
+[watch] info  the row reads "This week, 1 swim"
+[watch] PASS  one swim reads "1 swim"
+[watch] PASS  unlinking goes back to the pairing code
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  a pool swim starts
+[watch] info  "Water lock" shown while swimming: false
+[watch] PASS  it pauses
+[watch] PASS  and resumes
+[watch] FAIL  ending shows the summary
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:93: error: -[WatchUITests.WatchUITests testB_Swim] : Failed to tap Any (First Match): No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate 'label CONTAINS "Done"'`, given input App element pid: 6109
