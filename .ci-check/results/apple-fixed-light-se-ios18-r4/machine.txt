@@ -1,0 +1,4 @@
+Xcode 16.4 Build version 16F6 iPhone SE (3rd generation), iOS 18.5, SDK 18.5, FAEF6A23-0D55-4EAC-ACE3-5FE0CA27273A
+build exit 0
+** TEST BUILD SUCCEEDED **
+testLight exit 0
