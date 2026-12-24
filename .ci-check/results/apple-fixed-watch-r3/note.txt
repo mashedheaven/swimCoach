@@ -1,0 +1,20 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+build exit 0
+** TEST BUILD SUCCEEDED **
+testA_PairLookUnlink exit 65
+testB_Swim exit 0
+[watch] PASS  an unlinked watch shows a pairing code
+[watch] PASS  it opens Home once the code is linked
+[watch] PASS  Home links to this week's totals
+[watch] info  the row reads "This week, 1 swim"
+[watch] PASS  one swim reads "1 swim"
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Pool swim | This week, 2 swims
+[watch] FAIL  a pool swim starts
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:35: error: -[WatchUITests.WatchUITests testA_PairLookUnlink] : Failed to application com.swimsensei.app.watchkitapp is not running
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+2026-12-24 00:54:26.318 xcodebuild[8995:35240] [MT] IDELaunchReport: f00f76ad59649a00:f00f76ad59649a00: Finished with error: Simulator device failed to launch com.swimsensei.app.watchkitapp.

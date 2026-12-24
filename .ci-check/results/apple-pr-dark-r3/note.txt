@@ -1,0 +1,20 @@
+Xcode 26.6 Build version 17F113 iPhone 17, iOS 26.5, SDK 26.5, 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
+build exit 0
+** TEST BUILD SUCCEEDED **
+testDark exit 0
+[dark] PASS  the login screen appears
+[dark] PASS  logging in opens Home
+[dark] PASS  only the app's own tab bar shows on Home
+[dark] FAIL  VoiceOver on Home doesn't reach the other tabs (found: Choose a video, Choose a video, Link a watch, Save and test)
+[dark] PASS  home: its end scrolls clear of the tab bar (text ends at 743, bar starts at 770: "butterfly_first_try.mp4, Butterfly, Oct 26, 2026 a")
+[dark] PASS  an analysis opens
+[dark] FAIL  analysis: its end scrolls clear of the tab bar (text ends at 810, bar starts at 770: "Breathe by rotating, not lifting · 3 x 75 m")
+[dark] PASS  only the app's own tab bar shows on an analysis
+[dark] PASS  Home still shows the open analysis after a look at another tab
+[dark] PASS  the Watch tab lists linked watches
+[dark] PASS  watch: its end scrolls clear of the tab bar (text ends at 724, bar starts at 770: "43")
+[dark] FAIL  Home reloads when you come back to it
+[dark] FAIL  Watch reloads when you come back to it
+[dark] PASS  analyze: its end scrolls clear of the tab bar (text ends at 608, bar starts at 770: "Analyse")
+[dark] PASS  settings: its end scrolls clear of the tab bar (text ends at 688, bar starts at 770: "Feedback supplements, never replaces, a qualified ")
+[dark] PASS  logging out returns to login

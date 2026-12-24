@@ -1,0 +1,17 @@
+Xcode 26.6 Build version 17F113 iPhone 17, iOS 26.5, SDK 26.5, 2842ADE0-EA39-4B18-B79F-3874B9EB5ECE
+build exit 0
+** TEST BUILD SUCCEEDED **
+testKeyboard exit 0
+testActions exit 65
+[keyboard] PASS  it opens signed in
+[keyboard] PASS  the server field can be reached on its side
+[keyboard] info  no on-screen keyboard here
+[actions] PASS  it opens signed in
+[actions] PASS  "Wrong stroke?" offers the other strokes
+[actions] PASS  confirming the stroke shows it as confirmed
+[actions] PASS  a wrong watch code is explained
+[actions] PASS  the right code links the watch
+[actions] info  picking "video.badge.plus"
+[actions] FAIL  the picked video is listed
+[actions] FAIL  "Analyse" is enabled with a video and consent
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:178: error: -[PhoneUITests.PhoneUITests testActions] : Failed to not hittable: Button, {{16.0, 556.7}, {370.0, 52.0}}, label: 'Analyse'

@@ -1,0 +1,3 @@
+/Users/runner/work/swimCoach/swimCoach/mobile/ios/PhoneUITests/PhoneUITests.swift:178: error: -[PhoneUITests.PhoneUITests testActions] : Failed to not hittable: Button, {{16.0, 556.7}, {370.0, 52.0}}, label: 'Analyse'
+Test Case '-[PhoneUITests.PhoneUITests testActions]' failed (122.228 seconds).
+Test Case '-[PhoneUITests.PhoneUITests testActions]' started.

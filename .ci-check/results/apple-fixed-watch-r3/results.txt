@@ -1,0 +1,12 @@
+[watch] PASS  an unlinked watch shows a pairing code
+[watch] PASS  it opens Home once the code is linked
+[watch] PASS  Home links to this week's totals
+[watch] info  the row reads "This week, 1 swim"
+[watch] PASS  one swim reads "1 swim"
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Back | Start
+[watch] info  Health: no button found; on screen: Pool swim | This week, 2 swims
+[watch] FAIL  a pool swim starts

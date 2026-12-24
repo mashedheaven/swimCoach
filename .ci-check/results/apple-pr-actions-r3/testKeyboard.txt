@@ -1,0 +1,2 @@
+Test Case '-[PhoneUITests.PhoneUITests testKeyboard]' passed (65.269 seconds).
+Test Case '-[PhoneUITests.PhoneUITests testKeyboard]' started.

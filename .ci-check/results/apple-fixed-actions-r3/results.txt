@@ -1,0 +1,11 @@
+[keyboard] PASS  it opens signed in
+[keyboard] PASS  the server field can be reached on its side
+[keyboard] info  no on-screen keyboard here
+[actions] PASS  it opens signed in
+[actions] PASS  "Wrong stroke?" offers the other strokes
+[actions] PASS  confirming the stroke shows it as confirmed
+[actions] PASS  a wrong watch code is explained
+[actions] PASS  the right code links the watch
+[actions] info  picking "video.badge.plus"
+[actions] FAIL  the picked video is listed
+[actions] FAIL  "Analyse" is enabled with a video and consent
