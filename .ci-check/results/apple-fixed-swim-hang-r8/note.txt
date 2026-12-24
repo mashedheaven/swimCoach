@@ -1,0 +1,23 @@
+Xcode 26.6 Build version 17F113 Apple Watch Series 11 (46mm), watchOS 26.5, SDK 26.5, B982F1AF-20A0-4635-A99D-684D00237B0F
+01:42:56 building
+01:44:13 booted
+01:44:53 build exit 0
+** TEST BUILD SUCCEEDED **
+01:44:53 simulator ready
+01:46:43 testC_PlainSwim exit 0
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  plain: the swim is saved (after 10 s)
+[watch] PASS  plain: its time is the swim's own (0:15 when tapping End, 0:17 in the summary)
+[watch] PASS  plain: Done returns to Home
+01:46:08.683  state 1 -> 2
+01:46:25.024  stopping, state 2
+01:46:30.060  waited, state 2
+01:46:30.084  endCollection done
+01:46:30.084  Health stops answering
+01:46:35.057  session.end() returned, state 2
+01:46:35.058  saving 16.614704 s, 2 laps
+  swim: {"duration_s": 16.61470401287079, "distance_m": 17, "laps": 2, "strokes": 37, "avg_hr": 127.27272727272727}
