@@ -1,0 +1,5 @@
+Xcode 16.4 Build version 16F6 iPhone 16, iOS 18.5, SDK 18.5, 124A5207-8557-4449-A3CD-D20DDB70528D
+build exit 65
+** TEST BUILD FAILED **
+mobile/ios/SwimSenseiWatch/WatchViews.swift:290:25: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+testLight exit 65

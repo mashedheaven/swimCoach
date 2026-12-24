@@ -1,0 +1,5 @@
+build exit 0
+BUILD SUCCESSFUL in 3m 1s
+system-images;android-36;google_apis;x86_64 on pixel_7, booted: 1, Physical size: 1080x2400, Physical density: 420
+Performing Streamed Install
+Success

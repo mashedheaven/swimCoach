@@ -1,0 +1,21 @@
+phase log lines added
+build exit 0
+BUILD SUCCESSFUL in 2m 2s
+system-images;android-36;android-wear-signed;x86_64 on wearos_large_round, booted: 1, Physical size: 454x454, Physical density: 320
+Performing Streamed Install
+Success
+[wear] PASS  an unlinked watch shows a pairing code
+[wear] PASS  it opens Home once the code is linked
+[wear] PASS  one swim reads "1 swim"
+[wear] info  Pool swim | Laps · strokes · HR | Last video analysis | 76  Freestyle | Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | 12:29 // 76  Freestyle | Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6 x push-offs | This week · 1 swim · 725 m · 40:20 | Unlink watch | 12:29 // Your head is lifted, which drops the hips. Look down and slightly forward, neck relaxed. | Drill: Streamline Push & Glide · 6
+[wear] PASS  first swim: starts
+[wear] PASS  first swim: pauses
+[wear] PASS  first swim: ending shows the summary, and it stays
+[wear] PASS  first swim: Done returns to Home
+[wear] PASS  second swim: starts
+[wear] PASS  second swim: pauses
+[wear] FAIL  second swim: ending shows the summary, and it stays
+[wear] FAIL  second swim: Done returns to Home
+[wear] info  state changes: update 'USER_STARTING' while ACTIVE / update 'ACTIVE' while ACTIVE / update 'USER_PAUSING' while ACTIVE / update 'USER_PAUSED' while ACTIVE / update 'USER_PAUSED' while PAUSED / update 'USER_RESUMING' while PAUSED / update 'ACTIVE' while ACTIVE / update 'ENDING' while ENDING / update 'ENDED' while ENDING / end() finished: ENDED / update 'USER_STARTING' while ACTIVE / update 'ACTIVE' while ACTIVE / update 'USER_PAUSING' while ACTIVE / update 'USER_PAUSED' while ACTIVE / update 'USER_PAUSED' while PAUSED / end() finished: ENDED / update 'ENDING' while ENDED / update 'ENDED' while ACTIVE
+[wear] FAIL  unlinking goes back to the pairing code
+[end] info  crashes: none
