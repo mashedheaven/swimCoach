@@ -1,8 +1,0 @@
-Xcode 16.4 Build version 16F6 Apple Watch Series 10 (46mm), watchOS 11.5, SDK 11.5, 756462CB-FDBE-42EE-9166-3087C208F5D3
-01:58:28 building
-01:59:22 booted
-02:01:11 build exit 0
-** TEST BUILD SUCCEEDED **
-02:01:11 simulator ready
-02:06:32 testF_SwimsInARow exit 0
-02:07:57 testC_PlainSwim exit 0

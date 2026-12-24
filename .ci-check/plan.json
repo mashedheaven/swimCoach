@@ -5,39 +5,32 @@
    "suite": "swims",
    "os": "macos-15",
    "osv": "11.5",
-   "trace": "nolock",
-   "tag": "-nolock-r10"
+   "trace": "textbook",
+   "tag": "-textbook-r11"
+  },
+  {
+   "variant": "fixed",
+   "suite": "fresh",
+   "os": "macos-15",
+   "osv": "11.5",
+   "trace": "log",
+   "tag": "-r11"
   },
   {
    "variant": "fixed",
    "suite": "swims",
    "os": "macos-15",
    "osv": "11.5",
-   "trace": "nomotion",
-   "tag": "-nomotion-r10"
+   "trace": "nodata",
+   "tag": "-nodata-r11"
   },
   {
    "variant": "fixed",
    "suite": "swims",
    "os": "macos-15",
    "osv": "11.5",
-   "trace": "run",
-   "tag": "-run-r10"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swims",
-   "os": "macos-latest",
-   "trace": "run",
-   "tag": "-run-r10"
-  },
-  {
-   "variant": "fixed",
-   "suite": "swim",
-   "os": "macos-latest",
-   "device": "40mm",
-   "trace": "hang",
-   "tag": "-hang-40mm-r10"
+   "trace": "open",
+   "tag": "-open-r11"
   }
  ],
  "android": []

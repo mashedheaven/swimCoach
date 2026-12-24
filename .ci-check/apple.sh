@@ -10,6 +10,7 @@ case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
   swims) TESTS="testF_SwimsInARow testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
+  fresh) TESTS="testC_PlainSwim testD_PausedSwim testE_EndWhilePaused"; SCHEME=WatchUITests; KIND=watchOS;;   # restarts the watch before each
   swim)  TESTS="testC_PlainSwim"; SCHEME=WatchUITests; KIND=watchOS;;
   keyboard) TESTS="testKeyboard";;
   week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;
@@ -27,6 +28,7 @@ wait $BOOT; at "simulator ready"; [ $KIND = iOS ] && TEST_LIMIT=780
 for t in $TESTS; do
   curl -sS http://127.0.0.1:5001/__reset > /dev/null
   [ "$SUITE" = swims ] && sleep 20
+  [ "$SUITE" = fresh ] && [ "$t" != testC_PlainSwim ] && { xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; limit 300 xcrun simctl bootstatus "$UDID" -b > /dev/null 2>&1; sleep 15; at "restarted"; }
   limit ${TEST_LIMIT:-600} xcodebuild test-without-building -project mobile/ios/SwimSenseiCI.xcodeproj -scheme $SCHEME -destination "id=$UDID" -derivedDataPath build \
     -only-testing:$SCHEME/$SCHEME/$t -resultBundlePath "$TMP/$t.xcresult" > "$TMP/$t.log" 2>&1
   at "$t exit $?"

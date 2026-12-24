@@ -1,7 +1,0 @@
-Xcode 26.6 Build version 17F113 Apple Watch SE 3 (40mm), watchOS 26.5, SDK 26.5, 79708234-3D6E-400F-A679-B1E818A7B138
-02:09:26 building
-02:10:59 booted
-02:12:09 build exit 0
-** TEST BUILD SUCCEEDED **
-02:12:10 simulator ready
-02:15:06 testC_PlainSwim exit 0

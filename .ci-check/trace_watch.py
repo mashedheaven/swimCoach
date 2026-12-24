@@ -1,7 +1,8 @@
 """Changes the runner's copy of the watch app's WorkoutManager.swift only: logs each step of ending a swim, and can try
 another order of calls. asis, wait and stop are for the code before the fix; log (only logs) and hang (finishWorkout never
 returns) for the code after it, and so are nolock, nomotion and run: log, but without the water lock, without the motion
-recording, or a run without either instead of a swim. Usage: trace_watch.py FILE VARIANT   Test use only."""
+recording, or a run without either instead of a swim. textbook is a pool swim with nothing of the app's own: no water lock,
+motion, indoor flag or builder delegate; nodata a swim without live data; open an open-water swim. Usage: trace_watch.py FILE VARIANT   Test use only."""
 import re, sys
 p, variant = sys.argv[1:3]; s = open(p).read()
 def put(old, new):
@@ -14,9 +15,14 @@ put("            try await requestAuthorization()\n", N("start: asking Health") 
 put("            let b = s.associatedWorkoutBuilder()\n", N("start: session made, state \\(s.state.rawValue)") + "            let b = s.associatedWorkoutBuilder()\n")
 put("            try await b.beginCollection(at: startDate)\n", N("start: activity started, state \\(s.state.rawValue)") + "            try await b.beginCollection(at: startDate)\n" + N("start: collecting, state \\(s.state.rawValue)"))
 put("            self.error = error.localizedDescription\n            phase = .idle\n", N("session.end() called")*("session?.end()" in s) + N("start failed: \\(error.localizedDescription, privacy: .public)") + "            self.error = error.localizedDescription\n            phase = .idle\n")
-if variant in ("log", "hang", "nolock", "nomotion", "run"):
-    if variant in ("nolock", "run"): put("            WKInterfaceDevice.current().enableWaterLock()", "            //")
-    if variant in ("nomotion", "run"): put("            motion.start()", "            //")
+if variant in ("log", "hang", "nolock", "nomotion", "run", "textbook", "nodata", "open"):
+    if variant in ("nolock", "run", "textbook"): put("            WKInterfaceDevice.current().enableWaterLock()", "            //")
+    if variant in ("nomotion", "run", "textbook"): put("            motion.start()", "            //")
+    if variant == "textbook": put("            cfg.locationType = .indoor\n", ""); put("            b.delegate = self\n", "")
+    if variant == "nodata": put("            b.dataSource = HKLiveWorkoutDataSource(healthStore: store, workoutConfiguration: cfg)\n", "")
+    if variant == "open":
+        put("            cfg.swimmingLocationType = .pool\n            cfg.locationType = .indoor\n", "            cfg.swimmingLocationType = .openWater\n")
+        put("            cfg.lapLength = HKQuantity(unit: .meter(), doubleValue: poolLength)\n", "")
     if variant == "run":
         put("            cfg.activityType = .swimming\n            cfg.swimmingLocationType = .pool\n            cfg.locationType = .indoor\n", "            cfg.activityType = .running; cfg.locationType = .outdoor\n")
         put("            cfg.lapLength = HKQuantity(unit: .meter(), doubleValue: poolLength)\n", "")
