@@ -1,4 +1,0 @@
-1798074487.78 GET /__reset 200
-1798074488.63 POST /api/device/code 200
-1798074491.64 POST /api/device/token 202
-1798074494.65 POST /api/device/token 202

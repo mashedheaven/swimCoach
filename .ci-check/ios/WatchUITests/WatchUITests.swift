@@ -92,4 +92,26 @@ final class WatchUITests: XCTestCase {
         app.swipeUp(); sleep(1); shot("summary-2")
         any("Done").tap(); sleep(4); shot("home-after"); check(any("Pool swim").exists, "Done returns to Home")
     }
+
+    /// Three short swims in a row, the second one paused and resumed first. How long does saving take?
+    func testC_Swims() {
+        part = "c"; app.launch()
+        guard any("Pool swim").waitForExistence(timeout: 90) else { return check(false, "Home opens once linked") }
+        for (i, pause) in [(1, false), (2, true), (3, false)] {
+            let begin = any("Pool swim")
+            for _ in 0..<4 where !begin.isHittable { app.swipeDown() }
+            begin.tap(); sleep(2); app.buttons["Start"].firstMatch.tap(); sleep(4)
+            if i == 1 { allowHealth() }
+            guard any("bpm").waitForExistence(timeout: 30) else { shot("swim\(i)-not-started"); return check(false, "swim \(i) starts") }
+            sleep(9); app.swipeUp(); sleep(2)
+            if pause { any("Pause").tap(); sleep(3); any("Resume").tap(); sleep(3) }
+            any("End").tap(); let t = Date(), ok = any("Swim saved").waitForExistence(timeout: 75)
+            check(ok, "swim \(i)\(pause ? ", paused and resumed," : "") is saved (waited \(Int(Date().timeIntervalSince(t))) s)"); sleep(2); shot("swim\(i)-end")
+            if ok {
+                app.swipeUp(); sleep(1); shot("swim\(i)-end-2"); any("Done").tap(); sleep(4)
+                check(any("Pool swim").exists, "swim \(i): Done returns to Home")
+            } else { app.terminate(); app.launch(); _ = any("Pool swim").waitForExistence(timeout: 60); sleep(2) }
+        }
+        log("info  this week on Home: \(app.buttons.matching(NSPredicate(format: "label CONTAINS 'This week'")).firstMatch.label)")
+    }
 }

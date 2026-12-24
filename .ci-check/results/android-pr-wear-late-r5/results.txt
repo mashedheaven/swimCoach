@@ -1,8 +1,0 @@
-[wear] FAIL  an unlinked watch shows a pairing code
-[wear] FAIL  it opens Home once the code is linked
-[wear] FAIL  one swim reads "1 swim"
-[wear] info  Ready to go! | • | 100% | 1:09 AM | 01 | 09 | 24 Thu // Ready to go! | • | 100% | 1:10 AM | 01 | 10 | 24 Thu // Ready to go! | • | 100% | 1:10 AM | 01 | 10 | 24 Thu // Ready to go! | • | 100% | 1:10 AM | 01 | 10 | 24 Thu // 
-[wear] FAIL  first swim: starts
-[wear] info  state changes: 
-[wear] FAIL  unlinking goes back to the pairing code
-[end] info  crashes: none

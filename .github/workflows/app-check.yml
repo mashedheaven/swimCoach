@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: app-check-r6
+  group: app-check-r7
   cancel-in-progress: true
 jobs:
   plan:
@@ -31,7 +31,7 @@ jobs:
       - if: matrix.variant == 'pr'
         run: git checkout d279dc9d39168a0c0530d2aef7fac08a90ddfdce -- mobile
       - run: bash .ci-check/apple.sh ${{ matrix.suite }}
-        env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}' }
+        env: { OSV: '${{ matrix.osv }}', DEVICE: '${{ matrix.device }}', ONLY: '${{ matrix.only }}', TRACE: '${{ matrix.trace }}' }
       - if: always()
         run: bash .ci-check/publish.sh
         env: { TOKEN: '${{ github.token }}', NAME: 'apple-${{ matrix.variant }}-${{ matrix.suite }}${{ matrix.tag }}' }

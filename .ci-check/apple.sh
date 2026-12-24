@@ -7,8 +7,10 @@ SCHEME=PhoneUITests; KIND=iOS; LOOK=light
 case $SUITE in
   light) TESTS="testLight";; dark) TESTS="testDark"; LOOK=dark;; actions) TESTS="testKeyboard testActions";;
   watch) TESTS="testA_PairLookUnlink testB_Swim"; SCHEME=WatchUITests; KIND=watchOS;;
+  swims) TESTS="testC_Swims"; SCHEME=WatchUITests; KIND=watchOS;;
   week)  TESTS="testA_PairLookUnlink"; SCHEME=WatchUITests; KIND=watchOS; export WEEK=long;;
 esac
+[ -n "${TRACE:-}" ] && python3 "$HERE/trace_watch.py" mobile/ios/SwimSenseiWatch/WorkoutManager.swift "$TRACE"
 xcodebuild -version | tr '\n' ' ' > "$OUT/machine.txt"
 IFS=$'\t' read -r UDID WHAT < <(python3 "$HERE/pick_device.py" $KIND "${OSV:-}" "${DEVICE:-}" 2> "$OUT/pick.txt"); echo "$WHAT, $UDID" | tee -a "$OUT/machine.txt"
 [ -z "$UDID" ] && { { cat "$OUT/pick.txt" | tail -3; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|iPhone" | head -20; } >> "$OUT/machine.txt" 2>&1; python3 "$HERE/note.py" "$OUT/machine.txt" "$SUITE: no simulator"; exit 0; }
@@ -28,7 +30,11 @@ done
 xcrun simctl io "$UDID" screenshot "$OUT/last-screen.png" > /dev/null 2>&1
 [ $KIND = watchOS ] && xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'process IN {"runningboardd", "launchd_sim", "ReportCrash", "carousel"} AND eventMessage CONTAINS[c] "swimsensei"' 2>/dev/null \
   | grep -iE "exit|terminat|jetsam|crash|kill" | cut -c1-420 | tail -40 > "$OUT/exits.txt"
+if [ $KIND = watchOS ]; then
+  xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'subsystem == "swimtrace"' 2>/dev/null | grep swimtrace | sed -E 's/^[0-9-]+ //; s/ Df .*swim\]/ /' > "$OUT/trace.txt"
+  xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate '(process == "healthd" OR subsystem == "com.apple.HealthKit") AND (messageType == error OR messageType == fault)' 2>/dev/null | cut -c1-330 | awk '{k=substr($0,60); if (!(k in s)) { s[k]=1; print }}' | tail -70 > "$OUT/health.txt"
+fi
 cp -R "$UI/." "$OUT/"; for f in ~/Library/Logs/DiagnosticReports/SwimSensei*; do [ -f "$f" ] && { echo "$f"; head -c 6000 "$f"; } >> "$OUT/crashes.txt"; done
-kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" 2>/dev/null; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
+kill $MOCK; { cat "$OUT/machine.txt"; cat "$OUT/results.txt" "$OUT/trace.txt" 2>/dev/null; cat "$OUT"/test*.txt | grep -E "error:|crash" ; [ -f "$OUT/crashes.txt" ] && echo "APP CRASH REPORTS FOUND"; } > "$OUT/note.txt"
 python3 "$HERE/note.py" "$OUT/note.txt" "$SUITE"
 exit 0
