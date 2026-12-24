@@ -1,0 +1,31 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Done
+[watch] PASS  first: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  first: the swim is saved (after 3 s)
+[watch] PASS  first: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  first, summary: SwimSensei | Swim saved | 0 m | 0:21 | 0 laps | Synced | Done
+[watch] PASS  first: no way back but Done
+[watch] PASS  first: Done returns to Home
+[watch] PASS  it pauses
+[watch] PASS  second: the clock beside Pause and End runs (0:21, 4 s later 0:24)
+[watch] PASS  second: the swim is saved (after 3 s)
+[watch] PASS  second: its time is the swim's own (0:24 when tapping End, 0:25 in the summary)
+[watch] info  second, summary: SwimSensei | Swim saved | 0 m | 0:25 | 0 laps | Avg HR 117 bpm | Synced | Done
+[watch] PASS  second: no way back but Done
+[watch] PASS  second: Done returns to Home
+[watch] PASS  it pauses again
+[watch] PASS  third: the clock beside Pause and End stands still while paused (0:17, 4 s later 0:17)
+[watch] PASS  third: the swim is saved (after 1 s)
+[watch] PASS  third: its time is the swim's own (0:17 when tapping End, 0:17 in the summary)
+[watch] info  third, summary: SwimSensei | Swim saved | 0 m | 0:17 | 0 laps | Avg HR 111 bpm | Synced | Done
+[watch] PASS  third: no way back but Done
+[watch] PASS  third: Done returns to Home
+[watch] PASS  plain: the clock beside Pause and End runs (0:16, 4 s later 0:20)
+[watch] PASS  plain: the swim is saved (after 2 s)
+[watch] PASS  plain: its time is the swim's own (0:20 when tapping End, 0:21 in the summary)
+[watch] info  plain, summary: SwimSensei | Swim saved | 0 m | 0:21 | 0 laps | Avg HR 110 bpm | Synced | Done
+[watch] PASS  plain: no way back but Done
+[watch] PASS  plain: Done returns to Home

@@ -1,0 +1,59 @@
+02:02:30.488  start: asking Health
+02:02:59.578  start: Health answered
+02:02:59.589  start: session made, state 1
+02:02:59.596  start: activity started, state 1
+02:02:59.786  start: collecting, state 1
+02:02:59.904  state 1 -> 2
+02:03:20.516  stopping, state 2
+02:03:22.655  state 2 -> 6
+02:03:22.716  waited, state 6
+02:03:22.748  endCollection done
+02:03:22.798  Health is done, error: none
+02:03:22.823  session.end() returned, state 6
+02:03:22.833  state 6 -> 3
+02:03:22.900  saving 20.919396 s, 0 laps
+02:04:19.747  start: asking Health
+02:04:19.775  start: Health answered
+02:04:19.776  start: session made, state 1
+02:04:19.776  start: activity started, state 1
+02:04:19.805  start: collecting, state 1
+02:04:19.908  state 1 -> 2
+02:04:36.497  state 2 -> 4
+02:04:45.087  state 4 -> 2
+02:04:53.848  stopping, state 2
+02:04:55.988  state 2 -> 6
+02:04:56.058  waited, state 6
+02:04:56.094  endCollection done
+02:04:56.152  Health is done, error: none
+02:04:56.264  session.end() returned, state 6
+02:04:56.265  saving 25.472294 s, 0 laps
+02:04:56.286  state 6 -> 3
+02:05:52.865  start: asking Health
+02:05:52.881  start: Health answered
+02:05:52.882  start: session made, state 1
+02:05:52.884  start: activity started, state 1
+02:05:52.922  start: collecting, state 1
+02:05:52.946  state 1 -> 2
+02:06:10.063  state 2 -> 4
+02:06:22.898  stopping, state 4
+02:06:22.943  state 4 -> 6
+02:06:23.000  waited, state 6
+02:06:23.054  endCollection done
+02:06:23.070  Health is done, error: none
+02:06:23.101  session.end() returned, state 6
+02:06:23.102  saving 17.161466 s, 0 laps
+02:06:23.107  state 6 -> 3
+02:07:26.246  start: asking Health
+02:07:26.251  start: Health answered
+02:07:26.253  start: session made, state 1
+02:07:26.254  start: activity started, state 1
+02:07:26.280  start: collecting, state 1
+02:07:26.312  state 1 -> 2
+02:07:47.213  stopping, state 2
+02:07:49.327  state 2 -> 6
+02:07:49.358  waited, state 6
+02:07:49.384  endCollection done
+02:07:49.404  Health is done, error: none
+02:07:49.464  session.end() returned, state 6
+02:07:49.466  saving 20.959217 s, 0 laps
+02:07:49.469  state 6 -> 3
