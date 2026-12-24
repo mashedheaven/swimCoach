@@ -45,7 +45,7 @@ final class WorkoutManager: NSObject, ObservableObject {
     }
 
     func start(poolLength: Double) async {
-        error = nil
+        error = nil; session = nil
         do {
             try await requestAuthorization()
             let cfg = HKWorkoutConfiguration()
@@ -68,6 +68,7 @@ final class WorkoutManager: NSObject, ObservableObject {
             phase = .running
             WKInterfaceDevice.current().enableWaterLock()   // touchscreen off in the water; turn the crown to unlock
         } catch {
+            session?.end()   // or a workout nobody sees would go on, and drain the battery
             self.error = error.localizedDescription
             phase = .idle
         }

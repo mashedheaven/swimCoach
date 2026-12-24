@@ -262,7 +262,9 @@ struct LiveWorkoutView: View {
 
     private var controls: some View {
         VStack(spacing: 8) {
-            Text(Fmt.duration(workout.elapsed)).font(.system(.headline, design: .monospaced)).foregroundStyle(Deck.yellow)
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                Text(Fmt.duration(workout.elapsed)).font(.system(.headline, design: .monospaced)).foregroundStyle(Deck.yellow)
+            }
             if workout.phase == .saving {
                 ProgressView("Saving…")
             } else {
