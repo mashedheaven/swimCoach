@@ -14,7 +14,6 @@ final class WorkoutManager: NSObject, ObservableObject {
     private let motion = MotionRecorder()
     private var session: HKWorkoutSession?
     private var builder: HKLiveWorkoutBuilder?
-    private var savedToHealth: HKLiveWorkoutBuilder?   // the last swim Health is done with
     private var startDate = Date()
     private var poolLength = 25.0
 
@@ -63,7 +62,9 @@ final class WorkoutManager: NSObject, ObservableObject {
             reset()
             startDate = Date()
             s.startActivity(with: startDate)
-            try await b.beginCollection(at: startDate)
+            guard try await answered({ try await b.beginCollection(at: self.startDate) }) else {
+                throw APIError.server("Health isn't answering. Restart the watch and try again.")
+            }
             motion.start()   // runs in the background with the workout session
             phase = .running
             WKInterfaceDevice.current().enableWaterLock()   // touchscreen off in the water; turn the crown to unlock
@@ -82,10 +83,19 @@ final class WorkoutManager: NSObject, ObservableObject {
         phase = .saving
         let endDate = Date()
         let recording = motion.stop()
-        // Health doesn't always answer. Give it ten seconds, then save the swim here with the numbers so far.
-        Task { await saveToHealth(session, builder, endDate) }
-        await wait(atMost: 10) { self.savedToHealth === builder }
-        if savedToHealth !== builder { error = "Saved to SwimSensei, but Health didn't answer. It may be missing there." }
+        do {
+            // In the order Apple asks for: stop, wait until the session has stopped (five seconds at most), finish the
+            // workout, and only then end the session.
+            let saved = try await answered {
+                session.stopActivity(with: endDate)
+                for _ in 0..<50 where session.state != .stopped { try await Task.sleep(for: .milliseconds(100)) }
+                try await builder.endCollection(at: endDate)
+                _ = try await builder.finishWorkout()   // saved to the Health app too
+            }
+            if !saved { error = "Saved to SwimSensei, but Health didn't answer. It may be missing there." }
+        } catch {
+            self.error = "Saved to SwimSensei, but not to Health: \(error.localizedDescription)"
+        }
         session.end()
         let result = makeSession(endDate)
         lastResult = result
@@ -93,24 +103,15 @@ final class WorkoutManager: NSObject, ObservableObject {
         uploaded = await PendingUploads.shared.add(result, motion: recording)
     }
 
-    /// In the order Apple asks for: stop, wait until the session says it has stopped, finish the workout, and only then end the
-    /// session (in `end`). Ending the session first can leave finishWorkout waiting for ever.
-    private func saveToHealth(_ session: HKWorkoutSession, _ builder: HKLiveWorkoutBuilder, _ endDate: Date) async {
-        session.stopActivity(with: endDate)
-        await wait(atMost: 5) { session.state == .stopped || session.state == .ended }
-        do {
-            try await builder.endCollection(at: endDate)
-            _ = try await builder.finishWorkout()   // saved to the Health app too
-        } catch {
-            self.error = "Saved to SwimSensei, but not to Health: \(error.localizedDescription)"
-        }
-        savedToHealth = builder
+    /// Health doesn't always answer. Waits ten seconds for the call at most, so a swim never gets stuck; false if it's busy by then.
+    private func answered(_ call: @escaping @MainActor () async throws -> Void) async throws -> Bool {
+        let answer = Answer()
+        Task { do { try await call(); answer.result = .success(()) } catch { answer.result = .failure(error) } }
+        for _ in 0..<100 where answer.result == nil { try? await Task.sleep(for: .milliseconds(100)) }
+        try answer.result?.get()
+        return answer.result != nil
     }
-
-    private func wait(atMost seconds: Double, until done: () -> Bool) async {
-        let limit = Date().addingTimeInterval(seconds)
-        while !done(), Date() < limit { try? await Task.sleep(for: .milliseconds(100)) }
-    }
+    private final class Answer { var result: Result<Void, Error>? }
 
     private func reset() {
         distance = 0; strokes = 0; heartRate = 0; avgHeartRate = 0; maxHeartRate = 0; energy = 0; laps = []

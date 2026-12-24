@@ -200,7 +200,7 @@ struct PoolSetupView: View {
             }
             .labelsHidden()
             .font(.system(.title3, design: .monospaced))
-            .frame(height: 80)
+            .frame(minHeight: 50, maxHeight: 80)   // makes room for an error message on the small watches
             Button {
                 Task { await workout.start(poolLength: poolLength); started = workout.phase == .running }
             } label: {
