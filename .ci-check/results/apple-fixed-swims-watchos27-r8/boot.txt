@@ -1,0 +1,5 @@
+Monitoring boot status for Apple Watch Series 12 (46mm) (24EFF48A-4BC4-43AC-880B-BCC4BFA6320C).
+Device already booted, nothing to do.
+
+01:34:56 booted
+.ci-check/apple.sh: line 7:  1607 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && at "stopped after $s s: $1 $2" ) > /dev/null 2>&1

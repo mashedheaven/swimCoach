@@ -1,0 +1,21 @@
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Continue
+[watch] info  Health: Done
+[watch] FAIL  plain: the swim starts
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Continue
+[watch] info  Health: Done
+[watch] FAIL  paused and resumed: the swim starts
+[watch] info  Health: Review
+[watch] info  Health: all on, page 1
+[watch] info  Health: Next
+[watch] info  Health: all on, page 2
+[watch] info  Health: Continue
+[watch] info  Health: Done
+[watch] FAIL  ended while paused: the swim starts
