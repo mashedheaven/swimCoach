@@ -1,6 +1,0 @@
-[watch] info  Health: Review
-[watch] info  Health: Next
-[watch] info  Health: all on, page 2
-[watch] info  Health: Done
-[watch] info  Health: no way on; app: Back | Pool length | Pool length | Start | Not authorized | 25 m | 50 m | Play | Start // system: 1:48 AM, Disconnected | Disconnected | 1:48 AM | iphone.slash
-[watch] FAIL  plain: the swim starts

@@ -1,5 +1,0 @@
-Monitoring boot status for Apple Watch Series 11 (46mm) (B982F1AF-20A0-4635-A99D-684D00237B0F).
-Device already booted, nothing to do.
-
-01:48:57 booted
-.ci-check/apple.sh: line 7:  1555 Terminated: 15          ( sleep "$s"; kill "$p" 2> /dev/null && at "stopped after $s s: $1 $2" ) > /dev/null 2>&1

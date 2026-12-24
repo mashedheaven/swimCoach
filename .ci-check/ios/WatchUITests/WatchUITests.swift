@@ -67,6 +67,7 @@ final class WatchUITests: XCTestCase {
                     app.swipeUp()
                 }
             }
+            for _ in 0..<3 where find("All Requested Data") == nil && page < 3 { app.swipeUp(velocity: .slow); sleep(1) }
             if let all = find("All Requested Data") { all.tap(); log("info  Health: all on, page \(page)"); sleep(1); shot("health-\(page)-on") }
             var pressed = false
             for _ in 0..<10 where !pressed {
@@ -79,9 +80,14 @@ final class WatchUITests: XCTestCase {
             if !pressed { shot("health-\(page)-stuck"); log("info  Health: no way on; app: \(texts(app)) // system: \(texts(system))"); return }
         }
     }
-    private func texts(_ a: XCUIApplication) -> String {
-        a.descendants(matching: .any).allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }.prefix(25).joined(separator: " | ")
+    /// All labels from one snapshot: reading them one by one fails when the page changes meanwhile.
+    private func labels(_ a: XCUIApplication) -> [String] {
+        guard let root = try? a.snapshot() else { return [] }
+        var out: [String] = [], todo: [XCUIElementSnapshot] = [root]
+        while !todo.isEmpty { let e = todo.removeFirst(); if !e.label.isEmpty { out.append(e.label) }; todo = e.children + todo }
+        return out
     }
+    private func texts(_ a: XCUIApplication) -> String { labels(a).prefix(30).joined(separator: " | ") }
 
     func testB_Swim() {
         part = "b"; app.launch()
@@ -100,7 +106,7 @@ final class WatchUITests: XCTestCase {
         any("Done").tap(); sleep(4); shot("home-after"); check(any("Pool swim").exists, "Done returns to Home")
     }
 
-    private func clock() -> String { app.staticTexts.matching(NSPredicate(format: "label MATCHES '[0-9]+:[0-9][0-9]'")).allElementsBoundByIndex.map(\.label).last ?? "?" }
+    private func clock() -> String { labels(app).last { $0.range(of: "^[0-9]+:[0-9][0-9]$", options: .regularExpression) != nil } ?? "?" }
     private func seconds(_ c: String) -> Int { c.split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 } }
     /// One short swim from Home to Home. How long does saving take, and is the time in the summary the swim's own?
     private func swim(_ name: String, _ letter: String, launch: Bool = true, _ steps: () -> Void) {
@@ -110,6 +116,7 @@ final class WatchUITests: XCTestCase {
         if !any("bpm").exists { allowHealth() }
         guard any("bpm").waitForExistence(timeout: 40) else { shot("not-started"); return check(false, "\(name): the swim starts") }
         sleep(8); shot("live"); app.swipeUp(); sleep(2); steps()
+        let one = clock(); sleep(4); let two = clock(), paused = any("Resume").exists; check(paused ? two == one : two != one, "\(name): the clock beside Pause and End \(paused ? "stands still while paused" : "runs") (\(one), 4 s later \(two))")
         let before = clock(); any("End").tap(); let t = Date()
         let ok = any("Swim saved").waitForExistence(timeout: 60), took = Int(Date().timeIntervalSince(t)); sleep(1); shot("end")
         check(ok, "\(name): the swim is saved (after \(took) s)")

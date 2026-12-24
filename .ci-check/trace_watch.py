@@ -1,6 +1,7 @@
 """Changes the runner's copy of the watch app's WorkoutManager.swift only: logs each step of ending a swim, and can try
 another order of calls. asis, wait and stop are for the code before the fix; log (only logs) and hang (finishWorkout never
-returns) for the code after it. Usage: trace_watch.py FILE asis|wait|stop|log|hang   Test use only."""
+returns) for the code after it, and so are nolock, nomotion and run: log, but without the water lock, without the motion
+recording, or a run without either instead of a swim. Usage: trace_watch.py FILE VARIANT   Test use only."""
 import re, sys
 p, variant = sys.argv[1:3]; s = open(p).read()
 def put(old, new):
@@ -12,8 +13,13 @@ N = lambda text: '            trace.notice("' + text + '")\n'
 put("            try await requestAuthorization()\n", N("start: asking Health") + "            try await requestAuthorization()\n" + N("start: Health answered"))
 put("            let b = s.associatedWorkoutBuilder()\n", N("start: session made, state \\(s.state.rawValue)") + "            let b = s.associatedWorkoutBuilder()\n")
 put("            try await b.beginCollection(at: startDate)\n", N("start: activity started, state \\(s.state.rawValue)") + "            try await b.beginCollection(at: startDate)\n" + N("start: collecting, state \\(s.state.rawValue)"))
-put("            self.error = error.localizedDescription\n            phase = .idle\n", N("start failed: \\(error.localizedDescription, privacy: .public)") + "            self.error = error.localizedDescription\n            phase = .idle\n")
-if variant in ("log", "hang"):
+put("            self.error = error.localizedDescription\n            phase = .idle\n", N("session.end() called")*("session?.end()" in s) + N("start failed: \\(error.localizedDescription, privacy: .public)") + "            self.error = error.localizedDescription\n            phase = .idle\n")
+if variant in ("log", "hang", "nolock", "nomotion", "run"):
+    if variant in ("nolock", "run"): put("            WKInterfaceDevice.current().enableWaterLock()", "            //")
+    if variant in ("nomotion", "run"): put("            motion.start()", "            //")
+    if variant == "run":
+        put("            cfg.activityType = .swimming\n            cfg.swimmingLocationType = .pool\n            cfg.locationType = .indoor\n", "            cfg.activityType = .running; cfg.locationType = .outdoor\n")
+        put("            cfg.lapLength = HKQuantity(unit: .meter(), doubleValue: poolLength)\n", "")
     T = lambda text: '        trace.notice("' + text + '")\n'
     put("        session.stopActivity(with: endDate)\n", T("stopping, state \\(session.state.rawValue)") + "        session.stopActivity(with: endDate)\n")
     put("session.state == .ended }\n", "session.state == .ended }\n" + T("waited, state \\(session.state.rawValue)"))

@@ -1,3 +1,0 @@
-/Users/runner/work/swimCoach/swimCoach/mobile/ios/WatchUITests/WatchUITests.swift:83: error: -[WatchUITests.WatchUITests testF_SwimsInARow] : Failed to get matching snapshot: No matches found for Element at index 38 from input {(
-Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' failed (85.328 seconds).
-Test Case '-[WatchUITests.WatchUITests testF_SwimsInARow]' started.

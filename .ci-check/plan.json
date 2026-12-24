@@ -3,25 +3,33 @@
   {
    "variant": "fixed",
    "suite": "swims",
-   "os": "macos-latest",
-   "trace": "log",
-   "tag": "-r9"
+   "os": "macos-15",
+   "osv": "11.5",
+   "trace": "nolock",
+   "tag": "-nolock-r10"
   },
   {
    "variant": "fixed",
    "suite": "swims",
    "os": "macos-15",
    "osv": "11.5",
-   "trace": "log",
-   "tag": "-watchos11-r9"
+   "trace": "nomotion",
+   "tag": "-nomotion-r10"
   },
   {
    "variant": "fixed",
    "suite": "swims",
-   "os": "xcode-27",
-   "osv": "27.0",
-   "trace": "log",
-   "tag": "-watchos27-r9"
+   "os": "macos-15",
+   "osv": "11.5",
+   "trace": "run",
+   "tag": "-run-r10"
+  },
+  {
+   "variant": "fixed",
+   "suite": "swims",
+   "os": "macos-latest",
+   "trace": "run",
+   "tag": "-run-r10"
   },
   {
    "variant": "fixed",
@@ -29,7 +37,7 @@
    "os": "macos-latest",
    "device": "40mm",
    "trace": "hang",
-   "tag": "-hang-40mm-r9"
+   "tag": "-hang-40mm-r10"
   }
  ],
  "android": []

@@ -1,6 +1,0 @@
-01:47:48.552  start: asking Health
-01:48:18.158  start: Health answered
-01:48:18.173  start: session made, state 1
-01:48:18.183  start: activity started, state 1
-01:48:18.258  start failed: Not authorized
-01:48:18.362  state 1 -> 2
